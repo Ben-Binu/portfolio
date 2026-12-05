@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Sending images</title>
+<p style="font:16px system-ui;padding:40px">Sending portfolio images back to Contra… you can close this tab when it says done.</p>
+<script>
+(async function(){
+  var names=['ledgerline','tidewater','brightside'].flatMap(function(n){return [n+'-1-cover.jpg',n+'-2-page.jpg',n+'-3-mobile.jpg'];});
+  var target=window.opener;
+  if(!target){document.querySelector('p').textContent='Open this page from Contra.';return;}
+  for(var i=0;i<names.length;i++){
+    var r=await fetch('shots/'+names[i]); var buf=await r.arrayBuffer();
+    target.postMessage({type:'shot',name:names[i],buf:buf},'https://contra.com',[buf]);
+  }
+  target.postMessage({type:'done'},'https://contra.com');
+  document.querySelector('p').textContent='Done. You can close this tab.';
+})();
+</script>
