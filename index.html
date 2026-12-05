@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ben Binu — Websites that bring businesses more clients</title>
+<meta name="description" content="Ben Binu designs and builds fast, modern websites and landing pages for startups and local businesses.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/motion-core.css">
+<style>
+:root{--bg:#F2F0FF;--ink:#17122E;--ink2:#5B5578;--violet:#6B4EFF;--card:#FFFFFF;--line:#DCD7F5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Figtree",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:28px 0}
+.me{font:800 21px "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+.hire{padding:12px 20px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;display:inline-block}
+header.hero{padding:70px 0 80px}
+h1{font:800 88px/0.95 "Bricolage Grotesque",sans-serif;letter-spacing:-.045em;max-width:11em}
+.lede{font-size:21px;color:var(--ink2);max-width:30em;margin-top:26px}
+.work{display:grid;gap:28px;padding-bottom:110px}
+.proj{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:center;background:var(--card);border-radius:28px;padding:22px;border:1px solid var(--line);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.proj:hover{transform:translateY(-6px);box-shadow:0 40px 70px -40px rgba(23,18,46,.35)}
+.shot{border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#E7E3FA}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.proj:hover .shot img{transform:scale(1.04)}
+.proj h2{font:800 40px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+.proj .kind{color:var(--violet);font-weight:600;font-size:15px;margin-bottom:10px}
+.proj p{color:var(--ink2);margin:14px 0 22px;max-width:26em}
+.open{font-weight:600;border-bottom:2px solid var(--violet);padding-bottom:2px}
+footer{background:var(--ink);color:#E9E5FF;padding:90px 0 40px}
+footer h2{font:800 60px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.04em;max-width:12em}
+footer p{color:#B9B2E0;margin-top:18px;max-width:30em}
+footer .hire{background:var(--violet);margin-top:30px}
+.small{display:flex;justify-content:space-between;margin-top:80px;padding-top:22px;border-top:1px solid #2E2752;font-size:14px;color:#9B93C9}
+@media (max-width:900px){.wrap{padding:0 20px}h1{font-size:52px}.proj{grid-template-columns:1fr;gap:18px}.proj h2{font-size:32px}footer h2{font-size:40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><span class="me">Ben Binu</span><a class="hire" href="https://contra.com/ben_binu_2qnpqyfo">Hire me on Contra</a></nav>
+  <header class="hero">
+    <h1>Websites that bring businesses more clients.</h1>
+    <p class="lede">I design and build fast, modern landing pages and websites for startups and local businesses. Here are three recent concept projects. Open any of them to try the live site.</p>
+  </header>
+  <main class="work">
+    <a class="proj" href="ledgerline/"><div class="shot"><img src="shots/ledgerline-1-cover.jpg" alt="Ledgerline landing page" loading="lazy"></div><div><div class="kind">SaaS landing page</div><h2>Ledgerline</h2><p>An AI bookkeeping tool. The hero shows the AI catching a duplicate charge on a real-looking ledger.</p><span class="open">Open live site</span></div></a>
+    <a class="proj" href="tidewater/"><div class="shot"><img src="shots/tidewater-1-cover.jpg" alt="Tidewater app landing page" loading="lazy"></div><div><div class="kind">App landing page</div><h2>Tidewater</h2><p>A surf forecast app with a coded phone mockup, animated swell chart and moving waves.</p><span class="open">Open live site</span></div></a>
+    <a class="proj" href="brightside/"><div class="shot"><img src="shots/brightside-1-cover.jpg" alt="Brightside Dental website" loading="lazy"></div><div><div class="kind">Local business website</div><h2>Brightside Dental</h2><p>A clinic website with a working booking widget, clear prices and a calm, friendly design.</p><span class="open">Open live site</span></div></a>
+  </main>
+</div>
+<footer>
+  <div class="wrap">
+    <h2>Need a website like these?</h2>
+    <p>Landing pages from $250, full business websites from $600. Message me on Contra and I'll reply with ideas within 24 hours.</p>
+    <a class="hire" href="https://contra.com/ben_binu_2qnpqyfo">Message me on Contra</a>
+    <div class="small"><span>© Ben Binu · Coimbatore, India</span><span>All projects are concept designs with fictional brands.</span></div>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/motion-core.js"></script>
+<script>
+if(Motion.ok){Motion.smooth();Motion.intro(document.querySelector('h1'),['.lede']);Motion.reveals('.proj, footer h2, footer p, footer .hire');Motion.magnetic('.hire');}
+</script>
+</body>
+</html>
