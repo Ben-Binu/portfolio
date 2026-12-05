@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerline — Books that check themselves</title>
+<link rel="stylesheet" href="../assets/motion-core.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --paper:#EEF3EC; --rule:#C9D9C4; --ink:#1D2B24; --ink2:#4E6157;
+  --red:#D9442B; --white:#FFFFFF; --green:#2E7D4F;
+  --sans:"Instrument Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+
+/* nav */
+nav{display:flex;align-items:center;justify-content:space-between;padding:26px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;letter-spacing:-.02em;text-decoration:none}
+.logo svg{width:28px;height:28px}
+.links{display:flex;gap:34px;font-size:15px;font-weight:500;color:var(--ink2)}
+.links a{text-decoration:none}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--sans);padding:12px 20px;border-radius:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{background:#2c3f35}
+.btn.ghost:hover{background:rgba(29,43,36,.06)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center;padding:56px 0 96px}
+h1{font-size:68px;line-height:1.02;letter-spacing:-.035em;font-weight:700;max-width:9.5em}
+.lede{font-size:20px;color:var(--ink2);margin:26px 0 34px;max-width:30em}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.fine{margin-top:18px;font-size:14px;color:var(--ink2)}
+
+/* the ledger */
+.ledger{background:var(--white);border-radius:14px;box-shadow:0 1px 0 var(--rule),0 30px 60px -30px rgba(29,43,36,.35);overflow:hidden;position:relative}
+.ledger-head{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--rule)}
+.ledger-head b{font-size:15px}
+.ledger-head span{font:500 12px var(--mono);color:var(--ink2)}
+table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13.5px}
+th{text-align:left;font-weight:500;color:var(--ink2);font-size:12px;padding:10px 22px;background:#F7FAF6;border-bottom:1px solid var(--rule)}
+td{padding:13px 22px;border-bottom:1px solid #E4ECE1;white-space:nowrap}
+td.num,th.num{text-align:right}
+tr.flag td{background:#FFF6F3}
+.mark{position:relative;display:inline-block}
+.mark svg{position:absolute;inset:-9px -12px;width:calc(100% + 24px);height:calc(100% + 18px);overflow:visible}
+.mark path{fill:none;stroke:var(--red);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:260;stroke-dashoffset:260;animation:draw 1.1s 1.3s ease-out forwards}
+.strike{position:relative}
+.strike::after{content:"";position:absolute;left:-3px;right:-3px;top:52%;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;animation:strike .5s 2.1s ease-out forwards}
+.fix{color:var(--red);font-weight:500;margin-left:8px;opacity:0;animation:fade .4s 2.4s forwards}
+.note-row td{padding:4px 22px 14px;background:#FFF6F3;white-space:normal}
+.note{display:flex;align-items:center;gap:18px;justify-content:space-between;font-family:var(--sans);background:var(--ink);color:var(--paper);border-radius:12px;padding:14px 16px;font-size:13.5px;line-height:1.45;opacity:0;transform:translateY(6px);animation:pop .5s 2.7s ease-out forwards}
+.note small{display:block;white-space:nowrap;font:500 11px var(--mono);color:#9EB5A8;margin-bottom:6px}
+.note .acts{display:flex;gap:8px;flex-shrink:0}
+.note .acts span{font-size:12px;font-weight:600;padding:6px 10px;border-radius:7px;background:var(--red);color:#fff}
+.note .acts span+span{background:transparent;border:1px solid #4E6157;color:var(--paper)}
+.ledger-foot{display:flex;justify-content:space-between;padding:14px 22px;font:500 13px var(--mono);background:#F7FAF6}
+.ledger-foot .ok{color:var(--green)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes strike{to{transform:scaleX(1)}}
+@keyframes fade{to{opacity:1}}
+@keyframes pop{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mark path,.strike::after,.fix,.note{animation:none;stroke-dashoffset:0;opacity:1;transform:none}.strike::after{transform:scaleX(1)}}
+
+/* lined paper section */
+.lined{background:
+  repeating-linear-gradient(to bottom,transparent 0,transparent 35px,var(--rule) 35px,var(--rule) 36px);
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.catches{padding:96px 0}
+h2{font-size:46px;letter-spacing:-.03em;line-height:1.08;font-weight:700;max-width:14em}
+.sub{color:var(--ink2);font-size:19px;margin-top:16px;max-width:34em}
+.catch-list{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:2px solid var(--ink)}
+.catch{padding:28px 28px 32px 0;border-right:1px solid var(--rule)}
+.catch+.catch{padding-left:28px}
+.catch:last-child{border-right:0}
+.catch .eg{font:500 14px var(--mono);background:var(--white);display:inline-block;padding:6px 10px;border-radius:6px;margin-bottom:18px;border:1px solid var(--rule)}
+.catch .eg em{font-style:normal;color:var(--red)}
+.catch h3{font-size:21px;letter-spacing:-.01em;margin-bottom:8px}
+.catch p{color:var(--ink2);font-size:16px}
+
+/* month close */
+.close{padding:110px 0;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;padding:22px 0;border-bottom:1px solid var(--rule)}
+.steps li::before{content:counter(s);font:500 15px var(--mono);color:var(--red);padding-top:3px}
+.steps b{display:block;font-size:19px;margin-bottom:4px}
+.steps span{color:var(--ink2);font-size:16px}
+.time{background:var(--ink);color:var(--paper);border-radius:16px;padding:40px}
+.time .big{font-size:96px;font-weight:700;letter-spacing:-.05em;line-height:1}
+.time .big small{font-size:28px;letter-spacing:0;font-weight:600;margin-left:6px}
+.time p{color:#B7C9BF;margin-top:12px;max-width:22em}
+.bar{margin-top:32px}
+.bar div{display:flex;justify-content:space-between;font:500 13px var(--mono);color:#B7C9BF;margin-bottom:8px}
+.bar i{display:block;height:10px;border-radius:5px;background:#33473D;margin-bottom:22px}
+.bar i b{display:block;height:100%;border-radius:5px;background:var(--paper)}
+.bar i.fast b{background:var(--red)}
+
+/* pricing */
+.pricing{padding:20px 0 110px}
+.plans{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:0;margin-top:48px;background:var(--white);border-radius:16px;border:1px solid var(--rule)}
+.plan{padding:36px 32px}
+.plan+.plan{border-left:1px solid var(--rule)}
+.plan.main{background:var(--ink);color:var(--paper);border-radius:16px;margin:-12px 0;padding:48px 36px;box-shadow:0 30px 60px -30px rgba(29,43,36,.5)}
+.plan h3{font-size:18px}
+.plan .price{font-size:52px;font-weight:700;letter-spacing:-.04em;margin:14px 0 4px}
+.plan .price small{font-size:16px;font-weight:500;color:var(--ink2);letter-spacing:0}
+.plan.main .price small{color:#B7C9BF}
+.plan .for{font-size:15px;color:var(--ink2);margin-bottom:24px}
+.plan.main .for{color:#B7C9BF}
+.plan ul{list-style:none;font-size:15.5px;margin-bottom:30px}
+.plan li{padding:9px 0;border-top:1px solid var(--rule)}
+.plan.main li{border-color:#33473D}
+.plan.main .btn{background:var(--red);border-color:var(--red);color:#fff}
+
+/* footer cta */
+.end{background:var(--ink);color:var(--paper);padding:100px 0 40px}
+.end h2{color:var(--paper);font-size:58px;max-width:12em}
+.end .cta-row{margin-top:34px}
+.end .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.end .btn.ghost{background:transparent;color:var(--paper);border-color:#4E6157}
+.foot{display:flex;justify-content:space-between;margin-top:90px;padding-top:24px;border-top:1px solid #33473D;font-size:14px;color:#9EB5A8}
+
+@media (max-width:900px){
+  .wrap{padding:0 22px}
+  .links{display:none}
+  .hero,.close{grid-template-columns:1fr;gap:40px}
+  h1{font-size:46px}
+  h2{font-size:34px}
+  .catch-list,.plans{grid-template-columns:1fr}
+  .catch,.catch+.catch{padding:24px 0;border-right:0;border-bottom:1px solid var(--rule)}
+  .plan+.plan{border-left:0;border-top:1px solid var(--rule)}
+  .plan.main{margin:0}
+  table{font-size:12px}
+  td,th{padding:11px 12px}
+  .hide-m{display:none}
+  .note{flex-direction:column;align-items:flex-start}
+  .time .big{font-size:72px}
+  .end h2{font-size:40px}
+}
+.plan{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.plan:not(.main):hover{transform:translateY(-6px);box-shadow:0 24px 40px -28px rgba(29,43,36,.45)}
+.catch .eg{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.catch:hover .eg{transform:translateY(-4px) rotate(-1deg)}
+.ledger{transform-style:preserve-3d;will-change:transform}
+.note .acts span{cursor:pointer;transition:filter .2s}
+.note .acts span:hover{filter:brightness(1.1)}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <nav>
+    <a class="logo" href="#"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5" fill="#1D2B24"/><path d="M8 10h12M8 14h12M8 18h7" stroke="#EEF3EC" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="18" r="2.6" fill="#D9442B"/></svg>Ledgerline</a>
+    <div class="links"><a href="#catches">What it catches</a><a href="#close">Month-end</a><a href="#pricing">Pricing</a></div>
+    <a class="btn ghost" href="#pricing">Start free</a>
+  </nav>
+</header>
+
+<main>
+<section class="wrap hero">
+  <div>
+    <h1>Books that check themselves.</h1>
+    <p class="lede">Ledgerline reads every transaction as it lands, catches the duplicate charges and miscategorised receipts, and tells you in plain words before your accountant does.</p>
+    <div class="cta-row"><a class="btn" href="#pricing">Connect your bank</a><a class="btn ghost" href="#catches">See what it catches</a></div>
+    <p class="fine">Free for your first 200 transactions. No card needed.</p>
+  </div>
+
+  <div class="ledger" role="img" aria-label="A ledger where Ledgerline has circled a duplicate charge and suggested removing it">
+    <div class="ledger-head"><b>November · Business checking</b><span>142 transactions</span></div>
+    <table>
+      <thead><tr><th>Date</th><th>Description</th><th class="hide-m">Category</th><th class="num">Amount</th></tr></thead>
+      <tbody>
+        <tr><td>Nov 18</td><td>Canvasly — Pro plan</td><td class="hide-m">Software</td><td class="num">−$15.00</td></tr>
+        <tr><td>Nov 18</td><td>Client: Harbor &amp; Co.</td><td class="hide-m">Income</td><td class="num" style="color:#2E7D4F">+$2,400.00</td></tr>
+        <tr class="flag"><td>Nov 19</td><td><span class="mark">PixelSuite<svg viewBox="0 0 120 40" preserveAspectRatio="none"><path d="M6 22 C 10 4, 108 2, 114 18 C 118 34, 20 40, 8 26 C 4 20, 14 10, 30 8"/></svg></span></td><td class="hide-m">Software</td><td class="num"><span class="strike">−$59.99</span></td></tr>
+        <tr class="flag"><td>Nov 19</td><td>PixelSuite</td><td class="hide-m">Software</td><td class="num">−$59.99</td></tr>
+        <tr class="note-row"><td colspan="4"><div class="note"><div><small>Ledgerline · 2 fixes</small>PixelSuite charged you twice on Nov 19. One of these is a duplicate — want me to flag it for a refund?</div><div class="acts"><span>Flag refund</span><span>Ignore</span></div></div></td></tr>
+        <tr><td>Nov 20</td><td>Rideshare — airport</td><td class="hide-m"><span class="strike" style="--d:0">Meals</span><span class="fix">Travel</span></td><td class="num">−$38.40</td></tr>
+        <tr><td>Nov 21</td><td>Coworking day pass</td><td class="hide-m">Rent</td><td class="num">−$25.00</td></tr>
+      </tbody>
+    </table>
+    
+    <div class="ledger-foot"><span>Balance checked</span><span class="ok">● 140 of 142 look right</span></div>
+  </div>
+</section>
+
+<section id="catches" class="lined">
+  <div class="wrap catches">
+    <h2>The mistakes that cost freelancers real money.</h2>
+    <p class="sub">Ledgerline watches for the small errors that pile up over a year, and explains each one so you can fix it in a tap.</p>
+    <div class="catch-list">
+      <div class="catch"><div class="eg">PixelSuite <em>×2</em> · Nov 19</div><h3>Duplicate charges</h3><p>Two identical charges within days of each other get flagged, with a ready-made refund note for the merchant.</p></div>
+      <div class="catch"><div class="eg">Rideshare → <em>Travel</em>, not Meals</div><h3>Wrong categories</h3><p>It learns how you work. A ride to the airport is travel, a lunch with a client is a deductible meal.</p></div>
+      <div class="catch"><div class="eg">Invoice #0142 · <em>21 days late</em></div><h3>Unpaid invoices</h3><p>It matches payments to invoices and drafts a polite reminder when a client goes quiet.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="close" class="wrap close">
+  <div>
+    <h2>Close the month on the 1st, not the 15th.</h2>
+    <ol class="steps" style="margin-top:36px">
+      <li><div><b>Connect your bank and cards</b><span>Read-only access through your bank's own secure login.</span></div></li>
+      <li><div><b>Review what Ledgerline flagged</b><span>Usually a handful of items, each with a suggested fix.</span></div></li>
+      <li><div><b>Send the report to your accountant</b><span>A clean profit and loss, exported as PDF or CSV.</span></div></li>
+    </ol>
+  </div>
+  <div class="time">
+    <div class="big"><span data-count data-from="220" data-to="12">12</span><small>min</small></div>
+    <p>Average time to close a month for a solo business with around 150 transactions.</p>
+    <div class="bar">
+      <div><span>Spreadsheet</span><span>3 h 40 min</span></div><i><b style="width:100%"></b></i>
+      <div><span>Ledgerline</span><span>12 min</span></div><i class="fast"><b style="width:6%"></b></i>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="wrap pricing">
+  <h2>Simple pricing.</h2>
+  <p class="sub">Every plan includes bank sync, receipt capture and the error checks.</p>
+  <div class="plans">
+    <div class="plan"><h3>Starter</h3><div class="price">$0</div><p class="for">Up to 200 transactions a month</p><ul><li>1 bank account</li><li>Duplicate and category checks</li><li>CSV export</li></ul><a class="btn ghost" href="#">Start free</a></div>
+    <div class="plan main"><h3>Freelancer</h3><div class="price">$12<small> / month</small></div><p class="for">For solo businesses and contractors</p><ul><li>Unlimited transactions</li><li>Invoice matching and reminders</li><li>Accountant-ready reports</li><li>Quarterly tax estimates</li></ul><a class="btn" href="#">Try 30 days free</a></div>
+    <div class="plan"><h3>Studio</h3><div class="price">$29<small> / month</small></div><p class="for">For small teams up to 5 people</p><ul><li>Everything in Freelancer</li><li>Shared review queue</li><li>Multiple businesses</li></ul><a class="btn ghost" href="#">Talk to us</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="end">
+  <div class="wrap">
+    <h2>Stop finding mistakes in April.</h2>
+    <div class="cta-row"><a class="btn" href="#pricing">Connect your bank</a><a class="btn ghost" href="#catches">See what it catches</a></div>
+    <div class="foot"><span>Ledgerline — concept design</span><span>Privacy · Security · Help</span></div>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../assets/motion-core.js"></script>
+<script>
+(function(){
+  if(!Motion.ok){return;}
+  Motion.smooth();
+  Motion.intro(document.querySelector('h1'), ['.lede','.cta-row','.fine'],
+    gsap.from('.ledger',{y:70,opacity:0,duration:1.3,ease:'power3.out'}));
+  Motion.reveals('main h2, .sub, .catch, .steps li, .time, .plan, .end h2, .end .cta-row');
+  Motion.counters();
+  Motion.magnetic('.btn');
+  Motion.tilt(document.querySelector('.ledger'),5);
+  if(!Motion.reduce && !Motion.SHOT){
+    gsap.from('.bar i b',{width:0,duration:1.6,ease:'power3.out',stagger:.35,scrollTrigger:{trigger:'.time',start:'top 75%',once:true}});
+    gsap.to('.lined',{backgroundPosition:'0 120px',ease:'none',scrollTrigger:{trigger:'.lined',start:'top bottom',end:'bottom top',scrub:true}});
+  }
+})();
+</script>
+</body>
+</html>
