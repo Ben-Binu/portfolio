@@ -290,7 +290,7 @@ let renderer;
 try { renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false}); }
 catch (e) { document.documentElement.classList.add('no-webgl'); canvas.remove(); throw e; }
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.setPixelRatio(/video/.test(location.search) ? 0.5 : Math.min(devicePixelRatio, 1.5));
 renderer.setClearColor(0x070B1F, 1);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
