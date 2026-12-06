@@ -27,7 +27,8 @@ jobs:
       - name: Prepare site
         run: |
           mkdir _site
-          cp -r index.html send.html assets ledgerline tidewater brightside shots _site/
+          for d in */; do case "$d" in tools/|_site/) ;; *) cp -r "$d" _site/ ;; esac; done
+          cp index.html send.html _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
