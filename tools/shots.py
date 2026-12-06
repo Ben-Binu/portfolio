@@ -1,4 +1,4 @@
-"""Make portfolio screenshots of each site.
+"""Make portfolio screenshots of every site folder (any folder with an index.html).
 Usage: python tools/shots.py <base_url> <out_dir>
 """
 import sys, os, asyncio
@@ -6,7 +6,9 @@ from playwright.async_api import async_playwright
 from PIL import Image, ImageDraw
 
 BASE, OUT = sys.argv[1].rstrip('/'), sys.argv[2]
-PAGES = ['ledgerline', 'tidewater', 'brightside']
+SKIP = {'assets', 'tools', 'shots', '_site'}
+PAGES = sorted(d for d in os.listdir('.') if d not in SKIP and not d.startswith('.') and os.path.isfile(os.path.join(d, 'index.html')))
+ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
 os.makedirs(OUT, exist_ok=True)
 
 
@@ -20,7 +22,7 @@ async def grab(b, url, path, w, h, scale=1, full=False):
 
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch()
+        b = await p.chromium.launch(args=ARGS)
         for n in PAGES:
             await grab(b, f'{BASE}/{n}/', f'/tmp/{n}-cover.png', 1600, 1200)
             await grab(b, f'{BASE}/{n}/?shot', f'/tmp/{n}-full.png', 1600, 1200, full=True)
