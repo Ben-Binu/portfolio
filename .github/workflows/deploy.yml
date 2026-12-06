@@ -4,12 +4,12 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,11 +19,25 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install playwright pillow && python -m playwright install --with-deps chromium
+      - run: which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
       - name: Take screenshots
         run: |
           python -m http.server 8000 &
           sleep 2
           python tools/shots.py http://localhost:8000 shots
+      - name: Record videos for new sites
+        run: |
+          mkdir -p videos
+          NEW=""
+          for d in */; do n="${d%/}"; case "$n" in assets|tools|shots|videos|_site) continue;; esac
+            [ -f "$n/index.html" ] && [ ! -f "videos/$n.mp4" ] && NEW="$NEW,$n"; done
+          NEW="${NEW#,}"
+          if [ -n "$NEW" ]; then
+            python tools/video.py http://localhost:8000 videos "$NEW"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add videos/*.mp4 && git commit -m "Add site videos: $NEW" && git push
+          fi
       - name: Prepare site
         run: |
           mkdir _site
