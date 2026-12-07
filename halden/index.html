@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halden — Build your daypack</title>
+<meta name="description" content="Pick a colour, a fabric and a size, add your initials, and watch the Halden daypack change as you build it. A product page concept by Ben Binu.">
+<link rel="stylesheet" href="../assets/motion-core.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;800&family=Karla:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#EEF0EC;--ink:#1D2320;--ink2:#5E6862;--line:#D3D8D2;--white:#fff;--c:#5B7553;--tint:#DCE5D6;
+  --d:"Epilogue",system-ui,sans-serif;--f:"Karla",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-family:var(--d);font-weight:800;font-size:24px;letter-spacing:-.04em;text-decoration:none}
+.links{display:flex;gap:26px;font-size:15px;color:var(--ink2);align-items:center}
+.links a{text-decoration:none}
+.bag{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
+.bag b{min-width:24px;height:24px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;padding:0 6px}
+
+.shop{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;padding:6px 0 80px;align-items:start}
+.stage{position:sticky;top:20px;border-radius:28px;background:var(--tint);height:640px;display:grid;place-items:center;overflow:hidden;transition:background-color .6s}
+.stage svg{width:78%;max-width:470px;height:auto;overflow:visible}
+.stage .shadow{position:absolute;bottom:68px;left:50%;width:300px;height:26px;margin-left:-150px;border-radius:50%;background:rgba(29,35,32,.18);filter:blur(8px)}
+.stage .note{position:absolute;left:28px;bottom:24px;font-size:14px;color:var(--ink2)}
+.stage .big{position:absolute;right:26px;top:22px;font-family:var(--d);font-weight:800;font-size:15px;color:var(--ink2)}
+#pack{transform-origin:50% 100%}
+
+.panel h1{font-family:var(--d);font-weight:800;font-size:60px;line-height:.98;letter-spacing:-.045em;margin-top:22px}
+.panel .lede{color:var(--ink2);margin:14px 0 26px;max-width:28em}
+.price{font-family:var(--d);font-weight:800;font-size:32px;letter-spacing:-.03em}
+.price small{font-family:var(--f);font-size:15px;font-weight:500;color:var(--ink2);margin-left:8px;letter-spacing:0}
+.opt{border-top:1px solid var(--line);padding:18px 0}
+.opt-h{display:flex;justify-content:space-between;font-size:15px;margin-bottom:12px}
+.opt-h b{font-weight:600}
+.opt-h span{color:var(--ink2)}
+.swatches{display:flex;gap:12px}
+.sw{width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.sw::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--ink);opacity:0;transform:scale(.85);transition:opacity .2s,transform .2s}
+.sw[aria-pressed=true]::after{opacity:1;transform:scale(1)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg.two{grid-template-columns:1fr 1fr}
+.seg button{font:500 15px var(--f);text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);cursor:pointer;line-height:1.3}
+.seg button small{display:block;color:var(--ink2);font-size:13px}
+.seg button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.mono{display:flex;gap:10px;align-items:center}
+.mono input{font:700 18px var(--d);letter-spacing:.2em;text-transform:uppercase;width:120px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--white);color:var(--ink)}
+.mono span{font-size:14px;color:var(--ink2)}
+.buy{display:flex;gap:12px;margin-top:22px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 26px;border-radius:99px;font:700 16px var(--f);background:var(--ink);color:#fff;border:0;cursor:pointer;flex:1}
+.btn:hover{background:#333C37}
+.ship{font-size:14px;color:var(--ink2);margin-top:12px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:99px;font-size:15px;font-weight:500;transition:transform .45s cubic-bezier(.3,1.3,.5,1),opacity .3s;z-index:5;opacity:0}
+.toast.on{transform:translate(-50%,0);opacity:1}
+
+section{padding:20px 0 100px}
+h2{font-family:var(--d);font-weight:800;font-size:46px;line-height:1.02;letter-spacing:-.04em;max-width:14em}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.feats div{border-top:2px solid var(--ink);padding-top:16px}
+.feats h3{font-family:var(--d);font-weight:600;font-size:20px;letter-spacing:-.02em;margin-bottom:6px}
+.feats p{color:var(--ink2);font-size:16px}
+footer{display:flex;justify-content:space-between;padding:26px 0 34px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
+
+@media (max-width:960px){.shop{grid-template-columns:1fr}.stage{position:relative;top:0;height:480px}.panel h1{font-size:46px}.feats{grid-template-columns:1fr}.links a{display:none}}
+@media (max-width:520px){.wrap{padding:0 16px}.stage{height:380px}.seg{grid-template-columns:1fr}.seg.two{grid-template-columns:1fr 1fr}h2{font-size:36px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="logo" href="#">halden</a>
+  <div class="links"><a href="#made">How it is made</a><a href="#">Journal</a><span class="bag">Bag <b id="count">0</b></span></div>
+</nav>
+
+<main class="shop">
+  <div class="stage" id="stage">
+    <span class="big" id="litres">18 litres</span>
+    <div class="shadow" id="shadow"></div>
+    <svg id="pack" viewBox="0 0 400 480" role="img" aria-label="Preview of your daypack">
+      <defs>
+        <pattern id="tx-canvas" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3h6M3 0v6" stroke="rgba(0,0,0,.07)" stroke-width="1"/></pattern>
+        <pattern id="tx-nylon" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0h10v5H0z" fill="rgba(255,255,255,.05)"/><path d="M0 5h10" stroke="rgba(0,0,0,.08)"/><path d="M5 0v10" stroke="rgba(0,0,0,.05)"/></pattern>
+        <linearGradient id="tx-waxed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+        <linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset=".25" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+      </defs>
+      <!-- carry handle -->
+      <path d="M170 62c0-26 60-26 60 0" fill="none" stroke="#1D2320" stroke-width="10" stroke-linecap="round"/>
+      <!-- shoulder straps peeking out -->
+      <path d="M92 110c-22 40-26 170-8 300" fill="none" stroke="#1D2320" stroke-width="16" stroke-linecap="round" opacity=".85"/>
+      <path d="M308 110c22 40 26 170 8 300" fill="none" stroke="#1D2320" stroke-width="16" stroke-linecap="round" opacity=".85"/>
+      <!-- body -->
+      <g class="fabric">
+        <path id="body" d="M84 120c0-36 26-60 62-60h108c36 0 62 24 62 60v280c0 26-18 42-44 42H128c-26 0-44-16-44-42z"/>
+        <path class="tex" d="M84 120c0-36 26-60 62-60h108c36 0 62 24 62 60v280c0 26-18 42-44 42H128c-26 0-44-16-44-42z"/>
+        <path d="M84 120c0-36 26-60 62-60h108c36 0 62 24 62 60v280c0 26-18 42-44 42H128c-26 0-44-16-44-42z" fill="url(#shade)"/>
+      </g>
+      <!-- top zip -->
+      <path d="M112 106c20-22 156-22 176 0" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="3" stroke-dasharray="4 3"/>
+      <circle cx="286" cy="104" r="5" fill="#C9CFC9"/><path d="M286 108v22" stroke="#1D2320" stroke-width="4" stroke-linecap="round"/>
+      <!-- front pocket -->
+      <g class="fabric">
+        <path id="pocket" d="M118 262h164c10 0 18 8 18 18v90c0 26-18 42-44 42H144c-26 0-44-16-44-42v-90c0-10 8-18 18-18z"/>
+        <path class="tex" d="M118 262h164c10 0 18 8 18 18v90c0 26-18 42-44 42H144c-26 0-44-16-44-42v-90c0-10 8-18 18-18z"/>
+        <path d="M118 262h164c10 0 18 8 18 18v90c0 26-18 42-44 42H144c-26 0-44-16-44-42v-90c0-10 8-18 18-18z" fill="#000" opacity=".08"/>
+      </g>
+      <path d="M110 286h180" stroke="rgba(0,0,0,.35)" stroke-width="3" stroke-dasharray="4 3"/>
+      <circle cx="122" cy="286" r="5" fill="#C9CFC9"/><path d="M122 290v20" stroke="#1D2320" stroke-width="4" stroke-linecap="round"/>
+      <!-- compression straps -->
+      <rect x="128" y="150" width="14" height="96" rx="4" fill="#1D2320"/><rect x="258" y="150" width="14" height="96" rx="4" fill="#1D2320"/>
+      <rect x="124" y="214" width="22" height="16" rx="3" fill="#C9CFC9"/><rect x="254" y="214" width="22" height="16" rx="3" fill="#C9CFC9"/>
+      <!-- leather patch with initials -->
+      <rect id="patch" x="164" y="168" width="72" height="50" rx="8" fill="#8B5E3C"/>
+      <rect x="168" y="172" width="64" height="42" rx="6" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <text id="initials" x="200" y="201" text-anchor="middle" font-family="Epilogue,sans-serif" font-weight="800" font-size="17" letter-spacing="3" fill="#F3E6D6">H</text>
+    </svg>
+    <span class="note" id="note">Shown in Moss, waxed cotton</span>
+  </div>
+
+  <div class="panel">
+    <h1>The Halden daypack</h1>
+    <p class="lede">One roomy main pocket, a laptop sleeve and nothing that rattles. Build it in the colour and fabric you will actually carry.</p>
+    <div class="price"><span id="price">$148</span><small id="priceNote">Free shipping and returns</small></div>
+
+    <div class="opt">
+      <div class="opt-h"><b>Colour</b><span id="cName">Moss</span></div>
+      <div class="swatches" id="swatches"></div>
+    </div>
+    <div class="opt">
+      <div class="opt-h"><b>Fabric</b><span id="mName"></span></div>
+      <div class="seg" id="mats"></div>
+    </div>
+    <div class="opt">
+      <div class="opt-h"><b>Size</b><span id="sName"></span></div>
+      <div class="seg two" id="sizes"></div>
+    </div>
+    <div class="opt">
+      <div class="opt-h"><b>Initials on the patch</b><span>+$12</span></div>
+      <div class="mono"><input id="mono" maxlength="3" value="" placeholder="ABC" aria-label="Initials, up to three letters"><span>Pressed into vegetable-tanned leather</span></div>
+    </div>
+    <div class="buy"><button class="btn" id="add">Add to bag</button></div>
+    <p class="ship" id="ship">Ships in 2 days. Made to order with your initials in 5 days.</p>
+  </div>
+</main>
+
+<section id="made">
+  <h2>Built to be carried every day for ten years.</h2>
+  <div class="feats">
+    <div><h3>Fabric you can choose</h3><p>Heavy canvas, recycled nylon or waxed cotton that darkens and softens the longer you own it.</p></div>
+    <div><h3>A patch that is yours</h3><p>Up to three initials pressed by hand into leather from a tannery that uses plant tannins, not chrome.</p></div>
+    <div><h3>Repairs for life</h3><p>Send it back when a zip or strap gives out. We fix it for free, for as long as you own it.</p></div>
+  </div>
+</section>
+<footer><span>Halden is a concept brand.</span><span>Designed and built by <a href="https://contra.com/ben_binu_2qnpqyfo">Ben Binu</a></span></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../assets/motion-core.js"></script>
+<script>
+(function(){
+  var M=window.Motion||{reduce:true,SHOT:false,ok:false}, instant=M.reduce||M.SHOT||!window.gsap;
+  var $=function(id){return document.getElementById(id);};
+  var COLORS=[{id:'moss',name:'Moss',c:'#5B7553',t:'#DCE5D6'},{id:'clay',name:'Clay',c:'#B5654A',t:'#F1DDD3'},{id:'ink',name:'Ink',c:'#2B3A55',t:'#D8DEE9'},{id:'sand',name:'Sand',c:'#C4AD80',t:'#F0E8D7'},{id:'fog',name:'Fog',c:'#9AA4A8',t:'#E3E7E8'}];
+  var MATS=[{id:'canvas',name:'Canvas',note:'Heavy and matte',add:0,fill:'url(#tx-canvas)'},{id:'nylon',name:'Recycled nylon',note:'Light, sheds rain',add:10,fill:'url(#tx-nylon)'},{id:'waxed',name:'Waxed cotton',note:'Ages like leather',add:20,fill:'url(#tx-waxed)'}];
+  var SIZES=[{id:'18',name:'18 litres',note:'Fits a 14" laptop',add:0,scale:.92},{id:'24',name:'24 litres',note:'Fits a 16" laptop',add:16,scale:1.04}];
+  var BASE=128, st={c:COLORS[0],m:MATS[2],s:SIZES[0],mono:''}, count=0;
+
+  $('swatches').innerHTML=COLORS.map(function(c){return '<button class="sw" data-c="'+c.id+'" style="background:'+c.c+'" aria-label="'+c.name+'"></button>';}).join('');
+  $('mats').innerHTML=MATS.map(function(m){return '<button data-m="'+m.id+'">'+m.name+'<small>'+m.note+(m.add?' · +$'+m.add:'')+'</small></button>';}).join('');
+  $('sizes').innerHTML=SIZES.map(function(s){return '<button data-s="'+s.id+'">'+s.name+'<small>'+s.note+(s.add?' · +$'+s.add:'')+'</small></button>';}).join('');
+
+  var shownPrice={v:0};
+  function total(){return BASE+st.m.add+st.s.add+(st.mono?12:0);}
+  function render(changed){
+    [].forEach.call(document.querySelectorAll('.fabric > path:first-child'),function(p){p.setAttribute('fill',st.c.c);});
+    [].forEach.call(document.querySelectorAll('.fabric .tex'),function(p){p.setAttribute('fill',st.m.fill);});
+    $('stage').style.backgroundColor=st.c.t;
+    $('initials').textContent=(st.mono||'H').toUpperCase();
+    $('cName').textContent=st.c.name;$('mName').textContent=st.m.name;$('sName').textContent=st.s.name;$('litres').textContent=st.s.name;
+    $('note').textContent='Shown in '+st.c.name+', '+st.m.name.toLowerCase()+(st.mono?', initials '+st.mono.toUpperCase():'');
+    $('ship').textContent=st.mono?'Made to order with your initials. Ships in 5 days.':'Ships in 2 days. Made to order with your initials in 5 days.';
+    [].forEach.call(document.querySelectorAll('[data-c]'),function(b){b.setAttribute('aria-pressed',String(b.dataset.c===st.c.id));});
+    [].forEach.call(document.querySelectorAll('[data-m]'),function(b){b.setAttribute('aria-pressed',String(b.dataset.m===st.m.id));});
+    [].forEach.call(document.querySelectorAll('[data-s]'),function(b){b.setAttribute('aria-pressed',String(b.dataset.s===st.s.id));});
+    var t=total();
+    if(instant||!changed){shownPrice.v=t;$('price').textContent='$'+t;}
+    else gsap.to(shownPrice,{v:t,duration:.5,ease:'power2.out',onUpdate:function(){$('price').textContent='$'+Math.round(shownPrice.v);}});
+    var sc=st.s.scale;
+    if(instant||!changed){$('pack').style.transform='scale('+sc+')';}
+    else if(changed==='size'){gsap.to('#pack',{scale:sc,duration:.6,ease:'back.out(1.6)'});gsap.to('#shadow',{scaleX:sc,duration:.6});}
+    else if(changed==='color'||changed==='mat'){gsap.fromTo('#pack',{rotate:-3},{rotate:0,duration:.7,ease:'elastic.out(1,.35)'});}
+  }
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-c],[data-m],[data-s]');if(!b)return;
+    if(b.dataset.c){st.c=COLORS.filter(function(x){return x.id===b.dataset.c;})[0];render('color');}
+    if(b.dataset.m){st.m=MATS.filter(function(x){return x.id===b.dataset.m;})[0];render('mat');}
+    if(b.dataset.s){st.s=SIZES.filter(function(x){return x.id===b.dataset.s;})[0];render('size');}});
+  $('mono').addEventListener('input',function(){this.value=this.value.replace(/[^a-z]/gi,'').slice(0,3);st.mono=this.value;render('mono');if(!instant)gsap.fromTo('#patch',{scale:1.12,transformOrigin:'50% 50%'},{scale:1,duration:.4,ease:'back.out(3)'});});
+  $('add').addEventListener('click',function(){count++;
+    var done=function(){$('count').textContent=count;$('toast').textContent='Added: '+st.c.name+' '+st.m.name.toLowerCase()+' daypack, '+st.s.name+(st.mono?', '+st.mono.toUpperCase():'');$('toast').classList.add('on');clearTimeout(window.__tt);window.__tt=setTimeout(function(){$('toast').classList.remove('on');},2400);};
+    if(instant){done();return;}
+    gsap.timeline().to('#pack',{y:-46,duration:.28,ease:'power2.out'}).to('#pack',{y:0,duration:.5,ease:'bounce.out'}).add(done,.3)
+      .fromTo('#count',{scale:1.6},{scale:1,duration:.45,ease:'back.out(3)'},.3);
+    gsap.timeline().to('#shadow',{scaleX:.6,opacity:.5,duration:.28}).to('#shadow',{scaleX:1,opacity:1,duration:.5,ease:'bounce.out'});
+  });
+
+  render(null);
+  if(M.ok&&!instant){
+    M.smooth();
+    M.intro(document.querySelector('h1'),['.panel .lede','.panel .price','.opt','.buy'],gsap.timeline()
+      .from('#pack',{y:60,opacity:0,duration:1,ease:'power3.out'})
+      .from('#shadow',{scaleX:.3,opacity:0,duration:1,ease:'power3.out'},'<'));
+    // idle sway so the product feels physical
+    gsap.to('#pack',{rotate:1.2,duration:2.6,ease:'sine.inOut',yoyo:true,repeat:-1,delay:1.4});
+    M.reveals('#made h2, .feats > div');
+  }
+})();
+</script>
+</body>
+</html>
