@@ -25,10 +25,53 @@ DEMOS = {
     'hollis': [('[data-i="refund"]', 6.5), ('#lim', 1.6), ('#swPause', 1.2)],
 }
 HOLDS = {'hollis': 6.5}  # seconds to watch the hero before scrolling
+# timed pages (the showreel): fixed size, frame rate and length, no scrolling
+REELS = {'reel': {'size': (1280, 720), 'fps': 30, 'crf': 21}}
 os.makedirs(OUT, exist_ok=True)
 
 
+async def record_reel(b, name, conf):
+    w, h = conf['size']
+    fps = conf['fps']
+    ctx = await b.new_context(viewport={'width': w, 'height': h})
+    pg = await ctx.new_page()
+    if LOCAL:
+        g = {'__name__': 'x', '__file__': os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shots.py')}
+        sys_argv = sys.argv
+        sys.argv = ['x', BASE, '/tmp', '--local']
+        exec(open(g['__file__']).read().split('async def main')[0], g)
+        sys.argv = sys_argv
+        await g['local_routes'](pg)
+    await pg.clock.install()
+    await pg.goto(f'{BASE}/{name}/?video', wait_until='load')
+    for _ in range(240):  # real time: wait for fonts and every screenshot
+        if await pg.evaluate('window.REEL_READY === true'):
+            break
+        await asyncio.sleep(0.25)
+    else:
+        raise RuntimeError('reel never became ready')
+    await pg.clock.pause_at(await pg.evaluate('Date.now()') + 50)  # time moves only when we step it
+    length = await pg.evaluate('window.REEL_LENGTH')
+    frames = f'/tmp/frames-{name}'
+    shutil.rmtree(frames, ignore_errors=True)
+    os.makedirs(frames)
+    total = int(length * fps) + 1
+    for n in range(total):
+        await pg.clock.run_for(round((n + 1) * 1000 / fps) - round(n * 1000 / fps))
+        await pg.screenshot(path=f'{frames}/{n:05d}.jpg', type='jpeg', quality=92, timeout=180000)
+    await ctx.close()
+    out = f'{OUT}/{name}.mp4'
+    tmp = f'{OUT}/{name}.part.mp4'
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(fps), '-i', f'{frames}/%05d.jpg',
+                    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', str(conf['crf']), '-pix_fmt', 'yuv420p',
+                    '-movflags', '+faststart', tmp], check=True)
+    os.replace(tmp, out)
+    print('video', name, total, 'frames', os.path.getsize(out) // 1024, 'KB')
+
+
 async def record(b, name):
+    if name in REELS:
+        return await record_reel(b, name, REELS[name])
     ctx = await b.new_context(viewport={'width': W, 'height': H})
     pg = await ctx.new_page()
     if LOCAL:
@@ -41,6 +84,7 @@ async def record(b, name):
     await pg.clock.install()
     await pg.goto(f'{BASE}/{name}/?video', wait_until='load')
     await pg.wait_for_timeout(1500)  # real time: let fonts and scripts settle
+    await pg.clock.pause_at(await pg.evaluate('Date.now()') + 50)  # time moves only when we step it
     frames = f'/tmp/frames-{name}'
     shutil.rmtree(frames, ignore_errors=True)
     os.makedirs(frames)
