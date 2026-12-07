@@ -50,7 +50,7 @@ async def record_reel(b, name, conf):
         await asyncio.sleep(0.25)
     else:
         raise RuntimeError('reel never became ready')
-    await pg.clock.pause_at(await pg.evaluate('Date.now()') + 50)  # time moves only when we step it
+    await pg.clock.pause_at((await pg.evaluate('Date.now()') + 50) / 1000)  # time moves only when we step it
     length = await pg.evaluate('window.REEL_LENGTH')
     frames = f'/tmp/frames-{name}'
     shutil.rmtree(frames, ignore_errors=True)
@@ -84,7 +84,7 @@ async def record(b, name):
     await pg.clock.install()
     await pg.goto(f'{BASE}/{name}/?video', wait_until='load')
     await pg.wait_for_timeout(1500)  # real time: let fonts and scripts settle
-    await pg.clock.pause_at(await pg.evaluate('Date.now()') + 50)  # time moves only when we step it
+    await pg.clock.pause_at((await pg.evaluate('Date.now()') + 50) / 1000)  # time moves only when we step it
     frames = f'/tmp/frames-{name}'
     shutil.rmtree(frames, ignore_errors=True)
     os.makedirs(frames)
