@@ -1,0 +1,13 @@
+{
+  "name": "nook-waitlist-api",
+  "version": "1.0.0",
+  "description": "Referral waitlist API for Nook: Node.js + SQLite, no dependencies.",
+  "main": "server.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server.js",
+    "demo": "DEMO=1 ADMIN_TOKEN=demo node server.js",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}
