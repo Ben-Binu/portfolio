@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loop — Every meeting, already written up</title>
+<meta name="description" content="Loop joins your calls, writes the notes, assigns the follow-ups and answers questions about anything that was said.">
+<link rel="stylesheet" href="../assets/motion-core.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#F5F7FB;--ink:#14213D;--ink2:#56607A;--line:#DCE2EE;--coral:#FF6B4A;--coral2:#FFE3DB;--sky:#DCE8FF;--blue:#2F5BEA;--mint:#D9F5E8;--green:#16935E;--white:#fff;--f:"Onest",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 36px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.03em}
+.logo i{width:28px;height:28px;border-radius:50%;border:5px solid var(--coral);border-right-color:var(--ink)}
+.links{display:flex;gap:28px;font-size:15px;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:600;font-size:15.5px;background:var(--ink);color:#fff;border:0;cursor:pointer;transition:background-color .2s}
+.btn:hover{background:#23345C}
+.btn.light{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+
+.hero{text-align:center;padding:60px 0 50px}
+.rec{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:99px;padding:7px 14px 7px 10px;font-size:14px;font-weight:500;box-shadow:0 1px 0 var(--line);margin-bottom:28px}
+.rec b{width:10px;height:10px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 0 rgba(255,107,74,.5);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,107,74,0)}100%{box-shadow:0 0 0 0 rgba(255,107,74,0)}}
+h1{font-weight:800;font-size:84px;line-height:.98;letter-spacing:-.05em;max-width:11em;margin:0 auto}
+h1 .hl{color:var(--coral)}
+.lede{font-size:20px;color:var(--ink2);max-width:32em;margin:24px auto 32px}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(150px,auto);gap:16px;padding:40px 0 110px}
+.tile{background:#fff;border-radius:24px;padding:24px;box-shadow:0 1px 0 var(--line),0 30px 60px -45px rgba(20,33,61,.35);position:relative;overflow:hidden}
+.tile h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.tile p.k{font-size:14px;color:var(--ink2);margin-top:2px}
+.t-trans{grid-column:span 4;grid-row:span 2}
+.t-sum{grid-column:span 2;grid-row:span 2;background:var(--ink);color:#fff}
+.t-sum p.k{color:#A9B3CC}
+.t-act{grid-column:span 2;grid-row:span 2}
+.t-ask{grid-column:span 2;grid-row:span 2;background:var(--sky)}
+.t-stat{grid-column:span 2;background:var(--coral);color:#fff}
+.t-int{grid-column:span 2}
+
+.lines{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:12px}
+.lines li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;font-size:15.5px}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff}
+.lines small{display:block;font-size:12.5px;color:var(--ink2);font-weight:600}
+.caret{display:inline-block;width:2px;height:1em;background:var(--coral);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.wave{position:absolute;right:24px;top:24px;display:flex;gap:3px;align-items:center;height:22px}
+.wave i{width:3px;border-radius:2px;background:var(--coral);animation:wv 1s ease-in-out infinite}
+@keyframes wv{0%,100%{height:5px}50%{height:22px}}
+
+.sum{list-style:none;margin-top:20px;display:flex;flex-direction:column;gap:14px;font-size:15.5px}
+.sum li{padding-left:18px;position:relative}
+.sum li:before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:2px;background:var(--coral)}
+.todo{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.todo li{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;font-size:15px;padding:10px 12px;border-radius:12px;background:var(--bg)}
+.todo .box{width:20px;height:20px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;transition:background-color .25s,border-color .25s}
+.todo .box svg{width:12px;height:12px;opacity:0;transition:opacity .2s}
+.todo li.done .box{background:var(--green);border-color:var(--green)}
+.todo li.done .box svg{opacity:1}
+.todo li.done span{text-decoration:line-through;color:var(--ink2)}
+.todo em{font-style:normal;font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--coral2);color:#B33A1E}
+.q{margin-top:18px;background:#fff;border-radius:14px;padding:12px 14px;font-size:15px;font-weight:500;min-height:46px}
+.a{margin-top:12px;font-size:15px;line-height:1.5;opacity:0}
+.a mark{background:#FFF0B8;color:inherit;border-radius:4px;padding:0 3px}
+.a small{display:block;margin-top:8px;font-size:12.5px;color:var(--ink2)}
+.big{font-size:64px;font-weight:800;letter-spacing:-.05em;line-height:1;margin-top:10px}
+.t-stat p{font-size:15px;opacity:.9}
+.orbit{position:relative;height:120px;margin-top:6px}
+.orbit .hub{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:7px solid var(--coral);border-right-color:var(--ink)}
+.orbit .ring{position:absolute;left:50%;top:50%;width:180px;height:110px;margin:-55px 0 0 -90px;border:1.5px dashed var(--line);border-radius:50%}
+.orbit .app{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:12px;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff}
+
+.quote{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;padding-bottom:100px}
+.quote blockquote{font-size:38px;line-height:1.15;letter-spacing:-.03em;font-weight:600;max-width:20em}
+.quote cite{font-style:normal;color:var(--ink2);font-size:15px;display:block;margin-top:18px}
+.end{background:var(--ink);color:#fff;border-radius:32px;padding:80px 40px;text-align:center;margin-bottom:60px}
+.end h2{font-size:58px;font-weight:800;letter-spacing:-.045em;line-height:1}
+.end p{color:#A9B3CC;margin:18px auto 30px;max-width:30em;font-size:18px}
+.end .btn{background:var(--coral)}
+footer{padding:0 0 40px;color:var(--ink2);font-size:14px;display:flex;justify-content:space-between}
+@media (max-width:980px){.wrap{padding:0 20px}.links{display:none}h1{font-size:52px}.bento{grid-template-columns:1fr 1fr}.t-trans,.t-sum,.t-act,.t-ask,.t-stat,.t-int{grid-column:span 2;grid-row:auto}.quote{grid-template-columns:1fr}.quote blockquote{font-size:28px}.end h2{font-size:40px}footer{flex-direction:column;gap:6px}}
+@media (prefers-reduced-motion:reduce){.rec b,.wave i,.caret{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="logo" href="#"><i></i>Loop</a><div class="links"><a href="#how">Features</a><a href="#how">Integrations</a><a href="#start">Pricing</a></div><a class="btn" href="#start">Try Loop free</a></nav>
+
+<header class="hero">
+  <div class="rec"><b></b>Loop is taking notes in your 2:00 call</div>
+  <h1>Every meeting, <em class="hl" style="font-style:normal">already</em> written up.</h1>
+  <p class="lede">Loop joins your calls, writes the notes, hands out the follow-ups, and answers questions about anything that was said, weeks later.</p>
+  <div class="row"><a class="btn" href="#start">Try Loop free</a><a class="btn light" href="#how">See it work</a></div>
+</header>
+
+<section class="bento" id="how" aria-label="What Loop does">
+  <div class="tile t-trans">
+    <h3>Live transcript</h3><p class="k">Weekly product sync, 14 min in</p>
+    <div class="wave" aria-hidden="true"><i style="animation-delay:-.1s"></i><i style="animation-delay:-.5s"></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.7s"></i><i style="animation-delay:-.2s"></i></div>
+    <ul class="lines" id="lines"></ul>
+  </div>
+  <div class="tile t-sum">
+    <h3>Summary, ready when you hang up</h3><p class="k">Written in 9 seconds</p>
+    <ul class="sum" id="sum">
+      <li>Pricing page moves to two plans: Starter and Team.</li>
+      <li>Launch stays on 14 January. Onboarding emails are the risk.</li>
+      <li>Sam owns the annual-discount test, results by Friday.</li>
+    </ul>
+  </div>
+  <div class="tile t-act">
+    <h3>Follow-ups, already assigned</h3><p class="k">Sent to each owner after the call</p>
+    <ul class="todo" id="todo">
+      <li><b class="box"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.6 2.5L10 3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></b><span>Draft two-plan pricing page</span><em>Ana</em></li>
+      <li><b class="box"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.6 2.5L10 3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></b><span>Set up annual-discount test</span><em>Sam</em></li>
+      <li><b class="box"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.6 2.5L10 3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></b><span>Review onboarding emails</span><em>Kofi</em></li>
+    </ul>
+  </div>
+  <div class="tile t-ask">
+    <h3>Ask your meetings anything</h3><p class="k">Searches every call you've had</p>
+    <div class="q" id="q"></div>
+    <div class="a" id="a">Sam said the annual plan should be <mark>two months free, not 20% off</mark>, because customers understand it faster.<small>Product sync, 3 Dec, 14:12</small></div>
+  </div>
+  <div class="tile t-stat"><p>Time saved per person, every week</p><div class="big">4.6 h</div></div>
+  <div class="tile t-int"><h3>Works where you meet</h3><div class="orbit" aria-hidden="true"><div class="ring"></div><div class="hub"></div>
+    <div class="app" style="background:#2F5BEA">Call</div><div class="app" style="background:#16935E">Cal</div><div class="app" style="background:#7A4BD6">Chat</div><div class="app" style="background:#14213D">Docs</div></div></div>
+</section>
+
+<section class="quote">
+  <div><blockquote>"I stopped taking notes in March. Our team hasn't lost a decision since."</blockquote><cite>Mira Okafor, Head of Product at Fieldnote</cite></div>
+  <a class="btn light" href="#start">Read the story</a>
+</section>
+
+<section class="end" id="start">
+  <h2>Your next meeting writes itself.</h2>
+  <p>Free for your first 20 meetings. Connect your calendar and Loop joins the next call on its own.</p>
+  <a class="btn" href="#start">Try Loop free</a>
+</section>
+<footer><span>Loop is a concept product.</span><span>Designed and built by <a href="https://contra.com/ben_binu_2qnpqyfo" style="text-decoration:underline">Ben Binu</a></span></footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../assets/motion-core.js"></script>
+<script>
+(function(){
+  var M=window.Motion||{reduce:true,SHOT:false,ok:false}, instant=M.reduce||M.SHOT;
+  var $=function(id){return document.getElementById(id);};
+  var T=[
+    ['AN','#2F5BEA','Ana','I think three plans confuses people. Can we go to two?'],
+    ['SM','#16935E','Sam','Agreed. And for annual, two months free reads better than twenty percent off.'],
+    ['KO','#7A4BD6','Kofi','Fine by me. My worry is the onboarding emails before the fourteenth.']];
+  var ul=$('lines');
+  function line(t,full){var li=document.createElement('li');li.innerHTML='<span class="av" style="background:'+t[1]+'">'+t[0]+'</span><div><small>'+t[2]+'</small><span class="tx"></span></div>';ul.appendChild(li);
+    var tx=li.querySelector('.tx');if(full){tx.textContent=t[3];return Promise.resolve();}
+    if(window.gsap)gsap.from(li,{y:12,opacity:0,duration:.4});
+    return new Promise(function(res){var k=0,c=document.createElement('i');c.className='caret';(function step(){k+=2;tx.textContent=t[3].slice(0,k);tx.appendChild(c);if(k<t[3].length)setTimeout(step,32);else{c.remove();setTimeout(res,350);}})();});}
+  var todos=[].slice.call(document.querySelectorAll('#todo li'));
+  var question='What did Sam say about the annual plan?';
+  function ask(){var q=$('q'),k=0;$('a').style.opacity=0;return new Promise(function(res){(function step(){k++;q.textContent=question.slice(0,k);if(k<question.length)setTimeout(step,34);else{if(window.gsap)gsap.to('#a',{opacity:1,y:0,duration:.5});else $('a').style.opacity=1;res();}})();});}
+  var apps=[].slice.call(document.querySelectorAll('.orbit .app'));
+  function place(t){apps.forEach(function(a,i){var ang=t+i*Math.PI/2;a.style.transform='translate('+(Math.cos(ang)*90).toFixed(1)+'px,'+(Math.sin(ang)*55).toFixed(1)+'px)';});}
+  if(instant){T.forEach(function(t){line(t,true);});todos.forEach(function(li){li.classList.add('done');});$('q').textContent=question;$('a').style.opacity=1;place(0.6);}
+  else{
+    (async function loop(){for(;;){ul.innerHTML='';todos.forEach(function(li){li.classList.remove('done');});
+      for(var i=0;i<T.length;i++){await line(T[i]);if(todos[i])todos[i].classList.add('done');}
+      await new Promise(function(r){setTimeout(r,800);});await ask();await new Promise(function(r){setTimeout(r,3500);});}})();
+    var t0=0;(function spin(){t0+=0.008;place(t0);requestAnimationFrame(spin);})();
+  }
+  if(M.ok){
+    M.smooth();
+    M.intro(document.querySelector('h1'),['.rec','.lede','.hero .row'],gsap.timeline().from('.tile',{y:60,opacity:0,stagger:.08,duration:.9,ease:'power3.out'},.4));
+    M.reveals('.quote > *, .end h2, .end p');
+  }
+})();
+</script>
+</body>
+</html>
