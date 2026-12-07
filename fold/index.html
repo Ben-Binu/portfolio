@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Above the Fold — Free landing page headline grader</title>
+<meta name="description" content="Paste your landing page headline and get a score out of 100 in seconds: buzzwords, vague claims and missing outcomes marked up live, with fixes. Free, no sign-up.">
+<meta property="og:title" content="Would a stranger get your product in 5 seconds?">
+<meta property="og:description" content="Free headline grader for founders. Score out of 100, live red-pen markup, and your headline previewed as a real hero.">
+<link rel="stylesheet" href="../assets/motion-core.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat:wght@500;700&family=Instrument+Serif&display=swap">
+<style>
+:root{--bg:#EDEFF7;--card:#FFFFFF;--ink:#10131F;--ink2:#4A5066;--line:#D3D7E6;--red:#E5322D;--red2:#FDE3E1;--amber:#C27A00;--amber2:#FFF1CF;--green:#178A4C;--green2:#DDF3E6;--marker:#FFE45C;--blue:#3048E0;
+--f:"Archivo",system-ui,sans-serif;--hand:"Caveat",cursive;--serif:"Instrument Serif",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.logo{white-space:nowrap;display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:-.02em;font-stretch:115%}
+.logo svg{width:34px;height:34px}
+.logo small{font-weight:500;font-size:14px;color:var(--ink2);font-stretch:100%;letter-spacing:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:999px;font-weight:700;font-size:15px;background:var(--ink);color:#fff;border:0;cursor:pointer;transition:background-color .2s,box-shadow .2s,color .2s}
+.btn:hover{background:#262C45}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.line:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+.intro{padding:46px 0 34px;max-width:900px}
+h1{font-weight:900;font-stretch:118%;font-size:78px;line-height:.94;letter-spacing:-.04em}
+h1 .chart{display:block;font-size:.5em;font-stretch:100%;letter-spacing:-.02em;margin-top:.35em;color:var(--ink2);font-weight:700}
+.intro p{font-size:20px;color:var(--ink2);max-width:34em;margin-top:22px}
+
+/* grader */
+.grader{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start;padding-bottom:40px}
+.sheet{background:var(--card);border-radius:24px;padding:34px 36px 28px;box-shadow:0 1px 0 var(--line),0 40px 80px -50px rgba(16,19,31,.45)}
+.lab{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:600;color:var(--ink2);margin-bottom:8px}
+.lab span{font-weight:500}
+.field{position:relative}
+.field textarea,.field .mirror{display:block;width:100%;border:0;padding:6px 0;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;background:transparent;resize:none;overflow:hidden}
+.field .mirror{position:absolute;inset:0;color:transparent;pointer-events:none;user-select:none}
+.field textarea{position:relative;z-index:1;outline:0;caret-color:var(--red)}
+.big textarea,.big .mirror{font-weight:850;font-size:50px;line-height:1.08;letter-spacing:-.03em;font-stretch:104%;min-height:66px}
+.small textarea,.small .mirror{font-weight:450;font-size:21px;line-height:1.45;min-height:36px}
+.field textarea::placeholder{color:#B7BCCE}
+.rule{height:1px;background:var(--paper2,#E3E6F0);margin:16px 0 18px}
+mark{color:transparent;border-radius:3px}
+mark.jar{background:linear-gradient(transparent 12%,var(--marker) 12%,var(--marker) 88%,transparent 88%)}
+mark.we{background:none;text-decoration:underline wavy var(--red);text-decoration-thickness:2px;text-underline-offset:6px}
+mark.vague{background:none;text-decoration:underline dotted var(--red);text-decoration-thickness:3px;text-underline-offset:7px}
+mark.good{background:none;text-decoration:underline solid var(--green);text-decoration-thickness:3px;text-underline-offset:7px}
+.small mark.we,.small mark.vague,.small mark.good{text-underline-offset:4px;text-decoration-thickness:2px}
+.notes{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:4px;min-height:40px}
+.notes li{font-family:var(--hand);font-weight:700;font-size:24px;line-height:1.15;color:var(--red);padding-left:26px;position:relative}
+.notes li:before{content:"";position:absolute;left:2px;top:13px;width:14px;height:2px;background:currentColor;transform:rotate(-8deg)}
+.notes li.ok{color:var(--green)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px;padding-top:16px;border-top:1px solid #E7E9F2;font-size:13.5px;color:var(--ink2)}
+.legend i{display:inline-block;width:22px;height:10px;margin-right:7px;vertical-align:middle;border-radius:2px}
+.lg-jar{background:var(--marker)}
+.lg-vague{border-bottom:3px dotted var(--red);height:6px!important;border-radius:0!important}
+.lg-we{border-bottom:2px solid var(--red);height:6px!important;border-radius:0!important}
+.lg-good{border-bottom:3px solid var(--green);height:6px!important;border-radius:0!important}
+.try{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px;font-size:14px;color:var(--ink2)}
+.ex{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
+.ex:hover{border-color:var(--ink)}
+.ex[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.score{background:var(--ink);color:#fff;border-radius:24px;padding:28px;position:sticky;top:20px}
+.dial{position:relative;width:180px;height:180px;margin:4px auto 10px}
+.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial circle{fill:none;stroke-width:12}
+.dial .track{stroke:#262C45}
+.dial .val{stroke:var(--red);stroke-linecap:round;transition:stroke .3s}
+.dial b{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-stretch:120%;font-size:64px;letter-spacing:-.04em}
+.dial b small{position:absolute;bottom:42px;font-size:14px;font-weight:600;color:#9AA0B8;letter-spacing:0;font-stretch:100%}
+.verdict{text-align:center;font-family:var(--hand);font-size:32px;font-weight:700;line-height:1;margin-bottom:18px}
+.checks{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.checks li{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center}
+.checks li i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800}
+.checks .pass i{background:var(--green);color:#fff}
+.checks .warn i{background:var(--amber2);color:var(--amber)}
+.checks .fail i{background:var(--red);color:#fff}
+.checks em{font-style:normal;color:#9AA0B8;font-size:13px}
+.share{display:grid;gap:8px;margin-top:22px}
+.share .btn{background:#fff;color:var(--ink);width:100%}
+.share .btn:hover{background:#E7E9F2}
+.share .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #3A4160}
+.share .btn.ghost:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.toast{font-size:13.5px;color:#9AA0B8;text-align:center;min-height:20px}
+
+/* preview */
+section{padding:110px 0}
+h2{font-weight:900;font-stretch:112%;font-size:52px;line-height:1;letter-spacing:-.035em;max-width:15em}
+.sub{font-size:19px;color:var(--ink2);max-width:34em;margin-top:16px}
+.tabs{display:inline-flex;background:#fff;border-radius:999px;padding:5px;margin:34px 0 22px;box-shadow:0 1px 0 var(--line)}
+.tab{border:0;background:transparent;border-radius:999px;padding:9px 18px;font-weight:600;font-size:15px;cursor:pointer;color:var(--ink2)}
+.tab[aria-selected=true]{background:var(--ink);color:#fff}
+.browser{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--line),0 50px 90px -50px rgba(16,19,31,.5)}
+.bar{height:38px;display:flex;align-items:center;gap:7px;padding:0 16px;background:#F4F5FA;border-bottom:1px solid #E5E7F0}
+.bar s{width:11px;height:11px;border-radius:50%;background:#D7DAE6}
+.bar em{margin-left:14px;font-style:normal;font-size:13px;color:#8A90A6;background:#fff;border:1px solid #E5E7F0;border-radius:6px;padding:2px 12px}
+.stage{min-height:460px;position:relative;overflow:hidden}
+.hero{position:absolute;inset:0;padding:30px 48px;display:none}
+.hero.on{display:block}
+.hero nav{padding:0 0 40px}
+.hero .bn{font-weight:800;font-size:18px}
+.hero .hl{font-size:14px;opacity:.7}
+.hero .cta{display:inline-block;margin-top:28px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px}
+/* calm */
+.calm{background:#F6F4EF;color:#1D1B17;text-align:center}
+.calm .h{font-family:var(--serif);font-size:62px;line-height:1.02;letter-spacing:-.01em;max-width:13em;margin:20px auto 0}
+.calm .s{font-size:19px;color:#5E5950;max-width:32em;margin:20px auto 0}
+.calm .cta{background:#1D1B17;color:#F6F4EF}
+/* product */
+.product{background:#fff;color:var(--ink);display:none;grid-template-columns:1.05fr .95fr;gap:36px}
+.product.on{display:grid;align-items:center}
+.product nav{grid-column:1/-1;padding-bottom:0}
+.product .h{font-weight:850;font-size:48px;line-height:1.02;letter-spacing:-.035em}
+.product .s{font-size:18px;color:var(--ink2);margin-top:18px}
+.product .cta{background:var(--blue);color:#fff}
+.mock{background:#F1F3FA;border-radius:16px;padding:18px;display:grid;gap:10px}
+.mock div{background:#fff;border-radius:10px;height:46px;box-shadow:0 1px 0 #E3E6F0;display:flex;align-items:center;gap:10px;padding:0 14px}
+.mock div:before{content:"";width:22px;height:22px;border-radius:7px;background:#DDE2F8}
+.mock div:after{content:"";height:8px;border-radius:4px;background:#E3E6F0;flex:1}
+.mock div:nth-child(2):before{background:var(--blue)}
+.mock div:nth-child(3){height:110px}
+/* loud */
+.loud{background:#0E0F14;color:#fff}
+.loud .h{font-weight:900;font-stretch:125%;font-size:66px;line-height:.92;letter-spacing:-.045em;text-transform:none;max-width:12em}
+.loud .s{font-size:18px;color:#A9AEC2;max-width:30em;margin-top:22px}
+.loud .cta{background:#C8F45C;color:#0E0F14}
+
+/* checks explained */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 36px;margin-top:50px}
+.why h3{font-size:20px;font-weight:800;letter-spacing:-.015em;margin-bottom:8px}
+.why p{color:var(--ink2);font-size:16px}
+.why b{font-family:var(--hand);color:var(--red);font-size:22px;font-weight:700;display:block;margin-top:6px}
+
+.shapes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.shape{background:#fff;border-radius:20px;padding:26px;box-shadow:0 1px 0 var(--line);display:flex;flex-direction:column;gap:12px}
+.shape code{font-family:var(--f);font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.15}
+.shape code u{text-decoration:none;color:var(--blue)}
+.shape p{color:var(--ink2);font-size:15.5px}
+.shape .btn{align-self:flex-start;margin-top:auto}
+
+.hire{background:var(--ink);color:#fff;border-radius:28px;padding:70px 64px;display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
+.hire h2{color:#fff}
+.hire .sub{color:#A9AEC2}
+.hire ul{list-style:none;display:flex;flex-direction:column;gap:12px;font-size:17px}
+.hire li{padding-left:28px;position:relative}
+.hire li:before{content:"";position:absolute;left:3px;top:8px;width:12px;height:7px;border-left:2.5px solid #C8F45C;border-bottom:2.5px solid #C8F45C;transform:rotate(-45deg)}
+.hire .btn{background:#fff;color:var(--ink);margin-top:30px}
+.hire .btn:hover{background:#E7E9F2}
+footer{padding:36px 0;color:var(--ink2);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between}
+
+@media (max-width:1000px){
+  .wrap{padding:0 20px}
+  h1{font-size:48px}
+  .grader{grid-template-columns:1fr}
+  .score{position:static}
+  .big textarea,.big .mirror{font-size:34px}
+  .sheet{padding:24px 20px}
+  h2{font-size:36px}
+  section{padding:80px 0}
+  .why,.shapes{grid-template-columns:1fr}
+  .hire{grid-template-columns:1fr;padding:40px 24px}
+  .hero{padding:22px 22px}
+  .calm .h{font-size:38px}.product .h{font-size:32px}.loud .h{font-size:40px}
+  .product.on{grid-template-columns:1fr}.mock{display:none}
+  .logo small{display:none}
+  footer .wrap{flex-direction:column;gap:6px}
+  nav .lg{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="logo" href="#"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#10131F"/><path d="M8 13h18" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M8 20h11" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/><path d="M8 25.5h6" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".3"/><circle cx="25" cy="22" r="4" fill="#E5322D"/></svg>Above the Fold <small>by Ben Binu</small></a>
+  <a class="btn" href="https://contra.com/ben_binu_2qnpqyfo">Hire Ben<span class="lg">&nbsp;on Contra</span></a>
+</nav>
+
+<header class="intro">
+  <h1>Would a stranger get your product in 5 seconds?<span class="chart">Paste your headline. Find out free.</span></h1>
+  <p>A free grader for landing page headlines. It marks up buzzwords and vague claims as you type, scores you out of 100, and shows your words as a real hero section.</p>
+</header>
+
+<div class="grader" id="grader">
+  <div class="sheet">
+    <div class="lab"><label for="h">Your headline</label><span id="hc">0 words</span></div>
+    <div class="field big"><div class="mirror" id="hm" aria-hidden="true"></div><textarea id="h" rows="1" spellcheck="false" placeholder="Type your headline…"></textarea></div>
+    <div class="rule"></div>
+    <div class="lab"><label for="s">Your subheadline</label><span>optional, but it counts</span></div>
+    <div class="field small"><div class="mirror" id="sm" aria-hidden="true"></div><textarea id="s" rows="1" spellcheck="false" placeholder="One sentence that says what the product is and who it's for…"></textarea></div>
+    <ul class="notes" id="notes" aria-live="polite"></ul>
+    <div class="legend"><span><i class="lg-jar"></i>Buzzword</span><span><i class="lg-vague"></i>Vague claim</span><span><i class="lg-we"></i>About you, not them</span><span><i class="lg-good"></i>Concrete and clear</span></div>
+    <div class="try" role="group" aria-label="Try an example"><span>Try one:</span>
+      <button class="ex" data-i="0">The buzzword one</button><button class="ex" data-i="1">The vague one</button><button class="ex" data-i="2">The clear one</button></div>
+  </div>
+
+  <aside class="score" aria-label="Your score">
+    <div class="dial"><svg viewBox="0 0 180 180"><circle class="track" cx="90" cy="90" r="78"/><circle class="val" id="arc" cx="90" cy="90" r="78" stroke-dasharray="490" stroke-dashoffset="490"/></svg><b><span id="num">0</span><small>out of 100</small></b></div>
+    <div class="verdict" id="verdict">Start typing</div>
+    <ul class="checks" id="checks"></ul>
+    <div class="share">
+      <button class="btn" id="card">Download my score card</button>
+      <button class="btn ghost" id="copy">Copy a link to this result</button>
+      <a class="btn ghost" id="tweet" target="_blank" rel="noopener">Share on X</a>
+      <div class="toast" id="toast" aria-live="polite"></div>
+    </div>
+  </aside>
+</div>
+</div>
+
+<section id="preview"><div class="wrap">
+  <h2>Now see it as a real hero section.</h2>
+  <p class="sub">Your exact words, in three directions a designer might take them. Edit the headline above and these update.</p>
+  <div class="tabs" role="tablist" aria-label="Hero style">
+    <button class="tab" role="tab" aria-selected="true" data-style="calm">Calm</button>
+    <button class="tab" role="tab" aria-selected="false" data-style="product">Product</button>
+    <button class="tab" role="tab" aria-selected="false" data-style="loud">Loud</button>
+  </div>
+  <div class="browser">
+    <div class="bar"><s></s><s></s><s></s><em>yourproduct.com</em></div>
+    <div class="stage">
+      <div class="hero calm on" data-style="calm"><nav><span class="bn">yourproduct</span><span class="hl">Pricing &nbsp; Log in</span></nav><div class="h ph"></div><p class="s ps"></p><span class="cta">Get started</span></div>
+      <div class="hero product" data-style="product"><nav><span class="bn">yourproduct</span><span class="hl">Pricing &nbsp; Log in</span></nav><div><div class="h ph"></div><p class="s ps"></p><span class="cta">Start free trial</span></div><div class="mock" aria-hidden="true"><div></div><div></div><div></div><div></div></div></div>
+      <div class="hero loud" data-style="loud"><nav><span class="bn">yourproduct</span><span class="hl">Pricing &nbsp; Log in</span></nav><div class="h ph"></div><p class="s ps"></p><span class="cta">Get started</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="checks-explained" style="padding-top:0"><div class="wrap">
+  <h2>What the grader looks for.</h2>
+  <p class="sub">Five things a visitor decides in the first few seconds, whether they know it or not.</p>
+  <div class="why">
+    <div><h3>Says what they get</h3><p>The promise is a result the customer wants, like time saved or a booking made, not a feature list.</p><b>"So what does it do for me?"</b></div>
+    <div><h3>Specific, not vague</h3><p>Numbers, time frames and a named audience beat "better", "easier" and "smarter".</p><b>"Better than what?"</b></div>
+    <div><h3>No buzzwords</h3><p>Seamless, all-in-one, next-gen. Every startup says them, so readers skip them.</p><b>"Heard it before."</b></div>
+    <div><h3>About them, not you</h3><p>"You" pulls the reader in. "We" and "our" talk about your company instead of their problem.</p><b>"Why should I care?"</b></div>
+    <div><h3>Readable in one glance</h3><p>Most people read about seven words before deciding to stay. The subheadline can do the explaining.</p><b>"Too long, didn't read."</b></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>Stuck? Start from a shape that works.</h2>
+  <div class="shapes">
+    <div class="shape"><code><u>Result</u> in <u>time</u>, without <u>pain</u></code><p>Books closed in a day, without the spreadsheet.</p><button class="btn line" data-shape="Your [result] in [time], without [the pain]">Use this shape</button></div>
+    <div class="shape"><code>The <u>thing</u> for <u>who</u> who <u>situation</u></code><p>The booking site for dentists who hate phone tag.</p><button class="btn line" data-shape="The [thing] for [who] who [situation]">Use this shape</button></div>
+    <div class="shape"><code>Stop <u>pain</u>. Start <u>result</u>.</code><p>Stop chasing invoices. Start getting paid on time.</p><button class="btn line" data-shape="Stop [pain]. Start [result].">Use this shape</button></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="hire">
+    <div><h2>Scored under 80? I'll fix it and build the page.</h2>
+      <p class="sub">I'm Ben, a web designer and developer. Send me your headline on Contra and I'll rewrite it, then design and hand-code a landing page around it.</p>
+      <a class="btn" href="https://contra.com/ben_binu_2qnpqyfo">Hire Ben on Contra</a></div>
+    <ul><li>Headline and page copy rewritten</li><li>Custom design, no templates</li><li>Smooth animations, fast loading</li><li>Live in about a week</li><li>Landing pages from $250</li></ul>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>Above the Fold is free and runs in your browser. Nothing you type is stored or sent anywhere.</span><span>Made by <a href="https://ben-binu.github.io/portfolio/" style="text-decoration:underline">Ben Binu</a></span></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../assets/motion-core.js"></script>
+<script>
+(function(){
+  var M=window.Motion||{reduce:true,SHOT:false,ok:false};
+  var instant=M.reduce||M.SHOT;
+  var JARGON=['revolutionary','revolutionize','revolutionizing','revolutionise','leverage','leveraging','synergy','synergies','cutting-edge','next-gen','next-generation','seamless','seamlessly','empower','empowering','empowers','innovative','world-class','best-in-class','all-in-one','unlock','unleash','supercharge','supercharged','game-changing','game-changer','robust','solution','solutions','disrupt','disruptive','transform','transformative','elevate','streamline','streamlined','holistic','scalable','paradigm','reimagine','reimagined','redefine','redefining','harness','ultimate','effortless','effortlessly','journey','ecosystem','frictionless','ai-powered','state-of-the-art','turnkey','unparalleled','platform','synergistic','game','changing','hyper-personalized'];
+  var VAGUE=['better','easier','smarter','faster','simple','simply','modern','amazing','great','awesome','future','everything','anything','beyond','powerful','incredible','perfect','best'];
+  var WE=['we','our','us',"we're","we've",'ours'];
+  var YOU=['you','your',"you're","yours","you'll"];
+  var GOOD=['get','gets','save','saves','cut','cuts','stop','grow','book','booked','launch','find','ship','sell','earn','keep','hire','send','track','fix','win','close','closed','plan','answer','answered','paid','done','sleep','without','minutes','minute','hours','hour','days','day','weeks','week','seconds','instantly','free','month'];
+  var EX=[
+    ['The all-in-one AI-powered platform to supercharge your workflow','We help innovative teams unlock seamless collaboration and transform the way they work.'],
+    ['Work smarter, not harder','A better, easier and more modern way to manage everything in one place.'],
+    ['Get paid in 2 days, not 30','Invoicing for freelance designers: send a link, your client pays by card, and the money lands this week.']];
+  var h=document.getElementById('h'),s=document.getElementById('s'),hm=document.getElementById('hm'),sm=document.getElementById('sm');
+  function words(t){return (t.toLowerCase().match(/[a-z0-9$%'’-]+/g)||[]).map(function(w){return w.replace(/’/g,"'");});}
+  function esc(x){return x.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function classOf(w,specific){
+    var l=w.toLowerCase().replace(/’/g,"'");
+    if(JARGON.indexOf(l)>-1&&l!=='game'&&l!=='changing')return 'jar';
+    if(WE.indexOf(l)>-1)return 'we';
+    if(VAGUE.indexOf(l)>-1)return 'vague';
+    if(/\d/.test(l)||GOOD.indexOf(l)>-1)return 'good';
+    return '';}
+  function markup(t){
+    var out=t.replace(/(\S+)/g,function(tok){
+      var m=tok.match(/^([^A-Za-z0-9$]*)([A-Za-z0-9$%'’-]+(?:-[A-Za-z0-9]+)*)([^A-Za-z0-9]*)$/);
+      if(!m)return esc(tok);
+      var c=classOf(m[2]);
+      return esc(m[1])+(c?'<mark class="'+c+'">'+esc(m[2])+'</mark>':esc(m[2]))+esc(m[3]);});
+    return out.replace(/(all-in-one|ai-powered)/gi,function(x){return x;})+'​ ';}
+  function fit(t){t.style.height='auto';t.style.height=t.scrollHeight+'px';}
+
+  function grade(H,S){
+    var hw=words(H),sw=words(S),all=hw.concat(sw);
+    var jar=all.filter(function(w){return JARGON.indexOf(w)>-1&&w!=='game'&&w!=='changing';});
+    var vague=hw.filter(function(w){return VAGUE.indexOf(w)>-1;});
+    var we=all.filter(function(w){return WE.indexOf(w)>-1;}),you=all.filter(function(w){return YOU.indexOf(w)>-1;});
+    var good=hw.filter(function(w){return GOOD.indexOf(w)>-1;});
+    var specific=/\d|\$|%/.test(H+S)||/\b(minute|hour|day|week|month|year|second)s?\b/i.test(H+S);
+    var audience=/\bfor (?!you\b|everyone\b|all\b|teams\b|everybody\b|anyone\b)[a-z]+/i.test(H+' '+S);
+    var C=[],notes=[];
+    var orig=function(w){var m=(H+' '+S).match(new RegExp('(^|[^A-Za-z0-9])('+w.replace(/[-]/g,'\\-')+')(?![A-Za-z0-9])','i'));return m?m[2]:w;};
+    // 1 outcome
+    var outcome=good.length>0||/\b(in|without|instead of|not)\b/i.test(H)&&specific;
+    C.push({n:'Says what they get',k:outcome?'pass':(hw.length?'fail':'fail'),w:22});
+    if(!outcome&&hw.length)notes.push('What does someone get after using this? Lead with that.');
+    // 2 specific
+    var sp=specific||audience;
+    C.push({n:'Specific, not vague',k:sp&&!vague.length?'pass':(sp||!vague.length?'warn':'fail'),w:22});
+    if(vague.length)notes.push('"'+orig(vague[0])+'" than what? Give a number or a comparison.');
+    else if(!sp&&hw.length)notes.push('Add a number, a time frame or who it\'s for.');
+    // 3 buzzwords
+    C.push({n:'No buzzwords',k:jar.length===0?'pass':(jar.length===1?'warn':'fail'),w:24,e:jar.length?jar.length+' found':''});
+    jar.slice(0,2).forEach(function(j){notes.push('"'+orig(j)+'": every startup says this. What actually changes for the customer?');});
+    // 4 about them
+    var yk=we.length&&!you.length?'fail':(we.length?'warn':(you.length?'pass':'warn'));
+    C.push({n:'About them, not you',k:yk,w:14});
+    if(we.length)notes.push('"'+orig(we[0])+'": they care about their problem, not your company. Try "you".');
+    // 5 length
+    var n=hw.length,lk=n>=3&&n<=10?'pass':(n<=14&&n>=2?'warn':'fail');
+    if(lk==='pass'&&S.trim()&&(sw.length<6||sw.length>34))lk='warn';
+    C.push({n:'Readable in one glance',k:lk,w:18,e:n+' words'});
+    if(n>10)notes.push(n+' words. Visitors read about 7 before deciding. Cut to the promise.');
+    if(!S.trim()&&hw.length)notes.push('Add a subheadline that says what the product actually is.');
+    else if(sw.length>34)notes.push('The subheadline runs long. One sentence is plenty.');
+    var score=0;C.forEach(function(c){score+=c.k==='pass'?c.w:(c.k==='warn'?c.w/2:0);});
+    if(!hw.length)score=0;
+    return {score:Math.round(score),C:C,notes:notes.slice(0,4)};
+  }
+  var shown={v:0},last=-1;
+  function verdict(v){return v>=85?'Crystal clear':v>=70?'Almost there':v>=50?'Needs a rewrite':v>0?'Visitors will bounce':'Start typing';}
+  function color(v){return v>=80?'#2BB673':v>=55?'#F2A516':'#E5322D';}
+  function render(){
+    var H=h.value,S=s.value;
+    hm.innerHTML=markup(H);sm.innerHTML=markup(S);fit(h);fit(s);
+    var g=grade(H,S);
+    document.getElementById('hc').textContent=words(H).length+' words';
+    var ul=document.getElementById('notes');ul.innerHTML='';
+    (g.notes.length?g.notes:(words(H).length?['This works. A stranger would get it.']:[])).forEach(function(t){var li=document.createElement('li');li.textContent=t;if(!g.notes.length)li.className='ok';ul.appendChild(li);});
+    var ck=document.getElementById('checks');ck.innerHTML='';
+    g.C.forEach(function(c){var li=document.createElement('li');li.className=c.k;li.innerHTML='<i>'+(c.k==='pass'?'✓':c.k==='warn'?'!':'×')+'</i><span>'+c.n+'</span><em>'+(c.e||'')+'</em>';ck.appendChild(li);});
+    document.getElementById('verdict').textContent=verdict(g.score);
+    var arc=document.getElementById('arc');arc.style.stroke=color(g.score);
+    var set=function(){document.getElementById('num').textContent=Math.round(shown.v);arc.setAttribute('stroke-dashoffset',490-490*shown.v/100);};
+    if(g.score!==last){last=g.score;
+      if(instant||!window.gsap){shown.v=g.score;set();}else gsap.to(shown,{v:g.score,duration:.6,ease:'power2.out',overwrite:true,onUpdate:set});}
+    document.querySelectorAll('.ph').forEach(function(e){e.textContent=H.trim()||'Your headline goes here';});
+    document.querySelectorAll('.ps').forEach(function(e){e.textContent=S.trim()||'Your subheadline explains what the product is and who it helps.';});
+    var url=link();document.getElementById('tweet').href='https://twitter.com/intent/tweet?text='+encodeURIComponent('My landing page headline scored '+g.score+'/100 on Above the Fold. Grade yours free:')+'&url='+encodeURIComponent(url);
+    window.__score=g.score;
+  }
+  function link(){return location.origin+location.pathname+'?h='+encodeURIComponent(h.value)+(s.value?'&s='+encodeURIComponent(s.value):'');}
+  function load(i,anim){
+    document.querySelectorAll('.ex').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.i===i));});
+    if(anim&&!instant){h.value='';s.value='';render();var t=EX[i][0],k=0;
+      (function step(){k+=2;h.value=t.slice(0,k);render();if(k<t.length)setTimeout(step,28);else{s.value=EX[i][1];render();}})();}
+    else{h.value=EX[i][0];s.value=EX[i][1];render();}
+  }
+  h.addEventListener('input',function(){document.querySelectorAll('.ex').forEach(function(b){b.setAttribute('aria-pressed','false');});render();});
+  s.addEventListener('input',render);
+  h.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();s.focus();}});
+  document.querySelectorAll('.ex').forEach(function(b){b.addEventListener('click',function(){load(+b.dataset.i,true);});});
+  document.querySelectorAll('[data-shape]').forEach(function(b){b.addEventListener('click',function(){
+    h.value=b.dataset.shape;s.value='';render();document.getElementById('grader').scrollIntoView({behavior:instant?'auto':'smooth',block:'start'});
+    setTimeout(function(){h.focus();var i=h.value.indexOf('[');h.setSelectionRange(i,h.value.indexOf(']')+1);},instant?0:600);});});
+  document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',String(x===t));});
+    document.querySelectorAll('.hero').forEach(function(x){var on=x.dataset.style===t.dataset.style;x.classList.toggle('on',on);
+      if(on&&!instant&&window.gsap)gsap.from(x.querySelectorAll('.h,.s,.cta,.mock'),{y:24,opacity:0,duration:.6,stagger:.07,ease:'power3.out'});});});});
+  var toast=document.getElementById('toast');
+  function say(t){toast.textContent=t;clearTimeout(say.t);say.t=setTimeout(function(){toast.textContent='';},2600);}
+  document.getElementById('copy').addEventListener('click',function(){var u=link();
+    (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){say('Link copied. Anyone who opens it sees this result.');},function(){prompt('Copy this link:',u);});});
+  document.getElementById('card').addEventListener('click',function(){
+    var c=document.createElement('canvas');c.width=1200;c.height=630;var x=c.getContext('2d');var sc=window.__score||0;
+    x.fillStyle='#10131F';x.fillRect(0,0,1200,630);
+    x.fillStyle='#9AA0B8';x.font='600 26px Archivo, sans-serif';x.fillText('My landing page headline',70,96);
+    x.fillStyle='#fff';x.font='850 58px Archivo, sans-serif';
+    var line='',y=176,ws=(h.value.trim()||'(no headline yet)').split(/\s+/),lines=0;
+    for(var i=0;i<ws.length&&lines<4;i++){var test=line?line+' '+ws[i]:ws[i];if(x.measureText(test).width>720&&line){x.fillText(line,70,y);y+=66;lines++;line=ws[i];}else line=test;}
+    if(lines<4)x.fillText(line,70,y);
+    x.lineWidth=18;x.strokeStyle='#262C45';x.beginPath();x.arc(1000,300,120,0,Math.PI*2);x.stroke();
+    x.strokeStyle=color(sc);x.lineCap='round';x.beginPath();x.arc(1000,300,120,-Math.PI/2,-Math.PI/2+Math.PI*2*sc/100);x.stroke();
+    x.fillStyle='#fff';x.textAlign='center';x.font='900 96px Archivo, sans-serif';x.fillText(String(sc),1000,328);
+    x.font='600 24px Archivo, sans-serif';x.fillStyle='#9AA0B8';x.fillText('out of 100',1000,364);
+    x.font='700 40px Caveat, cursive';x.fillStyle=color(sc);x.fillText(verdict(sc),1000,486);
+    x.textAlign='left';x.fillStyle='#9AA0B8';x.font='500 24px Archivo, sans-serif';x.fillText('Grade yours free at ben-binu.github.io/portfolio/fold',70,566);
+    var a=document.createElement('a');a.download='above-the-fold-score.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();say('Score card downloaded.');});
+
+  var q=new URLSearchParams(location.search);
+  if(q.get('h')){h.value=q.get('h');s.value=q.get('s')||'';render();}
+  else{load(0,false);}
+  addEventListener('resize',function(){fit(h);fit(s);});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fit(h);fit(s);});
+
+  if(M.ok){
+    M.smooth();
+    M.intro(document.querySelector('h1'),['.intro p'],gsap.timeline().from('.sheet',{y:50,opacity:0,duration:1,ease:'power3.out'}).from('.score',{y:50,opacity:0,duration:1,ease:'power3.out'},'-=.8').from('.notes li',{x:-12,opacity:0,stagger:.12,duration:.5},'-=.4'));
+    M.reveals('section h2, section .sub, .why > div, .shape, .hire');
+    M.magnetic('nav .btn, .hire .btn');
+  }
+})();
+</script>
+</body>
+</html>
