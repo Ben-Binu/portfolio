@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sundial — The meeting hour that works for the whole team</title>
+<meta name="description" content="Slide one hour across your team's cities and see who is at their desk, who is at dinner and who is asleep. A concept by Ben Binu.">
+<link rel="stylesheet" href="../assets/motion-core.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Albert+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--sky:#DCEAF7;--day:#FFFFFF;--dawn:#FCE7B2;--dusk:#F7C9A8;--night:#22305E;--night2:#2E3D72;--ink:#1A2238;--ink2:#5B6480;--sun:#F2B53A;--line:#C5D5E6;
+  --d:"Gloock",Georgia,serif;--f:"Albert Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--f);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;background:var(--sky)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 36px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--d);font-size:26px;text-decoration:none}
+.logo i{width:26px;height:26px;border-radius:50%;background:conic-gradient(var(--sun) 0 50%,var(--night) 50% 100%)}
+.links{display:flex;gap:28px;font-size:15px;color:var(--ink2)}
+.links a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:99px;font:600 15.5px var(--f);background:var(--ink);color:#fff;border:0;cursor:pointer;text-decoration:none}
+.btn:hover{background:#2B3657}
+.btn.sun{background:var(--sun);color:var(--ink)}
+.btn.sun:hover{background:#F6C35C}
+
+.hero{padding:18px 0 28px;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end}
+h1{font-family:var(--d);font-weight:400;font-size:70px;line-height:1;letter-spacing:-.02em}
+.lede{font-size:18px;color:var(--ink2);max-width:28em;padding-bottom:6px}
+
+/* the planner */
+.planner{background:var(--day);border-radius:22px;padding:26px 28px 24px;box-shadow:0 30px 70px -30px rgba(26,34,56,.35);margin-bottom:90px}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+.verdict{font-size:18px;max-width:40em}
+.verdict b{font-weight:700}
+.score{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;background:var(--sky);padding:6px 12px;border-radius:99px;margin-right:8px;vertical-align:2px}
+.score i{width:10px;height:10px;border-radius:50%;background:var(--sun)}
+.grid{position:relative;user-select:none;touch-action:none}
+.axis,.row{display:grid;grid-template-columns:190px 1fr;align-items:center}
+.axis{font-size:12.5px;color:var(--ink2);height:24px}
+.ticks{display:grid;grid-template-columns:repeat(24,1fr)}
+.ticks span{text-align:left;padding-left:2px}
+.row{height:58px;border-top:1px solid #E6EDF5}
+.who{display:flex;align-items:center;gap:12px;padding-right:14px}
+.who .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;flex:none}
+.who b{display:block;font-weight:600;font-size:15px;line-height:1.2}
+.who small{font-size:13px;color:var(--ink2)}
+.cells{display:grid;grid-template-columns:repeat(24,1fr);height:34px;border-radius:9px;overflow:hidden}
+.cells i{display:block;border-right:1px solid rgba(255,255,255,.35)}
+.cells i.n{background:var(--night)}
+.cells i.a{background:var(--dawn)}
+.cells i.e{background:var(--dusk)}
+.cells i.w{background:#EEF4FB}
+.track{position:absolute;left:190px;right:0;top:24px;bottom:0}
+.band{position:absolute;top:-6px;bottom:-6px;width:calc(100%/24);border-radius:12px;border:3px solid var(--ink);background:rgba(242,181,58,.18);cursor:grab;box-shadow:0 10px 24px -8px rgba(26,34,56,.45)}
+.band:active{cursor:grabbing}
+.band .knob{position:absolute;left:50%;top:-16px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.tag{position:absolute;left:calc(100% + 10px);transform:translateY(-50%);font-size:13px;font-weight:600;white-space:nowrap;padding:4px 9px;border-radius:99px;background:var(--day);box-shadow:0 2px 8px rgba(26,34,56,.15);pointer-events:none}
+.tag em{font-style:normal;font-weight:500;color:var(--ink2);margin-left:4px}
+.band.flip .tag{left:auto;right:calc(100% + 10px)}
+.pbot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips span{font-size:14px;color:var(--ink2);margin-right:4px}
+.chip{font:500 14px var(--f);padding:7px 13px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--ink2)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* below */
+section{padding:20px 0 100px}
+h2{font-family:var(--d);font-weight:400;font-size:58px;line-height:1;letter-spacing:-.015em;max-width:13em}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.three>div{background:rgba(255,255,255,.6);border-radius:18px;padding:26px}
+.three h3{font-size:20px;font-weight:700;margin:16px 0 6px}
+.three p{color:var(--ink2);font-size:16px}
+.mini{height:10px;border-radius:5px;display:flex;overflow:hidden}
+.mini i{flex:1}
+.end{background:var(--night);color:#fff;border-radius:28px;padding:80px 40px;text-align:center;margin-bottom:60px;position:relative;overflow:hidden}
+.end h2{margin:0 auto;color:#fff}
+.end p{color:#B9C3E6;margin:16px auto 30px;max-width:30em}
+.end .stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 12% 30%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 30% 70%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 70% 22%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 86% 64%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 52% 40%,#fff5 50%,transparent 51%)}
+footer{display:flex;justify-content:space-between;padding:0 0 34px;font-size:14px;color:var(--ink2)}
+
+@media (max-width:980px){.hero{grid-template-columns:1fr}h1{font-size:64px}.three{grid-template-columns:1fr}.links{display:none}
+  .axis,.row{grid-template-columns:120px 1fr}.track{left:120px}.who small{display:none}.who .av{display:none}}
+@media (max-width:560px){.wrap{padding:0 16px}h1{font-size:50px}h2{font-size:42px}.planner{padding:20px 14px}.axis,.row{grid-template-columns:84px 1fr}.track{left:84px}.who b{font-size:13px}.ticks span:nth-child(odd){visibility:hidden}.tag{display:none}.legend{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="logo" href="#"><i></i>Sundial</a>
+  <div class="links"><a href="#how">How it works</a><a href="#start">Get Sundial</a></div>
+</nav>
+
+<header class="hero">
+  <h1>The meeting hour that works for everyone.</h1>
+  <p class="lede">Slide the hour across everyone's day. Sundial shows who is at their desk, who is at dinner and who you would be waking up.</p>
+</header>
+
+<div class="planner" id="planner">
+  <div class="ptop">
+    <p class="verdict" id="verdict" aria-live="polite"></p>
+    <button class="btn sun" id="best">Find the best hour</button>
+  </div>
+  <div class="grid" id="grid">
+    <div class="axis"><span></span><div class="ticks" id="ticks"></div></div>
+    <div id="rows"></div>
+    <div class="track" id="track"><div class="band" id="band" role="slider" tabindex="0" aria-label="Meeting hour" aria-valuemin="0" aria-valuemax="23.5"><span class="knob" id="knob"></span><div id="tags"></div></div></div>
+  </div>
+  <div class="pbot">
+    <div class="chips" id="chips"><span>Add a teammate</span></div>
+    <div class="legend"><span><i style="background:#EEF4FB;box-shadow:inset 0 0 0 1px #D5E1EE"></i>Work hours</span><span><i style="background:var(--dawn)"></i>Morning</span><span><i style="background:var(--dusk)"></i>Evening</span><span><i style="background:var(--night)"></i>Asleep</span></div>
+  </div>
+</div>
+
+<section id="how">
+  <h2>Less "is this too late for you?" in the group chat.</h2>
+  <div class="three">
+    <div><div class="mini"><i style="background:var(--night)"></i><i style="background:var(--dawn)"></i><i style="background:#fff"></i><i style="background:#fff"></i><i style="background:var(--dusk)"></i><i style="background:var(--night)"></i></div>
+      <h3>Everyone's real day</h3><p>Each teammate sets their own hours once, so an early riser in Bengaluru and a night owl in New York both look right.</p></div>
+    <div><div class="mini"><i style="background:#fff"></i><i style="background:var(--sun)"></i><i style="background:#fff"></i><i style="background:#fff"></i><i style="background:#fff"></i><i style="background:#fff"></i></div>
+      <h3>One hour, picked fairly</h3><p>The best hour is the one that keeps the most people at their desks, and it rotates so the same person is not always up late.</p></div>
+    <div><div class="mini"><i style="background:#fff"></i><i style="background:#fff"></i><i style="background:var(--ink)"></i><i style="background:#fff"></i><i style="background:#fff"></i><i style="background:#fff"></i></div>
+      <h3>Straight to the calendar</h3><p>Send the invite from Sundial and it lands in each person's calendar at their own local time.</p></div>
+  </div>
+</section>
+
+<div class="end" id="start"><div class="stars"></div>
+  <h2>Stop meeting at someone's midnight.</h2>
+  <p>Sundial is free for teams of up to five. Add your cities and find your hour in under a minute.</p>
+  <a class="btn sun" href="#">Get Sundial</a>
+</div>
+<footer><span>Sundial is a concept product.</span><span>Designed and built by <a href="https://contra.com/ben_binu_2qnpqyfo">Ben Binu</a></span></footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../assets/motion-core.js"></script>
+<script>
+(function(){
+  var M=window.Motion||{reduce:true,SHOT:false,ok:false}, instant=M.reduce||M.SHOT||!window.gsap;
+  var $=function(id){return document.getElementById(id);};
+  // December offsets from UTC
+  var ALL=[
+    {city:'San Francisco',name:'Maya',off:-8,c:'#3F7DD9'},
+    {city:'New York',name:'Jordan',off:-5,c:'#D9573F'},
+    {city:'London',name:'Priya',off:0,c:'#2E9A6B'},
+    {city:'Bengaluru',name:'Arjun',off:5.5,c:'#8A4FD0'},
+    {city:'Berlin',name:'Lena',off:1,c:'#C28A12'},
+    {city:'Tokyo',name:'Kenji',off:9,c:'#D1407F'},
+    {city:'Sydney',name:'Zoe',off:11,c:'#1F8FA6'}];
+  var team=ALL.slice(0,4), extra=ALL.slice(4);
+  var pos=4; // UTC hour where the band starts
+  var mod=function(x){return ((x%24)+24)%24;};
+  var hhmm=function(h){h=mod(h);var H=Math.floor(h),m=Math.round((h-H)*60);return (H<10?'0':'')+H+':'+(m<10?'0':'')+m;};
+  function kind(h){h=mod(h);return h>=9&&h<18?'w':h>=7&&h<9?'a':h>=18&&h<22?'e':'n';}
+  var WORD={w:'at work',a:'morning',e:'evening',n:'asleep'};
+  function local(p,u){return u+p.off;}
+  var base=team[0];
+
+  function build(){
+    // ticks follow the first person's local time
+    var t='';for(var i=0;i<24;i++){t+='<span>'+(i%3===0?hhmm(i+base.off).slice(0,2):'')+'</span>';}$('ticks').innerHTML=t;
+    $('rows').innerHTML=team.map(function(p){
+      var cells='';for(var u=0;u<24;u++){cells+='<i class="'+kind(local(p,u)+.5)+'"></i>';}
+      return '<div class="row"><div class="who"><span class="av" style="background:'+p.c+'">'+p.name[0]+'</span><div><b>'+p.city+'</b><small>'+p.name+'</small></div></div><div class="cells">'+cells+'</div></div>';}).join('');
+    $('tags').innerHTML=team.map(function(p,i){return '<span class="tag" style="top:'+(35+i*58)+'px"></span>';}).join('');
+    var c='<span>Add a teammate</span>';ALL.slice(4).forEach(function(p){c+='<button class="chip" data-city="'+p.city+'" aria-pressed="'+(team.indexOf(p)>-1)+'">'+p.city+'</button>';});$('chips').innerHTML=c;
+    [].forEach.call(document.querySelectorAll('.chip'),function(b){b.onclick=function(){var p=ALL.filter(function(x){return x.city===b.dataset.city;})[0],i=team.indexOf(p);if(i>-1)team.splice(i,1);else team.push(p);build();if(!instant)gsap.from('#rows .row:last-child',{opacity:0,y:-10,duration:.4});};});
+    draw();
+  }
+  function score(u){var w=0,a=0;team.forEach(function(p){var k=kind(local(p,u)+.5);if(k==='w')w++;else if(k!=='n')a++;});return {w:w,a:a};}
+  function draw(){
+    var band=$('band');band.style.left=(mod(pos)/24*100)+'%';band.setAttribute('aria-valuenow',pos);band.setAttribute('aria-valuetext',hhmm(pos+base.off)+' in '+base.city);
+    band.classList.toggle('flip',mod(pos)>15);
+    $('knob').textContent=hhmm(pos+base.off)+' your time';
+    var tags=document.querySelectorAll('.tag');
+    team.forEach(function(p,i){var h=local(p,pos),k=kind(h+.5);tags[i].innerHTML=hhmm(h)+'<em>'+WORD[k]+'</em>';tags[i].style.color=k==='n'?'#22305E':'';});
+    var s=score(pos);
+    $('verdict').innerHTML='<span class="score"><i></i>'+s.w+' of '+team.length+' at work</span>'+hhmm(pos+base.off)+' in '+base.city+' is <b>'+team.slice(1).map(function(p){return hhmm(local(p,pos))+' in '+p.city;}).join('</b>, <b>')+'</b>.';
+  }
+  function bestPos(){var b=0,bs=-1;for(var u=0;u<24;u+=.5){var s=score(u),v=s.w*10+s.a;if(v>bs){bs=v;b=u;}}return b;}
+  function moveTo(u){u=Math.round(u*2)/2;if(instant){pos=u;draw();return;}var o={v:pos};var d=u-pos;if(d>12)d-=24;if(d<-12)d+=24;var target=pos+d;
+    gsap.to(o,{v:target,duration:1.1,ease:'power3.inOut',onUpdate:function(){pos=mod(Math.round(o.v*2)/2);draw();},onComplete:function(){pos=mod(u);draw();gsap.fromTo('#band',{scale:1.08},{scale:1,duration:.5,ease:'elastic.out(1,.4)'});}});}
+  $('best').onclick=function(){moveTo(bestPos());};
+
+  // dragging
+  var track=$('track'),dragging=false;
+  function fromX(x){var r=track.getBoundingClientRect();return mod(Math.floor(((x-r.left)/r.width)*48)/2);}
+  track.addEventListener('pointerdown',function(e){dragging=true;track.setPointerCapture(e.pointerId);pos=fromX(e.clientX-($('band').offsetWidth/2));draw();});
+  track.addEventListener('pointermove',function(e){if(!dragging)return;pos=fromX(e.clientX-($('band').offsetWidth/2));draw();});
+  track.addEventListener('pointerup',function(){dragging=false;});
+  $('band').addEventListener('keydown',function(e){if(e.key==='ArrowRight'){pos=mod(pos+.5);draw();e.preventDefault();}if(e.key==='ArrowLeft'){pos=mod(pos-.5);draw();e.preventDefault();}});
+
+  build();
+
+  if(M.ok&&!instant){
+    M.smooth();
+    M.intro(document.querySelector('h1'),['.lede'],gsap.timeline()
+      .from('#planner',{y:80,opacity:0,duration:1,ease:'power3.out'})
+      .from('#rows .cells',{clipPath:'inset(0 100% 0 0)',duration:1,stagger:.08,ease:'power2.inOut'},'-=.5')
+      .from('#band',{opacity:0,scaleY:.4,duration:.5,ease:'back.out(2)'},'-=.3'));
+    M.reveals('#how h2, .three > div, .end > *');
+  }
+})();
+</script>
+</body>
+</html>
