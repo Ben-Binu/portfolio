@@ -23,10 +23,11 @@ DEMOS = {
     'tidewater': ['.toggle.off'],
     # (selector, seconds to watch afterwards)
     'hollis': [('[data-i="refund"]', 6.5), ('#lim', 1.6), ('#swPause', 1.2)],
+    'nook': [('#demoJoin', 4.5), ('#friend', 2.6), ('#friend', 2.6), ('#inviteBtn', 2.0)],
     'fold': [('.ex[data-i="2"]', 4.5), ('.ex[data-i="1"]', 4.0), ('.tab[data-style="product"]', 1.5), ('.tab[data-style="loud"]', 1.5)],
 }
-HOLDS = {'hollis': 6.5, 'fold': 3.5}  # seconds to watch the hero before scrolling
-ZONE = {'fold': 0.97}  # click as soon as the element is this far down the screen
+HOLDS = {'hollis': 6.5, 'fold': 3.5, 'nook': 3.0}  # seconds to watch the hero before scrolling
+ZONE = {'fold': 0.97, 'nook': 0.97}  # click as soon as the element is this far down the screen
 # timed pages (the showreel): fixed size, frame rate and length, no scrolling
 REELS = {'reel': {'size': (1280, 720), 'fps': 30, 'crf': 21}}
 os.makedirs(OUT, exist_ok=True)
