@@ -162,6 +162,8 @@ body.clip .note{font-size:10px;padding:7px 9px;border-radius:14px}body.clip .not
 <script>
 (function(){
   var CLIP=/[?&]clip/.test(location.search); if(CLIP)document.body.classList.add('clip');
+  var B=/[?&]v=b/.test(location.search); var PAL=B?{a0:'A9BCE0',a1:'1B2347',b0:'5D6FA6',b1:'080C1E',g:'205,222,255',i0:'16213F'}:{a0:'F4B98A',a1:'2A2150',b0:'C9685A',b1:'120E26',g:'255,214,150',i0:'2A1712'};
+  window.CLIP_VARIANTS=['b'];
   var M=window.Motion||{reduce:true,SHOT:false,ok:false}, instant=M.reduce||M.SHOT||!window.gsap;
   var $=function(id){return document.getElementById(id);};
   function mix(a,b,t){var A=a.match(/\w\w/g).map(function(x){return parseInt(x,16);}),B=b.match(/\w\w/g).map(function(x){return parseInt(x,16);});
@@ -173,10 +175,10 @@ body.clip .note{font-size:10px;padding:7px 9px;border-radius:14px}body.clip .not
   function paint(v){
     var t=ease(v);
     root.style.setProperty('--v',v);
-    root.style.setProperty('--bgA',mix('F4B98A','2A2150',t));root.style.setProperty('--bgB',mix('C9685A','120E26',t));
+    root.style.setProperty('--bgA',mix(PAL.a0,PAL.a1,t));root.style.setProperty('--bgB',mix(PAL.b0,PAL.b1,t));
     var inkT=Math.min(1,Math.max(0,(v-.35)/.3));
-    root.style.setProperty('--ink',mix('2A1712','F2E6F7',inkT));root.style.setProperty('--ink2',inkT>.5?'rgba(242,230,247,.7)':'rgba(42,23,18,.68)');
-    root.style.setProperty('--glow','rgba(255,214,150,'+(0.75*(1-t)+0.06).toFixed(3)+')');
+    root.style.setProperty('--ink',mix(PAL.i0,'F2E6F7',inkT));root.style.setProperty('--ink2',inkT>.5?'rgba(242,230,247,.7)':'rgba(42,23,18,.68)');
+    root.style.setProperty('--glow','rgba('+PAL.g+','+(0.75*(1-t)+0.06).toFixed(3)+')');
     root.style.setProperty('--stars',Math.max(0,(v-.45)/.55).toFixed(3));
     root.style.setProperty('--sA',mix('3A2440','0B0918',t));root.style.setProperty('--sB',mix('16112A','05040C',t));
     var mins=21*60+v*150, hm=fmt(mins), ap=fmt(mins,true);
