@@ -28,9 +28,10 @@ DEMOS = {
     'sundial': [('#best', 3.0), ('.chip[data-city="Tokyo"]', 1.6), ('#best', 3.0)],
     'halden': [('[data-c="clay"]', 1.6), ('[data-m="nylon"]', 1.4), ('[data-c="ink"]', 1.6), ('[data-s="24"]', 1.6), ('#add', 2.6)],
     'brisk': [('[data-r="7"]', 2.2), ('[data-r="365"]', 2.4), ('#compare', 1.6), ('#compare', 1.6), ('[data-r="30"]', 2.2)],
+    'lull': [],
     'fold': [('.ex[data-i="2"]', 4.5), ('.ex[data-i="1"]', 4.0), ('.tab[data-style="product"]', 1.5), ('.tab[data-style="loud"]', 1.5)],
 }
-HOLDS = {'brisk': 3.0, 'halden': 2.0, 'sundial': 2.5, 'ferry': 2.5, 'loop': 9.0, 'hollis': 6.5, 'fold': 3.5, 'nook': 3.0}  # seconds to watch the hero before scrolling
+HOLDS = {'lull': 6.0, 'brisk': 3.0, 'halden': 2.0, 'sundial': 2.5, 'ferry': 2.5, 'loop': 9.0, 'hollis': 6.5, 'fold': 3.5, 'nook': 3.0}  # seconds to watch the hero before scrolling
 TOPZ = {'brisk'}  # pages whose demo controls sit at the very top
 ZONE = {'brisk': 0.97, 'halden': 0.97, 'sundial': 0.97, 'ferry': 0.97, 'fold': 0.97, 'nook': 0.97}  # click as soon as the element is this far down the screen
 # timed pages (the showreel): fixed size, frame rate and length, no scrolling
@@ -150,6 +151,49 @@ async def record(b, name):
     print('video', name, n, 'frames', os.path.getsize(out) // 1024, 'KB')
 
 
+async def record_clip(b, name):
+    """Square 1200x1200 social clip of the page's best moment, if the page offers one (?clip, window.CLIP)."""
+    ctx = await b.new_context(viewport={'width': 600, 'height': 600}, device_scale_factor=2)
+    pg = await ctx.new_page()
+    if LOCAL:
+        g = {'__name__': 'x', '__file__': os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shots.py')}
+        sys_argv = sys.argv
+        sys.argv = ['x', BASE, '/tmp', '--local']
+        exec(open(g['__file__']).read().split('async def main')[0], g)
+        sys.argv = sys_argv
+        await g['local_routes'](pg)
+    await pg.clock.install()
+    await pg.goto(f'{BASE}/{name}/?clip', wait_until='load')
+    for _ in range(60):
+        if await pg.evaluate('window.CLIP_READY === true'):
+            break
+        await asyncio.sleep(0.25)
+    else:
+        await ctx.close()
+        return
+    await pg.wait_for_timeout(600)
+    await pg.clock.pause_at((await pg.evaluate('Date.now()') + 50) / 1000)
+    length = await pg.evaluate('window.CLIP_LENGTH || 6')
+    await pg.evaluate('window.CLIP()')
+    fps = 30
+    frames = f'/tmp/clip-{name}'
+    shutil.rmtree(frames, ignore_errors=True)
+    os.makedirs(frames)
+    total = int(length * fps)
+    for n in range(total):
+        await pg.clock.run_for(round((n + 1) * 1000 / fps) - round(n * 1000 / fps))
+        await pg.screenshot(path=f'{frames}/{n:05d}.jpg', type='jpeg', quality=92, timeout=180000)
+    await ctx.close()
+    out = f'{OUT}/{name}-square.mp4'
+    tmp = f'{OUT}/{name}-square.part.mp4'
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(fps), '-i', f'{frames}/%05d.jpg',
+                    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-pix_fmt', 'yuv420p',
+                    '-movflags', '+faststart', tmp], check=True)
+    os.replace(tmp, out)
+    shutil.copy(f'{frames}/{total - 1:05d}.jpg', f'{OUT}/{name}-square.jpg')
+    print('clip', name, total, 'frames', os.path.getsize(out) // 1024, 'KB')
+
+
 async def main():
     async with async_playwright() as p:
         kw = {'args': ARGS}
@@ -159,6 +203,7 @@ async def main():
         for name in PAGES:
             try:
                 await record(b, name)
+                await record_clip(b, name)
             except Exception as e:  # one slow page must not cost the others their video
                 print('video FAILED', name, repr(e)[:300])
         await b.close()
