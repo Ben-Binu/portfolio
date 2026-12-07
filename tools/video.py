@@ -151,7 +151,7 @@ async def record(b, name):
     print('video', name, n, 'frames', os.path.getsize(out) // 1024, 'KB')
 
 
-async def record_clip(b, name):
+async def record_clip(b, name, variant=''):
     """Square 1200x1200 social clip of the page's best moment, if the page offers one (?clip, window.CLIP)."""
     ctx = await b.new_context(viewport={'width': 600, 'height': 600}, device_scale_factor=2)
     pg = await ctx.new_page()
@@ -163,7 +163,7 @@ async def record_clip(b, name):
         sys.argv = sys_argv
         await g['local_routes'](pg)
     await pg.clock.install()
-    await pg.goto(f'{BASE}/{name}/?clip', wait_until='load')
+    await pg.goto(f'{BASE}/{name}/?clip' + (f'&v={variant}' if variant else ''), wait_until='load')
     for _ in range(60):
         if await pg.evaluate('window.CLIP_READY === true'):
             break
@@ -176,7 +176,9 @@ async def record_clip(b, name):
     length = await pg.evaluate('window.CLIP_LENGTH || 6')
     await pg.evaluate('window.CLIP()')
     fps = 30
-    frames = f'/tmp/clip-{name}'
+    tag = name + '-square' + (f'-{variant}' if variant else '')
+    variants = [] if variant else await pg.evaluate('window.CLIP_VARIANTS || []')
+    frames = f'/tmp/clip-{tag}'
     shutil.rmtree(frames, ignore_errors=True)
     os.makedirs(frames)
     total = int(length * fps)
@@ -184,14 +186,16 @@ async def record_clip(b, name):
         await pg.clock.run_for(round((n + 1) * 1000 / fps) - round(n * 1000 / fps))
         await pg.screenshot(path=f'{frames}/{n:05d}.jpg', type='jpeg', quality=92, timeout=180000)
     await ctx.close()
-    out = f'{OUT}/{name}-square.mp4'
-    tmp = f'{OUT}/{name}-square.part.mp4'
+    out = f'{OUT}/{tag}.mp4'
+    tmp = f'{OUT}/{tag}.part.mp4'
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(fps), '-i', f'{frames}/%05d.jpg',
                     '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-pix_fmt', 'yuv420p',
                     '-movflags', '+faststart', tmp], check=True)
     os.replace(tmp, out)
-    shutil.copy(f'{frames}/{total - 1:05d}.jpg', f'{OUT}/{name}-square.jpg')
-    print('clip', name, total, 'frames', os.path.getsize(out) // 1024, 'KB')
+    shutil.copy(f'{frames}/{total - 1:05d}.jpg', f'{OUT}/{tag}.jpg')
+    print('clip', tag, total, 'frames', os.path.getsize(out) // 1024, 'KB')
+    for v in variants:
+        await record_clip(b, name, v)
 
 
 async def main():
