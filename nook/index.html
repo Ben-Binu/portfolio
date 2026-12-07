@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nook — Your inbox, quiet by morning. Join the waitlist.</title>
+<meta name="description" content="Nook answers your routine email overnight and leaves you the few that matter. Join the waitlist and move up 25 spots for every friend who joins.">
+<link rel="stylesheet" href="../assets/motion-core.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--plum:#22122C;--plum2:#341C42;--plum3:#4A2C5C;--lamp:#FFB547;--lamp2:#FFD58F;--paper:#FFF7EC;--mist:#EEE8F2;--ink:#22122C;--ink2:#5F516A;--line:#DCD2E3;--green:#2E9E6B;
+--serif:"Fraunces",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--mist);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1220px;margin:0 auto;padding:0 40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 24px;font-weight:700;font-size:16px;cursor:pointer;background:var(--lamp);color:var(--plum);transition:background-color .2s,box-shadow .2s,transform .2s}
+.btn:hover{background:var(--lamp2)}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.btn.dark{background:var(--plum);color:#fff}
+.btn.dark:hover{background:var(--plum3)}
+.btn.sm{padding:10px 16px;font-size:14px}
+
+/* hero */
+.hero{background:radial-gradient(1200px 600px at 78% 30%,#4B2A5E 0%,rgba(75,42,94,0) 60%),var(--plum);color:#fff;padding-bottom:110px;position:relative;overflow:hidden}
+.stars{position:absolute;inset:0;pointer-events:none;opacity:.55}
+nav{display:flex;justify-content:space-between;align-items:center;padding:26px 0;position:relative}
+.logo{display:flex;align-items:center;gap:10px;font:600 24px var(--serif)}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:30px;font-size:15px;color:#D7C9E0}
+.links a:hover{color:#fff}
+.grid{display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center;padding-top:50px;position:relative}
+h1{font:400 78px/1 var(--serif);letter-spacing:-.025em}
+h1 em{font-style:italic;color:var(--lamp)}
+.lede{font-size:20px;color:#D7C9E0;max-width:29em;margin:24px 0 34px}
+.join{display:flex;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px;max-width:500px}
+.join input{flex:1;min-width:0;background:transparent;border:0;padding:12px 18px;color:#fff;font-size:16px;outline:0}
+.join input::placeholder{color:#A897B5}
+.join:focus-within{border-color:var(--lamp)}
+.err{color:#FFB4A8;font-size:14px;min-height:22px;margin:10px 0 0 18px}
+.alt{font-size:14px;color:#A897B5;margin-left:18px}
+.alt button{background:none;border:0;color:var(--lamp2);text-decoration:underline;cursor:pointer;padding:0}
+
+/* ticket */
+.stage{perspective:1400px}
+.ticket{background:var(--paper);color:var(--ink);border-radius:22px;position:relative;box-shadow:0 40px 90px -40px rgba(0,0,0,.7);transform-style:preserve-3d}
+.ticket:before,.ticket:after{content:"";position:absolute;top:62%;width:34px;height:34px;border-radius:50%;background:var(--plum)}
+.ticket:before{left:-17px}.ticket:after{right:-17px}
+.t-top{padding:28px 30px 22px;display:flex;justify-content:space-between;align-items:flex-start}
+.t-top small{display:block;font-size:13px;color:var(--ink2)}
+.t-top b{font:600 20px var(--serif)}
+.status{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:#F3E3C7;color:#8A5A00}
+.status.in{background:#DDF2E7;color:var(--green)}
+.board{display:flex;gap:6px;padding:0 30px}
+.flap{width:62px;height:86px;border-radius:10px;background:linear-gradient(#3A2248 50%,#2C1838 50%);color:#FFF1DA;font:700 54px/86px var(--sans);text-align:center;position:relative;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.flap:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.45)}
+.flap.sep{width:22px;background:none;box-shadow:none;color:var(--ink2);font-size:40px}
+.flap.sep:after{display:none}
+.flap.tick{animation:flip .09s linear}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(-80deg)}100%{transform:rotateX(0)}}
+.t-mid{padding:18px 30px 26px;display:flex;justify-content:space-between;font-size:15px;color:var(--ink2);border-bottom:2px dashed #E6D6C2}
+.t-mid b{color:var(--ink)}
+.t-bot{padding:22px 30px 28px}
+.t-bot p{font-size:15px;color:var(--ink2)}
+.share{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.link{flex:1 1 220px;display:flex;align-items:center;background:#F3EADF;border-radius:999px;padding:4px 4px 4px 16px;font-size:14.5px;font-weight:500;min-width:0}
+.link span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ticker{list-style:none;margin-top:4px;font-size:14.5px;color:var(--ink2);display:flex;flex-direction:column;gap:6px}
+.ticker li{display:flex;justify-content:space-between;gap:10px}
+.ticker em{font-style:normal;color:var(--green);font-weight:500}
+.jump{margin-top:16px;font-size:14px;color:var(--ink2);min-height:22px}
+.jump b{color:var(--green)}
+.demo-row{display:flex;gap:8px;margin-top:14px}
+.chip{border:1px dashed #C9B8D6;background:transparent;border-radius:999px;padding:8px 14px;font-size:13.5px;color:var(--ink2);cursor:pointer}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+
+/* sections */
+section{padding:120px 0}
+h2{font:400 54px/1.05 var(--serif);letter-spacing:-.02em;max-width:14em}
+.sub{font-size:19px;color:var(--ink2);max-width:34em;margin-top:16px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:56px;counter-reset:s}
+.steps li{counter-increment:s;background:#fff;border-radius:20px;padding:26px;box-shadow:0 1px 0 var(--line)}
+.steps li:before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--plum);color:var(--lamp);font:600 16px var(--serif);margin-bottom:20px}
+.steps h3{font:600 21px var(--serif);margin-bottom:6px}
+.steps p{color:var(--ink2);font-size:15.5px}
+
+.lb{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+.rows{list-style:none;display:flex;flex-direction:column;gap:12px}
+.rows li{display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 1px 0 var(--line)}
+.rows .n{font:600 18px var(--serif);color:var(--ink2)}
+.rows .bar{height:8px;border-radius:4px;background:#EADFF1;margin-top:8px;overflow:hidden}
+.rows .bar i{display:block;height:100%;background:var(--plum3);border-radius:4px;transform-origin:left}
+.rows li:first-child .bar i{background:var(--lamp)}
+.rows .c{font-weight:700;font-size:15px}
+.rows .c small{display:block;font-weight:400;color:var(--ink2);font-size:12.5px;text-align:right}
+.rows li.you{box-shadow:0 0 0 2px var(--lamp)}
+
+/* dashboard */
+.dash-wrap{background:var(--plum);color:#fff;border-radius:30px;padding:56px}
+.dash-wrap h2{color:#fff}
+.dash-wrap .sub{color:#CDBEDA}
+.dash{margin-top:40px;background:#fff;color:var(--ink);border-radius:22px;overflow:hidden}
+.d-bar{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid #EEE6F2;font-size:14px;color:var(--ink2)}
+.d-bar b{color:var(--ink);font-family:var(--serif);font-size:18px;font-weight:600}
+.live{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-weight:700}
+.live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #DDF2E7}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #EEE6F2}
+.tile{padding:22px 24px;border-right:1px solid #EEE6F2}
+.tile:last-child{border-right:0}
+.tile small{font-size:13px;color:var(--ink2)}
+.tile b{display:block;font:600 36px var(--serif);letter-spacing:-.02em;margin-top:4px}
+.d-body{display:grid;grid-template-columns:1.4fr 1fr}
+.chart{padding:22px 24px;border-right:1px solid #EEE6F2}
+.chart h3,.latest h3{font-size:14px;font-weight:700;margin-bottom:14px}
+.chart svg{width:100%;height:190px;display:block}
+.latest{padding:22px 24px}
+.latest ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.latest li{display:flex;justify-content:space-between;gap:10px}
+.latest em{font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:#F3EADF;color:#8A5A00}
+.latest em.f{background:#DDF2E7;color:var(--green)}
+.d-actions{display:flex;gap:10px;align-items:center;padding:16px 22px;border-top:1px solid #EEE6F2;background:#FBF8FC;font-size:14px;color:var(--ink2);flex-wrap:wrap}
+.d-actions .msg{margin-left:auto}
+
+.stack{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
+.stack div{background:#fff;border-radius:20px;padding:26px;box-shadow:0 1px 0 var(--line)}
+.stack h3{font:600 20px var(--serif);margin-bottom:8px}
+.stack p{color:var(--ink2);font-size:15.5px}
+.stack code{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;background:#F3EEF6;padding:1px 6px;border-radius:5px}
+.stack ul{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+
+footer{padding:40px 0 50px;color:var(--ink2);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer button{background:none;border:0;text-decoration:underline;cursor:pointer;color:inherit}
+
+@media (max-width:1000px){
+  .wrap{padding:0 20px}
+  .links{display:none}
+  .grid,.lb,.d-body{grid-template-columns:1fr}
+  h1{font-size:52px}
+  h2{font-size:38px}
+  section{padding:80px 0}
+  .steps,.stack{grid-template-columns:1fr 1fr}
+  .tiles{grid-template-columns:1fr 1fr}
+  .tile:nth-child(2){border-right:0}
+  .dash-wrap{padding:30px 18px;border-radius:22px}
+  .chart{border-right:0;border-bottom:1px solid #EEE6F2}
+  .flap{width:46px;height:66px;font-size:40px;line-height:66px}
+}
+@media (max-width:560px){.steps,.stack{grid-template-columns:1fr}.join{flex-direction:column;border-radius:22px}.join .btn{width:100%}.flap{width:40px;height:58px;font-size:34px;line-height:58px}}
+@media (prefers-reduced-motion:reduce){.flap.tick{animation:none}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <svg class="stars" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true" id="stars"></svg>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#top"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M5 26V13a10 10 0 0 1 20 0v13z" fill="#FFB547"/><path d="M10 26v-9a5 5 0 0 1 10 0v9z" fill="#22122C"/></svg>Nook</a>
+      <div class="links"><a href="#how">How the line works</a><a href="#leaders">Leaderboard</a><a href="#founders">For founders</a></div>
+    </nav>
+    <div class="grid">
+      <div>
+        <h1>Your inbox, <em>quiet</em> by morning.</h1>
+        <p class="lede">Nook reads your email overnight, answers the routine ones in your voice, and leaves you the five that need you. We're letting people in from the front of the line.</p>
+        <form class="join" id="joinForm" novalidate>
+          <input id="email" type="email" placeholder="you@email.com" aria-label="Your email" autocomplete="email" required>
+          <button class="btn" type="submit" id="joinBtn">Join the waitlist</button>
+        </form>
+        <div class="err" id="err" role="alert"></div>
+        <p class="alt">Just looking? <button type="button" id="demoJoin">Try it with a demo email</button></p>
+      </div>
+
+      <div class="stage">
+        <div class="ticket" id="ticket" aria-live="polite">
+          <div class="t-top"><div><small id="tLabel">People in line</small><b id="tName">Nook early access</b></div><span class="status" id="tStatus">Waitlist open</span></div>
+          <div class="board" id="board" aria-label=""></div>
+          <div class="t-mid"><span id="tLeft">Invites go out every Monday</span><span id="tRight"><b id="tTotal">…</b> waiting</span></div>
+          <div class="t-bot" id="tBot">
+            <p>Joined in the last few minutes</p>
+            <ul class="ticker" id="ticker"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="how"><div class="wrap">
+  <h2>The line moves for people who share.</h2>
+  <p class="sub">Everyone starts at the back. Bring friends and you skip ahead, so the people who want Nook most get it first.</p>
+  <ol class="steps">
+    <li><h3>Join</h3><p>Add your email and get your spot, shown on your ticket.</p></li>
+    <li><h3>Share your link</h3><p>Your ticket has a personal link. Send it to anyone drowning in email.</p></li>
+    <li><h3>Jump 25 spots</h3><p>Every friend who joins through your link moves you up 25 places, instantly.</p></li>
+    <li><h3>Get your invite</h3><p>Each Monday we invite the front of the line. You'll get an email with your login.</p></li>
+  </ol>
+</div></section>
+
+<section id="leaders" style="padding-top:0"><div class="wrap lb">
+  <div><h2>This week's top inviters.</h2><p class="sub">These people brought the most friends. Each one is already near the front.</p></div>
+  <ol class="rows" id="rows"></ol>
+</div></section>
+
+<section id="founders" style="padding-top:0"><div class="wrap">
+  <div class="dash-wrap">
+    <h2>And this is what the founders see.</h2>
+    <p class="sub">A live dashboard reading the same API as the page above. Join or bring a friend up there and watch the numbers change here.</p>
+    <div class="dash" id="dash">
+      <div class="d-bar"><b>Nook waitlist</b><span class="live">Live</span></div>
+      <div class="tiles">
+        <div class="tile"><small>Total sign-ups</small><b id="sTotal">0</b></div>
+        <div class="tile"><small>Joined today</small><b id="sToday">0</b></div>
+        <div class="tile"><small>Came through a friend</small><b id="sRef">0%</b></div>
+        <div class="tile"><small>Already invited</small><b id="sInv">0</b></div>
+      </div>
+      <div class="d-body">
+        <div class="chart"><h3>Sign-ups, last 14 days</h3><svg id="chart" viewBox="0 0 560 190" role="img" aria-label="Sign-ups per day for the last 14 days"></svg></div>
+        <div class="latest"><h3>Latest sign-ups</h3><ul id="latest"></ul></div>
+      </div>
+      <div class="d-actions">
+        <button class="btn dark sm" id="inviteBtn">Invite the next 50</button>
+        <a class="btn sm" style="background:#F3EADF" id="csvBtn" href="api/export.csv" download="nook-waitlist.csv">Export CSV</a>
+        <span class="msg" id="dMsg" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>Built like a real product.</h2>
+  <p class="sub">Front end and back end, with tests. The live demo runs the same API code in your browser, so it works without a server.</p>
+  <div class="stack">
+    <div><h3>API</h3><p>Node.js with no framework and no dependencies.</p><ul><li><code>POST /api/join</code> sign up or get your spot back</li><li><code>GET /api/me</code> your position</li><li><code>GET /api/stats</code> dashboard numbers</li><li><code>POST /api/invite</code> admin, token required</li><li><code>GET /api/export.csv</code> admin, token required</li></ul></div>
+    <div><h3>Data</h3><p>SQLite with a unique index on email and referral codes, so nobody joins twice and nobody can refer themselves. Sign-ups are rate limited per IP.</p></div>
+    <div><h3>Tested</h3><p>Eight automated tests cover joining, duplicates, bad emails, the 25-spot jump, self-referrals, invites and CSV export. <a href="https://github.com/Ben-Binu/portfolio/tree/main/nook/server" style="text-decoration:underline">Read the code</a>.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>Nook is a concept product. The demo stores data only in this browser. <button id="reset">Reset the demo</button></span><span>Designed and built by <a href="https://contra.com/ben_binu_2qnpqyfo" style="text-decoration:underline">Ben Binu</a></span></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../assets/motion-core.js"></script>
+<script src="core.js"></script>
+<script>
+(function(){
+  var M=window.Motion||{reduce:true,SHOT:false,ok:false};
+  var instant=M.reduce||M.SHOT;
+  var $=function(id){return document.getElementById(id);};
+  var fmt=function(n){return Number(n).toLocaleString('en-US');};
+  var me=null;
+
+  /* ---------- API: service worker when available, otherwise the same core in the page ---------- */
+  var local=null;
+  function inPage(){
+    if(local)return local;
+    var KEY='nook-demo-state';
+    local=NookCore.create({demo:true,
+      load:function(){try{return Promise.resolve(JSON.parse(localStorage.getItem(KEY)));}catch(e){return Promise.resolve(null);}},
+      save:function(s){try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}return Promise.resolve();}});
+    return local;
+  }
+  var ready=new Promise(function(res){
+    if(!('serviceWorker' in navigator)||location.protocol==='file:')return res(false);
+    navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready;}).then(function(){
+      if(navigator.serviceWorker.controller)return res(true);
+      var t=setTimeout(function(){res(false);},4000);
+      navigator.serviceWorker.addEventListener('controllerchange',function(){clearTimeout(t);res(true);});
+    }).catch(function(){res(false);});
+  });
+  function call(method,path,body,query){
+    return ready.then(function(sw){
+      if(!sw)return inPage().handle(method,path,body,query).then(function(o){return o.body;});
+      var qs=query?'?'+new URLSearchParams(query):'';
+      return fetch('api'+path.slice(4)+qs,{method:method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined})
+        .then(function(r){return r.json();});
+    });
+  }
+
+  /* ---------- split-flap board ---------- */
+  var board=$('board'),cells=[];
+  function build(len){
+    board.innerHTML='';cells=[];
+    for(var i=0;i<len;i++){var d=document.createElement('div');d.className='flap';d.textContent='0';board.appendChild(d);cells.push(d);}
+  }
+  function flapTo(value,label){
+    var s=String(value),len=Math.max(4,s.length);s=s.padStart(len,' ');
+    if(cells.length!==len)build(len);
+    board.setAttribute('aria-label',label+' '+value);
+    s.split('').forEach(function(ch,i){
+      var cell=cells[i],target=ch===' '?'':ch;
+      if(instant||cell.textContent===target){cell.textContent=target;return;}
+      var cur=cell.textContent===''?-1:parseInt(cell.textContent,10),steps=0,goal=target===''?-1:parseInt(target,10);
+      var hops=((goal-cur+11)%11)||11;
+      (function tick(){
+        steps++;cur=cur>=9?-1:cur+1;
+        cell.textContent=cur<0?'':String(cur);
+        cell.classList.remove('tick');void cell.offsetWidth;cell.classList.add('tick');
+        if(steps<hops)setTimeout(tick,55+i*6);
+      })();
+    });
+  }
+
+  /* ---------- views ---------- */
+  function ago(t){var m=Math.max(1,Math.round((Date.now()-t)/60000));return m<60?m+' min ago':Math.round(m/60)+' h ago';}
+  function idle(stats){
+    $('tLabel').textContent='People in line';$('tName').textContent='Nook early access';
+    $('tStatus').textContent='Waitlist open';$('tStatus').className='status';
+    flapTo(stats.waiting,'People in line');
+    $('tTotal').textContent=fmt(stats.waiting);$('tLeft').textContent='Invites go out every Monday';
+    var ul=$('ticker');ul.innerHTML='';
+    stats.latest.slice(0,3).forEach(function(l){var li=document.createElement('li');li.innerHTML='<span>'+l.email+(l.via?' <em>via a friend</em>':'')+'</span><span>'+ago(l.joinedAt)+'</span>';ul.appendChild(li);});
+  }
+  function ticketView(u,fresh){
+    $('tLabel').textContent=u.invited?'You\'re invited. Check your email.':'Your spot in line';$('tName').textContent='Your ticket';
+    $('tStatus').textContent=u.invited?'Invited':'Waiting';$('tStatus').className='status'+(u.invited?' in':'');
+    $('tTotal').textContent=fmt(u.total);$('tLeft').innerHTML='<b>'+u.referrals+'</b> friend'+(u.referrals===1?'':'s')+' joined';
+    var link=location.origin+location.pathname+'?r='+u.code;
+    $('tBot').innerHTML='<p>Each friend who joins through your link moves you up <b>'+u.boost+' spots</b>.</p>'+
+      '<div class="share"><div class="link"><span id="linkText">'+link.replace(/^https?:\/\//,'')+'</span><button class="btn dark sm" id="copy">Copy link</button></div>'+
+      '<a class="btn sm" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+encodeURIComponent('I\'m on the waitlist for Nook, an inbox that answers the boring emails for you. Join with my link:')+'&url='+encodeURIComponent(link)+'">Share</a></div>'+
+      '<div class="demo-row"><button class="chip" id="friend">Demo: a friend joins with your link</button></div><div class="jump" id="jump"></div>';
+    $('copy').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(function(){$('copy').textContent='Copied';setTimeout(function(){$('copy').textContent='Copy link';},1800);},function(){prompt('Copy your link:',link);});};
+    $('friend').onclick=friend;
+    if(fresh&&!instant&&window.gsap){
+      gsap.fromTo('#ticket',{rotateY:-90},{rotateY:0,duration:.9,ease:'power3.out'});
+      flapTo(0,'');setTimeout(function(){flapTo(u.position,'Your spot');},450);
+    }else flapTo(u.position,'Your spot');
+  }
+  function friend(){
+    var before=me.position;$('friend').disabled=true;
+    call('POST','/api/demo/friend',{code:me.code}).then(function(r){
+      me=r.user;ticketView(me,false);
+      $('jump').innerHTML='A friend joined. You moved up <b>'+(before-me.position)+' spots</b>.';
+      refresh();
+    });
+  }
+
+  /* ---------- leaderboard + dashboard ---------- */
+  function rows(top){
+    var ol=$('rows'),max=top[0]?top[0].referrals:1;ol.innerHTML='';
+    top.forEach(function(t,i){var li=document.createElement('li');
+      li.innerHTML='<span class="n">'+(i+1)+'</span><div><b>'+t.name+'</b><div class="bar"><i style="width:'+Math.max(4,t.referrals/max*100)+'%"></i></div></div><span class="c">'+t.referrals+'<small>friends</small></span>';
+      ol.appendChild(li);});
+  }
+  var shown={t:0,d:0,r:0,i:0};
+  function dash(s){
+    var target={t:s.total,d:s.today,r:Math.round(s.referredShare*100),i:s.invited};
+    var paint=function(){$('sTotal').textContent=fmt(Math.round(shown.t));$('sToday').textContent=fmt(Math.round(shown.d));$('sRef').textContent=Math.round(shown.r)+'%';$('sInv').textContent=fmt(Math.round(shown.i));};
+    if(instant||!window.gsap){shown=target;paint();}else gsap.to(shown,{t:target.t,d:target.d,r:target.r,i:target.i,duration:.9,ease:'power2.out',onUpdate:paint,overwrite:true});
+    var svg=$('chart'),W=560,H=190,max=Math.max.apply(null,s.days.map(function(d){return d.count;}))||1,bw=W/s.days.length;
+    var out='';
+    s.days.forEach(function(d,i){var h=Math.max(2,(d.count/max)*(H-34)),x=i*bw+6,y=H-22-h,last=i===s.days.length-1;
+      out+='<rect class="bar" x="'+x+'" y="'+y+'" width="'+(bw-12)+'" height="'+h+'" rx="4" fill="'+(last?'#FFB547':'#4A2C5C')+'"/>';
+      if(i%2===1||last)out+='<text x="'+(x+(bw-12)/2)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" fill="#5F516A">'+new Date(d.day).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+'</text>';
+      if(last)out+='<text x="'+(x+(bw-12)/2)+'" y="'+(y-6)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#22122C">'+d.count+'</text>';});
+    svg.innerHTML=out;
+    var ul=$('latest');ul.innerHTML='';
+    s.latest.slice(0,6).forEach(function(l){var li=document.createElement('li');li.innerHTML='<span>'+l.email+'</span>'+(l.via?'<em class="f">Friend link</em>':'<em>Direct</em>');ul.appendChild(li);});
+  }
+  function refresh(){
+    return Promise.all([call('GET','/api/stats'),call('GET','/api/leaderboard')]).then(function(r){
+      dash(r[0]);rows(r[1].top);if(!me)idle(r[0]);return r[0];});
+  }
+
+  /* ---------- join ---------- */
+  var ref=new URLSearchParams(location.search).get('r')||'';
+  function join(email){
+    $('err').textContent='';$('joinBtn').disabled=true;
+    return call('POST','/api/join',{email:email,ref:ref}).then(function(r){
+      $('joinBtn').disabled=false;
+      if(r.error){$('err').textContent=r.error;return;}
+      me=r.user;try{localStorage.setItem('nook-code',me.code);}catch(e){}
+      ticketView(me,true);refresh();
+      if(!instant&&window.gsap)gsap.fromTo('#joinForm',{scale:.98},{scale:1,duration:.4});
+      $('email').value=r.returning?'':$('email').value;
+      $('err').textContent=r.returning?'Welcome back. Here\'s your spot.':'';
+    });
+  }
+  $('joinForm').addEventListener('submit',function(e){e.preventDefault();join($('email').value);});
+  $('demoJoin').addEventListener('click',function(){
+    var e='you'+Math.floor(Math.random()*9000+1000)+'@example.com',k=0;$('email').value='';
+    if(instant){$('email').value=e;join(e);return;}
+    (function type(){k++;$('email').value=e.slice(0,k);if(k<e.length)setTimeout(type,35);else join(e);})();
+  });
+  $('inviteBtn').addEventListener('click',function(){
+    $('inviteBtn').disabled=true;
+    call('POST','/api/invite',{count:50}).then(function(r){
+      $('dMsg').textContent='Invited '+r.invited+' people from the front of the line.';$('inviteBtn').disabled=false;
+      refresh();if(me)call('GET','/api/me',null,{code:me.code}).then(function(x){if(x.user){me=x.user;ticketView(me,false);}});
+    });
+  });
+  $('reset').addEventListener('click',function(){
+    try{localStorage.removeItem('nook-code');localStorage.removeItem('nook-demo-state');}catch(e){}
+    indexedDB.deleteDatabase('nook-demo');setTimeout(function(){location.href=location.pathname;},300);
+  });
+
+  /* ---------- stars ---------- */
+  (function(){var s='',r=7;for(var i=0;i<70;i++){r=(r*9301+49297)%233280;var x=r/233280*1440;r=(r*9301+49297)%233280;var y=r/233280*800;r=(r*9301+49297)%233280;s+='<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="'+(r/233280*1.4+.4).toFixed(2)+'" fill="#fff" opacity="'+(r/233280*.6+.2).toFixed(2)+'"/>';}$('stars').innerHTML=s;})();
+
+  /* ---------- start ---------- */
+  build(4);
+  refresh().then(function(){
+    var saved=null;try{saved=localStorage.getItem('nook-code');}catch(e){}
+    if(saved)call('GET','/api/me',null,{code:saved}).then(function(r){if(r.user){me=r.user;ticketView(me,false);}});
+  });
+  if(M.ok){
+    M.smooth();
+    M.intro(document.querySelector('h1'),['.lede','.join','.alt'],gsap.timeline().from('.ticket',{y:70,rotate:4,opacity:0,duration:1.2,ease:'power3.out'}));
+    M.reveals('section h2, section .sub, .steps li, .rows, .dash, .stack > div');
+    M.magnetic('#joinBtn');
+  }
+})();
+</script>
+</body>
+</html>
