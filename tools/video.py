@@ -25,10 +25,11 @@ DEMOS = {
     'hollis': [('[data-i="refund"]', 6.5), ('#lim', 1.6), ('#swPause', 1.2)],
     'nook': [('#demoJoin', 4.5), ('#friend', 2.6), ('#friend', 2.6), ('#inviteBtn', 2.0)],
     'ferry': [('.preset[data-n="40"]', 2.4), ('.preset[data-n="2600"]', 2.6), ('.preset[data-n="12000"]', 2.6), ('#yr', 2.2)],
+    'sundial': [('#best', 3.0), ('.chip[data-city="Tokyo"]', 1.6), ('#best', 3.0)],
     'fold': [('.ex[data-i="2"]', 4.5), ('.ex[data-i="1"]', 4.0), ('.tab[data-style="product"]', 1.5), ('.tab[data-style="loud"]', 1.5)],
 }
-HOLDS = {'ferry': 2.5, 'loop': 9.0, 'hollis': 6.5, 'fold': 3.5, 'nook': 3.0}  # seconds to watch the hero before scrolling
-ZONE = {'ferry': 0.97, 'fold': 0.97, 'nook': 0.97}  # click as soon as the element is this far down the screen
+HOLDS = {'sundial': 2.5, 'ferry': 2.5, 'loop': 9.0, 'hollis': 6.5, 'fold': 3.5, 'nook': 3.0}  # seconds to watch the hero before scrolling
+ZONE = {'sundial': 0.97, 'ferry': 0.97, 'fold': 0.97, 'nook': 0.97}  # click as soon as the element is this far down the screen
 # timed pages (the showreel): fixed size, frame rate and length, no scrolling
 REELS = {'reel': {'size': (1280, 720), 'fps': 30, 'crf': 21}}
 os.makedirs(OUT, exist_ok=True)
