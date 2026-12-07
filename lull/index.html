@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lull — Turn the evening down</title>
+<meta name="description" content="A landing page for a wind-down app: one dimmer takes the page, and your phone, from 9 pm to lights out. A concept by Ben Binu.">
+<link rel="stylesheet" href="../assets/motion-core.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root{--v:0;--bgA:#F4B98A;--bgB:#C9685A;--ink:#2A1712;--ink2:rgba(42,23,18,.68);--glow:rgba(255,214,150,.75);--line:rgba(42,23,18,.16);
+  --d:"Young Serif",Georgia,serif;--f:"Manrope",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--f);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;background:#1A1530}
+a{color:inherit}
+:focus-visible{outline:3px solid #FFD596;outline-offset:3px;border-radius:8px}
+.sky{position:relative;min-height:100vh;background:linear-gradient(180deg,var(--bgA),var(--bgB));overflow:hidden;transition:none}
+.stars{position:absolute;inset:0;opacity:var(--stars,0);pointer-events:none;background-image:
+  radial-gradient(1.6px 1.6px at 8% 18%,#fff 50%,transparent 52%),radial-gradient(1.2px 1.2px at 22% 42%,#fff 50%,transparent 52%),
+  radial-gradient(1.4px 1.4px at 37% 12%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 52% 30%,#fff 50%,transparent 52%),
+  radial-gradient(1.6px 1.6px at 68% 9%,#fff 50%,transparent 52%),radial-gradient(1.1px 1.1px at 81% 36%,#fff 50%,transparent 52%),
+  radial-gradient(1.3px 1.3px at 93% 16%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 14% 70%,#fff 50%,transparent 52%),
+  radial-gradient(1.2px 1.2px at 88% 66%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 45% 58%,#fff 50%,transparent 52%)}
+.lamp{position:absolute;left:50%;top:38%;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,var(--glow) 0%,transparent 62%);pointer-events:none}
+.wrap{position:relative;max-width:1160px;margin:0 auto;padding:0 32px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.logo{font-family:var(--d);font-size:28px;text-decoration:none;letter-spacing:-.01em}
+.links{display:flex;gap:26px;font-size:15px;color:var(--ink2)}
+.links a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:99px;font:600 15.5px var(--f);background:var(--ink);color:var(--bgA);text-decoration:none;border:0;cursor:pointer}
+
+.hero{display:grid;grid-template-columns:1fr 360px;gap:60px;align-items:center;padding:30px 0 100px}
+h1{font-family:var(--d);font-weight:400;font-size:84px;line-height:.98;letter-spacing:-.025em}
+.lede{font-size:19px;color:var(--ink2);max-width:27em;margin:22px 0 36px}
+.dimmer{max-width:430px}
+.dim-top{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--ink2);margin-bottom:10px}
+.dim-top b{font-family:var(--d);font-weight:400;font-size:30px;color:var(--ink);letter-spacing:-.01em}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:56px;border-radius:28px;background:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.08)}
+input[type=range]::-moz-range-track{height:56px;border-radius:28px;background:rgba(255,255,255,.22)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:48px;height:48px;margin-top:4px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFF4E2,#FFD08A 55%,#E9A35C);box-shadow:0 0 calc(30px - var(--v)*24px) rgba(255,208,138,.9),0 4px 10px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-thumb{width:48px;height:48px;border:0;border-radius:50%;background:#FFD08A}
+.dim-ends{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2);margin-top:8px;padding:0 6px}
+
+/* phone */
+.phone{position:relative;width:300px;height:610px;border-radius:52px;background:#0E0B14;padding:12px;box-shadow:0 50px 90px -30px rgba(20,10,30,.6),inset 0 0 0 2px #2B2433;justify-self:center}
+.screen{position:relative;height:100%;border-radius:42px;overflow:hidden;background:linear-gradient(180deg,var(--sA,#3A2440),var(--sB,#16112A));color:#F6EBDD}
+.notch{position:absolute;left:50%;top:10px;width:96px;height:28px;margin-left:-48px;border-radius:20px;background:#0E0B14;z-index:3}
+.status{display:flex;justify-content:space-between;padding:16px 26px 0;font-size:13px;font-weight:600;opacity:.9}
+.clock{text-align:center;margin-top:46px}
+.clock .t{font-family:var(--d);font-size:72px;line-height:1;letter-spacing:-.02em}
+.clock .d{font-size:13px;opacity:.7;margin-top:6px}
+.breath{position:relative;width:150px;height:150px;margin:34px auto 0}
+.breath i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,226,190,.5)}
+.breath i:nth-child(2){inset:22px;border-color:rgba(255,226,190,.35)}
+.breath b{position:absolute;inset:44px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFE3B8,#F0A86B);box-shadow:0 0 40px rgba(255,190,120,.6)}
+.breath span{position:absolute;left:0;right:0;bottom:-30px;text-align:center;font-size:13px;opacity:.75}
+.notes{position:absolute;left:16px;right:16px;bottom:22px;height:170px}
+.note{position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:18px;padding:11px 14px;font-size:12.5px;line-height:1.35;display:flex;gap:10px;align-items:center}
+.note .ic{width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center;font-weight:700;font-size:12px;color:#fff}
+.note b{display:block;font-size:13px}.note>div{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.held{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);white-space:nowrap;background:rgba(255,226,190,.16);border:1px solid rgba(255,226,190,.3);border-radius:99px;padding:9px 16px;font-size:13px;font-weight:600;opacity:0}
+
+/* below */
+.night{background:#1A1530;color:#EDE3F2}
+section{padding:110px 0}
+h2{font-family:var(--d);font-weight:400;font-size:56px;line-height:1.02;letter-spacing:-.02em;max-width:16em}
+.night .sub{color:#B9AECB;max-width:32em;margin-top:16px;font-size:18px}
+.does{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:64px}
+.does time{font-family:var(--d);font-size:22px;color:#FFC98F;display:block;margin-bottom:10px}
+.does h3{font-size:20px;font-weight:600;margin-bottom:8px}
+.does p{color:#B9AECB;font-size:16px}
+.quote{border-top:1px solid #3A3150;padding-top:60px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end}
+.quote blockquote{font-family:var(--d);font-size:36px;line-height:1.2;letter-spacing:-.01em}
+.quote p{color:#B9AECB}
+.end{text-align:center;padding:120px 0 130px}
+.end h2{margin:0 auto}
+.end .btn{background:#FFC98F;color:#1A1530;margin-top:34px}
+footer{display:flex;justify-content:space-between;padding:26px 0 34px;border-top:1px solid #3A3150;font-size:14px;color:#8E83A3}
+
+/* square clip view */
+body.clip .sky{min-height:600px;height:600px}
+body.clip nav,body.clip h1,body.clip .lede,body.clip .night{display:none}
+body.clip .hero>div:first-child{position:absolute;left:50%;bottom:20px;width:380px;margin-left:-190px;z-index:2}
+body.clip .dimmer{max-width:none}body.clip .dim-top{margin-bottom:6px}body.clip .dim-top b{font-size:24px}
+body.clip .hero{display:block;padding:0}body.clip .wrap{position:static}
+body.clip .phone{position:absolute;left:50%;top:22px;margin-left:-110px;width:220px;height:430px;border-radius:36px;padding:8px}
+body.clip .screen{border-radius:32px}
+body.clip .clock{margin-top:22px}body.clip .clock .t{font-size:46px}body.clip .status{font-size:11px;padding:12px 20px 0}body.clip .notch{width:70px;height:22px;margin-left:-35px;top:8px}
+body.clip .breath{width:92px;height:92px;margin-top:16px}body.clip .breath span{font-size:11px;bottom:-24px}body.clip .breath b{inset:32px}body.clip .breath i:nth-child(2){inset:16px}
+body.clip .notes{height:120px;bottom:10px;left:10px;right:10px}body.clip .held{font-size:11px;padding:7px 12px}
+body.clip .note{font-size:10px;padding:7px 9px;border-radius:14px}body.clip .note b{font-size:10.5px}body.clip .note .ic{width:24px;height:24px}
+
+.cliptag{display:none;position:absolute;left:0;right:0;bottom:18px;justify-content:space-between;padding:0 28px;font-size:13px;font-weight:600;color:var(--ink2)}
+.cliptag span:first-child{font-family:var(--d);font-weight:400;font-size:20px;color:var(--ink)}
+
+@media (max-width:960px){.hero{grid-template-columns:1fr;gap:50px}h1{font-size:60px}.does{grid-template-columns:1fr;gap:36px}.quote{grid-template-columns:1fr;gap:24px}.links{display:none}}
+@media (max-width:520px){.clock{margin-top:30px}.breath{margin-top:20px;width:130px;height:130px}.breath b{inset:38px}.notes{height:160px}.wrap{padding:0 20px}h1{font-size:46px}h2{font-size:40px}.phone{width:290px;height:600px}.quote blockquote{font-size:28px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky">
+  <div class="stars"></div>
+  <div class="lamp"></div>
+  <div class="wrap">
+    <nav><a class="logo" href="#">lull</a><div class="links"><a href="#how">How it works</a><a href="#start">Get Lull</a></div></nav>
+    <header class="hero">
+      <div>
+        <h1>Turn the evening down.</h1>
+        <p class="lede">Lull dims your phone the way you dim a lamp. Notifications wait until morning, the screen gets warmer, and the last thing you see is a slow breath, not a feed.</p>
+        <div class="dimmer">
+          <div class="dim-top"><label for="dim">Drag to wind down</label><b id="clockLbl">9:00 pm</b></div>
+          <input type="range" id="dim" min="0" max="1000" value="0" aria-describedby="clockLbl">
+          <div class="dim-ends"><span>Evening</span><span>Lights out</span></div>
+        </div>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="status"><span id="stTime">21:00</span><span id="stMode">Evening</span></div>
+          <div class="clock"><div class="t" id="bigTime">21:00</div><div class="d" id="bigNote">Wind-down starts at 22:30</div></div>
+          <div class="breath" id="breath"><i></i><i></i><b></b><span id="breathTxt">Breathe in for four</span></div>
+          <div class="notes" id="notes">
+            <div class="note" data-i="0"><span class="ic" style="background:#4C8BF5">M</span><div><b>Maya</b>are you still up? quick q about tomorrow</div></div>
+            <div class="note" data-i="1"><span class="ic" style="background:#E2574C">N</span><div><b>News</b>Five stories you missed this evening</div></div>
+            <div class="note" data-i="2"><span class="ic" style="background:#34A853">W</span><div><b>Work chat</b>12 new messages in #launch</div></div>
+            <div class="held" id="held">14 notifications held until 7:00</div>
+          </div>
+        </div>
+      </div>
+      <div class="cliptag"><span>lull</span><span id="clipLbl">9:00 pm</span></div>
+    </header>
+  </div>
+</div>
+
+<div class="night">
+  <section class="wrap" id="how">
+    <h2>What Lull does after 10 pm.</h2>
+    <p class="sub">Three small things, timed to the hour you pick. Nothing to set up each night.</p>
+    <div class="does">
+      <div><time>22:30</time><h3>The screen warms up</h3><p>Blue light fades over twenty minutes, so the change is too slow to notice and too steady to fight.</p></div>
+      <div><time>23:00</time><h3>Messages wait</h3><p>Everything except your favourite people is held and delivered as one tidy summary at seven.</p></div>
+      <div><time>23:15</time><h3>One slow breath</h3><p>Unlock your phone and you get a breathing circle first. Most nights, that is enough to put it down.</p></div>
+    </div>
+  </section>
+  <section class="wrap">
+    <div class="quote"><blockquote>I stopped reading the news in bed without deciding to. The phone just got boring at the right time.</blockquote><p>Priya, using Lull for three months. Lull and Priya are both made up for this concept.</p></div>
+  </section>
+  <div class="wrap end" id="start">
+    <h2>Lights out at the same time, most nights.</h2>
+    <a class="btn" href="#">Get Lull for iPhone</a>
+  </div>
+  <footer class="wrap"><span>Lull is a concept product.</span><span>Designed and built by <a href="https://contra.com/ben_binu_2qnpqyfo">Ben Binu</a></span></footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../assets/motion-core.js"></script>
+<script>
+(function(){
+  var CLIP=/[?&]clip/.test(location.search); if(CLIP)document.body.classList.add('clip');
+  var M=window.Motion||{reduce:true,SHOT:false,ok:false}, instant=M.reduce||M.SHOT||!window.gsap;
+  var $=function(id){return document.getElementById(id);};
+  function mix(a,b,t){var A=a.match(/\w\w/g).map(function(x){return parseInt(x,16);}),B=b.match(/\w\w/g).map(function(x){return parseInt(x,16);});
+    return 'rgb('+A.map(function(x,i){return Math.round(x+(B[i]-x)*t);}).join(',')+')';}
+  function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
+  var root=document.documentElement, slider=$('dim'), state={v:0};
+  function fmt(mins,ampm){var h=Math.floor(mins/60)%24,m=Math.round(mins%60);if(m===60){m=0;h++;}
+    if(ampm){var hh=h%12||12;return hh+':'+(m<10?'0':'')+m+(h<12?' am':' pm');}return (h<10?'0':'')+h+':'+(m<10?'0':'')+m;}
+  function paint(v){
+    var t=ease(v);
+    root.style.setProperty('--v',v);
+    root.style.setProperty('--bgA',mix('F4B98A','2A2150',t));root.style.setProperty('--bgB',mix('C9685A','120E26',t));
+    var inkT=Math.min(1,Math.max(0,(v-.35)/.3));
+    root.style.setProperty('--ink',mix('2A1712','F2E6F7',inkT));root.style.setProperty('--ink2',inkT>.5?'rgba(242,230,247,.7)':'rgba(42,23,18,.68)');
+    root.style.setProperty('--glow','rgba(255,214,150,'+(0.75*(1-t)+0.06).toFixed(3)+')');
+    root.style.setProperty('--stars',Math.max(0,(v-.45)/.55).toFixed(3));
+    root.style.setProperty('--sA',mix('3A2440','0B0918',t));root.style.setProperty('--sB',mix('16112A','05040C',t));
+    var mins=21*60+v*150, hm=fmt(mins), ap=fmt(mins,true);
+    $('clockLbl').textContent=ap;$('clipLbl').textContent=ap;$('bigTime').textContent=hm;$('stTime').textContent=hm;
+    $('stMode').textContent=v<.33?'Evening':v<.7?'Wind-down':'Sleep';
+    $('bigNote').textContent=v<.33?'Wind-down starts at 22:30':v<.7?'Screen warming up':'Messages held until 7:00';
+    $('breathTxt').textContent=v<.7?'Breathe in for four':'Lights out';
+    // notifications slide down and fold into one pill
+    var fold=Math.min(1,Math.max(0,(v-.55)/.3));
+    [].forEach.call(document.querySelectorAll('.note'),function(n){var i=+n.dataset.i;var y=-(2-i)*54*(1-fold)-fold*10;n.style.transform='translateY('+y+'px) scale('+(1-fold*.12*(i+1)/3)+')';n.style.opacity=(1-fold).toFixed(3);});
+    $('held').style.opacity=Math.max(0,(fold-.6)/.4).toFixed(3);
+    $('held').style.transform='translateX(-50%) translateY('+((1-fold)*10)+'px)';
+    slider.value=Math.round(v*1000);slider.setAttribute('aria-valuetext',ap);
+  }
+  slider.addEventListener('input',function(){state.v=slider.value/1000;paint(state.v);});
+  paint(0);
+
+  // the breathing circle keeps going, slower as the night goes on
+  if(!instant){var br={s:1};(function loop(){var period=4-state.v*1.5;gsap.to(br,{s:1.18,duration:period,ease:'sine.inOut',yoyo:true,repeat:1,onUpdate:function(){document.querySelector('.breath b').style.transform='scale('+br.s+')';},onComplete:loop});})();}
+
+  // a gentle demo the first time someone sees the page
+  function demo(){if(instant)return null;return gsap.timeline().to(state,{v:.62,duration:2.2,ease:'power1.inOut',onUpdate:function(){paint(state.v);}}).to(state,{v:0,duration:1.2,ease:'power2.inOut',onUpdate:function(){paint(state.v);}},'+=.6');}
+
+  if(CLIP){
+    // square clip for social: evening to lights out, then hold
+    window.CLIP_LENGTH=6.4;
+    window.CLIP=function(){gsap.timeline().to(state,{v:1,duration:4.2,ease:'power1.inOut',onUpdate:function(){paint(state.v);}},.6);};
+    document.fonts.ready.then(function(){window.CLIP_READY=true;});
+    return;
+  }
+  if(M.ok&&!instant){
+    M.smooth();
+    M.intro(document.querySelector('h1'),['.lede','.dimmer'],gsap.timeline().from('.phone',{y:80,opacity:0,duration:1.1,ease:'power3.out'}).add(function(){if(/video/.test(location.search)){gsap.to(state,{v:1,duration:3.6,ease:'power1.inOut',onUpdate:function(){paint(state.v);}});}else demo();},'+=.4'));
+    M.reveals('#how h2, #how .sub, .does > div, .quote > *, .end > *');
+  }
+})();
+</script>
+</body>
+</html>
