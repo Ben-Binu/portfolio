@@ -27,10 +27,12 @@ DEMOS = {
     'ferry': [('.preset[data-n="40"]', 2.4), ('.preset[data-n="2600"]', 2.6), ('.preset[data-n="12000"]', 2.6), ('#yr', 2.2)],
     'sundial': [('#best', 3.0), ('.chip[data-city="Tokyo"]', 1.6), ('#best', 3.0)],
     'halden': [('[data-c="clay"]', 1.6), ('[data-m="nylon"]', 1.4), ('[data-c="ink"]', 1.6), ('[data-s="24"]', 1.6), ('#add', 2.6)],
+    'brisk': [('[data-r="7"]', 2.2), ('[data-r="365"]', 2.4), ('#compare', 1.6), ('#compare', 1.6), ('[data-r="30"]', 2.2)],
     'fold': [('.ex[data-i="2"]', 4.5), ('.ex[data-i="1"]', 4.0), ('.tab[data-style="product"]', 1.5), ('.tab[data-style="loud"]', 1.5)],
 }
-HOLDS = {'halden': 2.0, 'sundial': 2.5, 'ferry': 2.5, 'loop': 9.0, 'hollis': 6.5, 'fold': 3.5, 'nook': 3.0}  # seconds to watch the hero before scrolling
-ZONE = {'halden': 0.97, 'sundial': 0.97, 'ferry': 0.97, 'fold': 0.97, 'nook': 0.97}  # click as soon as the element is this far down the screen
+HOLDS = {'brisk': 3.0, 'halden': 2.0, 'sundial': 2.5, 'ferry': 2.5, 'loop': 9.0, 'hollis': 6.5, 'fold': 3.5, 'nook': 3.0}  # seconds to watch the hero before scrolling
+TOPZ = {'brisk'}  # pages whose demo controls sit at the very top
+ZONE = {'brisk': 0.97, 'halden': 0.97, 'sundial': 0.97, 'ferry': 0.97, 'fold': 0.97, 'nook': 0.97}  # click as soon as the element is this far down the screen
 # timed pages (the showreel): fixed size, frame rate and length, no scrolling
 REELS = {'reel': {'size': (1280, 720), 'fps': 30, 'crf': 21}}
 os.makedirs(OUT, exist_ok=True)
@@ -122,7 +124,7 @@ async def record(b, name):
                 box = await el.bounding_box()
             except Exception:
                 box = None
-            if box and H * 0.2 < box['y'] < H * ZONE.get(name, 0.75):
+            if box and H * (0.0 if name in TOPZ else 0.2) <= box['y'] < H * ZONE.get(name, 0.75):
                 try:
                     await el.click(timeout=1000, no_wait_after=True)
                 except Exception:
