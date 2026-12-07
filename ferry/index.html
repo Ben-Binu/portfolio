@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferry — Shipping labels priced like your shop, not a warehouse</title>
+<meta name="description" content="Drag the slider to your monthly orders and Ferry prints the plan that costs you least. A pricing page concept by Ben Binu.">
+<link rel="stylesheet" href="../assets/motion-core.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#E3E7E2;--paper:#FFFFFF;--ink:#0E1A2B;--ink2:#56606E;--rule:#C6CDC8;--red:#D7263D;--red2:#FBE3E6;--tape:rgba(214,196,150,.55);
+  --d:"Big Shoulders Display",Impact,sans-serif;--f:"Public Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 36px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--d);font-weight:900;font-size:30px;letter-spacing:.01em;text-decoration:none}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:28px;font-size:15px;color:var(--ink2)}
+.links a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:6px;font-weight:600;font-size:15.5px;background:var(--ink);color:#fff;border:0;cursor:pointer;text-decoration:none}
+.btn:hover{background:#22324A}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:24px 0 90px}
+h1{font-family:var(--d);font-weight:900;font-size:100px;max-width:6.2em;line-height:.86;letter-spacing:-.005em;text-transform:none}
+.lede{font-size:19px;color:var(--ink2);max-width:30em;margin:22px 0 28px}
+.dial{background:var(--paper);border-radius:10px;padding:24px 26px 22px;box-shadow:0 1px 0 var(--rule)}
+.dial-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.dial-top label{font-weight:600;font-size:15px}
+.dial-top output{font-family:var(--d);font-weight:800;font-size:40px;line-height:1}
+.dial-top output small{font-family:var(--f);font-size:14px;font-weight:500;color:var(--ink2);margin-left:6px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--ink) var(--p,40%),var(--rule) var(--p,40%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--ink) var(--p,40%),var(--rule) var(--p,40%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--paper);border:6px solid var(--red);box-shadow:0 2px 6px rgba(14,26,43,.25)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--paper);border:6px solid var(--red)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.preset{font:500 14px var(--f);padding:7px 12px;border-radius:99px;border:1.5px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer}
+.preset:hover{border-color:var(--ink)}
+.preset[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.bill{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:15px;color:var(--ink2)}
+.switch{width:44px;height:26px;border-radius:99px;border:0;background:var(--rule);position:relative;cursor:pointer;transition:background-color .2s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.switch[aria-checked=true]{background:var(--red)}
+.switch[aria-checked=true]::after{transform:translateX(18px)}
+
+/* the label */
+.stage{position:relative;display:flex;justify-content:center}
+.label{position:relative;width:450px;background:var(--paper);border-radius:4px;padding:22px 24px 20px;box-shadow:0 30px 60px -20px rgba(14,26,43,.35),0 2px 0 rgba(14,26,43,.06);transform:rotate(-2.2deg);font-variant-numeric:tabular-nums}
+.label::before,.label::after{content:"";position:absolute;width:120px;height:34px;background:var(--tape);top:-15px;transform:rotate(-6deg);backdrop-filter:blur(1px)}
+.label::before{left:-28px}.label::after{right:-30px;transform:rotate(8deg)}
+.row{display:flex;border-bottom:2.5px solid var(--ink)}
+.row:last-child{border-bottom:0}
+.cell{padding:10px 0;flex:1}
+.cell+.cell{border-left:2.5px solid var(--ink);padding-left:14px}
+.k{font-family:var(--d);font-weight:800;font-size:15px;letter-spacing:.04em;color:var(--ink2)}
+.addr{font-size:14px;line-height:1.35}
+.addr b{font-size:15px}
+.plan{font-family:var(--d);font-weight:900;font-size:64px;line-height:.9;letter-spacing:.005em}
+.zone{font-family:var(--d);font-weight:900;font-size:96px;line-height:.8;text-align:center;flex:0 0 108px}
+.price{font-family:var(--d);font-weight:900;font-size:78px;line-height:.85}
+.price sup{font-size:.42em;vertical-align:.95em;margin-right:2px}
+.price small{font-family:var(--f);font-size:14px;font-weight:500;color:var(--ink2);margin-left:6px;letter-spacing:0}
+.meta{font-size:13.5px;color:var(--ink2);margin-top:6px}
+.meta b{color:var(--ink)}
+.save{display:inline-block;margin-top:8px;font-size:13.5px;font-weight:600;color:var(--red)}
+.bars{height:64px;display:flex;align-items:stretch;justify-content:space-between;margin:12px 0 6px}
+.bars i{display:block;background:var(--ink)}
+.track{font-family:var(--d);font-weight:600;font-size:17px;letter-spacing:.18em;text-align:center}
+.stamp{position:absolute;right:26px;top:232px;padding:8px 14px 6px;border:4px solid var(--red);color:var(--red);border-radius:8px;font-family:var(--d);font-weight:900;font-size:30px;line-height:1;transform:rotate(-14deg);mix-blend-mode:multiply;opacity:.9;pointer-events:none;
+  -webkit-mask-image:radial-gradient(circle at 30% 40%,#000 60%,rgba(0,0,0,.65) 61%,#000 75%);mask-image:radial-gradient(circle at 30% 40%,#000 60%,rgba(0,0,0,.65) 61%,#000 75%)}
+.stamp small{display:block;font-size:14px;font-weight:800;letter-spacing:.06em}
+
+/* plans */
+section{padding:90px 0}
+h2{font-family:var(--d);font-weight:900;font-size:68px;line-height:.9;max-width:12em}
+.sub{color:var(--ink2);max-width:34em;margin-top:16px}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);margin-top:48px;border-top:2.5px solid var(--ink)}
+.p{padding:24px 22px 26px;border-right:1px solid var(--rule);position:relative;transition:background-color .35s}
+.p:last-child{border-right:0}
+.p h3{font-family:var(--d);font-weight:900;font-size:36px;line-height:1}
+.p .cost{font-family:var(--d);font-weight:800;font-size:46px;line-height:1;margin:14px 0 4px}
+.p .cost small{font-family:var(--f);font-size:14px;font-weight:500;color:var(--ink2)}
+.p p{font-size:15px;color:var(--ink2)}
+.p ul{list-style:none;margin-top:16px;font-size:15px}
+.p li{padding:7px 0;border-top:1px solid var(--rule)}
+.p.on{background:var(--paper)}
+.p .pick{position:absolute;top:-2.5px;left:0;right:0;height:5px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.6,0,.2,1)}
+.p.on .pick{transform:scaleX(1)}
+.p .you{display:inline-block;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--red);opacity:0;transition:opacity .3s}
+.p.on .you{opacity:1}
+
+/* how it prints */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:48px}
+.how h3{font-size:19px;font-weight:700;margin:14px 0 6px}
+.how p{color:var(--ink2);font-size:16px}
+.how svg{width:56px;height:56px}
+.end{text-align:center;padding:110px 0 120px}
+.end h2{margin:0 auto}
+.end .btn{margin-top:30px}
+footer{display:flex;justify-content:space-between;padding:26px 0 34px;border-top:1px solid var(--rule);font-size:14px;color:var(--ink2)}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr}h1{font-size:76px}
+  .plans{grid-template-columns:1fr 1fr}.p:nth-child(2){border-right:0}
+  .how{grid-template-columns:1fr}.links{display:none}
+  .stamp{right:-6px}
+}
+@media (max-width:520px){html,body{overflow-x:clip}h1{font-size:60px}.stamp{font-size:22px;right:14px;top:214px}.label{padding:18px 18px 16px}.wrap{padding:0 20px}.label{width:100%}.plans{grid-template-columns:1fr}.p{border-right:0;border-bottom:1px solid var(--rule)}h2{font-size:52px}.plan{font-size:50px}.price{font-size:62px}.zone{font-size:72px;flex-basis:84px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 20h26l-4 8H7z" fill="#0E1A2B"/><rect x="9" y="6" width="14" height="11" rx="1.5" fill="#D7263D"/><path d="M9 11h14" stroke="#fff" stroke-width="2"/></svg>Ferry</a>
+  <div class="links"><a href="#plans">Plans</a><a href="#how">How it works</a><a href="#start">Start shipping</a></div>
+</nav>
+
+<header class="hero">
+  <div>
+    <h1>Labels priced for shops, not warehouses.</h1>
+    <p class="lede">Tell us how many orders you send a month. Ferry prints the plan that costs you least, and moves you down a plan when a quiet month comes.</p>
+    <div class="dial">
+      <div class="dial-top"><label for="n">Orders you ship a month</label><output id="nOut" for="n">400<small>labels</small></output></div>
+      <input type="range" id="n" min="0" max="1000" value="520" aria-describedby="nOut">
+      <div class="presets" role="group" aria-label="Example shops">
+        <button class="preset" data-n="40">Weekend candle shop</button>
+        <button class="preset" data-n="400">Two-person studio</button>
+        <button class="preset" data-n="2600">Growing brand</button>
+        <button class="preset" data-n="12000">Small warehouse</button>
+      </div>
+      <div class="bill"><button class="switch" id="yr" role="switch" aria-checked="false" aria-label="Pay yearly"></button><span>Pay yearly, get two months free</span></div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="label" id="label" aria-live="polite">
+      <div class="row">
+        <div class="cell addr"><div class="k">From</div><b>Your shop</b><br>14 Harbour Lane<br>Portsea PO1 3AX</div>
+        <div class="cell addr"><div class="k">Ship to</div><b>Your customer</b><br>Anywhere we deliver<br>Tracked, insured</div>
+      </div>
+      <div class="row">
+        <div class="cell"><div class="k">Plan</div><div class="plan" id="plan">Market</div></div>
+        <div class="cell zone" id="zone">B</div>
+      </div>
+      <div class="row">
+        <div class="cell"><div class="k">You pay</div><div class="price" id="price"><sup>$</sup><span id="amt">19</span><small id="per">a month</small></div>
+          <div class="meta" id="meta"><b>500</b> labels included, then <b>4¢</b> each</div>
+          <span class="save" id="save">$13 less than paying per label</span></div>
+      </div>
+      <div class="row" style="display:block">
+        <div class="bars" id="bars" aria-hidden="true"></div>
+        <div class="track" id="track">FR 0400 1903 22</div>
+      </div>
+      <div class="stamp" id="stamp"><small>Best fit</small><span id="stampTxt">Market</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="plans">
+  <h2>Four plans. You only ever see the one that fits.</h2>
+  <p class="sub">Every plan prints the same labels with the same carriers. What changes is how many are included before the per-label rate starts.</p>
+  <div class="plans" id="planGrid"></div>
+</section>
+
+<section id="how">
+  <h2>From order to doorstep in three clicks.</h2>
+  <div class="how">
+    <div><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="10" width="44" height="36" rx="4" fill="none" stroke="#0E1A2B" stroke-width="3"/><path d="M6 20h44" stroke="#0E1A2B" stroke-width="3"/><circle cx="16" cy="32" r="4" fill="#D7263D"/><path d="M24 32h18" stroke="#0E1A2B" stroke-width="3"/></svg>
+      <h3>Orders come in by themselves</h3><p>Connect your shop once. New orders land in Ferry with the address, weight and service already filled in.</p></div>
+    <div><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="14" y="6" width="28" height="44" rx="2" fill="none" stroke="#0E1A2B" stroke-width="3"/><path d="M20 36v8M24 36v8M27 36v8M31 36v8M36 36v8" stroke="#0E1A2B" stroke-width="2.4"/><rect x="20" y="14" width="16" height="12" fill="#D7263D"/></svg>
+      <h3>Print a whole day in one go</h3><p>Select today's orders and print every label at once, on any printer you already own.</p></div>
+    <div><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M8 38h30V18H8z" fill="none" stroke="#0E1A2B" stroke-width="3"/><path d="M38 24h8l4 7v7H38" fill="none" stroke="#0E1A2B" stroke-width="3"/><circle cx="17" cy="42" r="4.5" fill="#D7263D"/><circle cx="42" cy="42" r="4.5" fill="#D7263D"/></svg>
+      <h3>Customers get the tracking</h3><p>Ferry emails each customer their tracking link the moment the parcel is scanned, so you answer fewer "where is it" messages.</p></div>
+  </div>
+</section>
+
+<div class="end" id="start">
+  <h2>Your first 50 labels are on us.</h2>
+  <p class="sub" style="margin:16px auto 0">No card needed. Stay on Corner for as long as you ship fewer than 50 orders a month.</p>
+  <a class="btn" href="#">Start shipping</a>
+</div>
+<footer><span>Ferry is a concept product. Prices are illustrative.</span><span>Designed and built by <a href="https://contra.com/ben_binu_2qnpqyfo">Ben Binu</a></span></footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../assets/motion-core.js"></script>
+<script>
+(function(){
+  var M=window.Motion||{reduce:true,SHOT:false,ok:false}, instant=M.reduce||M.SHOT||!window.gsap;
+  var $=function(id){return document.getElementById(id);};
+  var PAYG=0.08, MAX=20000, MIN=10;
+  var PLANS=[
+    {name:'Corner',zone:'A',fee:0,inc:50,over:null,blurb:'For shops finding their feet.',feats:['50 labels a month','All carriers','Tracking emails']},
+    {name:'Market',zone:'B',fee:19,inc:500,over:.04,blurb:'For makers shipping most days.',feats:['500 labels, then 4¢','Batch printing','Return labels']},
+    {name:'Depot',zone:'C',fee:79,inc:3000,over:.025,blurb:'For brands with a packing table.',feats:['3,000 labels, then 2.5¢','Three team seats','Packing slips']},
+    {name:'Freight',zone:'D',fee:249,inc:15000,over:.015,blurb:'For a room full of boxes.',feats:['15,000 labels, then 1.5¢','Unlimited seats','Priority pickups']}];
+  var yearly=false;
+  function cost(p,n){if(p.over===null)return n<=p.inc?0:Infinity;return p.fee*(yearly?10/12:1)+Math.max(0,n-p.inc)*p.over;}
+  function best(n){var b=PLANS[0],c=cost(b,n);PLANS.forEach(function(p){var x=cost(p,n);if(x<c-1e-9){b=p;c=x;}});return {p:b,c:c};}
+  // slider is logarithmic so small shops get as much room as warehouses
+  function toN(v){var n=Math.exp(Math.log(MIN)+(Math.log(MAX)-Math.log(MIN))*v/1000);return n<100?Math.round(n):n<1000?Math.round(n/10)*10:Math.round(n/100)*100;}
+  function toV(n){return Math.round(1000*(Math.log(n)-Math.log(MIN))/(Math.log(MAX)-Math.log(MIN)));}
+  var money=function(x){return x<100?(Math.round(x*100)/100).toFixed(x%1?2:0):Math.round(x).toLocaleString('en-US');};
+  var fmt=function(n){return n.toLocaleString('en-US');};
+
+  // plan grid
+  var grid=$('planGrid');
+  PLANS.forEach(function(p){var d=document.createElement('div');d.className='p';d.dataset.name=p.name;
+    d.innerHTML='<i class="pick"></i><h3>'+p.name+'</h3><div class="cost"><span class="c">$'+p.fee+'</span><small> a month</small></div><p>'+p.blurb+'</p><ul>'+p.feats.map(function(f){return '<li>'+f+'</li>';}).join('')+'</ul><span class="you">Best fit for you</span>';grid.appendChild(d);});
+
+  function bars(seed){var h='',x=seed*9301+49297,w;for(var i=0;i<64;i++){x=(x*9301+49297)%233280;w=1+(x%4);h+='<i style="width:'+w+'px"></i>';}return h;}
+  function track(n,p){var s=String(n).padStart(5,'0');return 'FR '+s.slice(0,4)+' '+s.slice(-1)+(p.fee%97+10)+' '+(n%89+10);}
+
+  var cur=null, shown={amt:0}, slider=$('n');
+  function render(n,animate){
+    slider.style.setProperty('--p',(slider.value/10)+'%');
+    $('nOut').innerHTML=fmt(n)+'<small>labels</small>';
+    var r=best(n), p=r.p;
+    var month=r.c;
+    $('per').textContent=yearly&&p.fee?'a month, billed yearly':'a month';
+    $('meta').innerHTML=p.over===null?'Up to <b>50</b> labels, free for good':'<b>'+fmt(p.inc)+'</b> labels included, then <b>'+(p.over*100)+'¢</b> each';
+    var payg=n*PAYG, diff=payg-month;
+    $('save').textContent=diff>1?'$'+money(diff)+' less than paying '+(PAYG*100)+'¢ per label':'Free while you are this size';
+    $('bars').innerHTML=bars(n);$('track').textContent=track(n,p);
+    if(animate&&window.gsap&&!instant){gsap.to(shown,{amt:month,duration:.45,ease:'power2.out',onUpdate:function(){$('amt').textContent=money(shown.amt);}});}
+    else{shown.amt=month;$('amt').textContent=money(month);}
+    [].forEach.call(grid.children,function(d){var pl=PLANS.filter(function(x){return x.name===d.dataset.name;})[0];d.classList.toggle('on',pl===p);d.querySelector('.c').textContent='$'+money(pl.fee*(yearly?10/12:1));});
+    [].forEach.call(document.querySelectorAll('.preset'),function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===n));});
+    if(p!==cur){var first=!cur;cur=p;$('plan').textContent=p.name;$('zone').textContent=p.zone;$('stampTxt').textContent=p.name;
+      if(!first&&window.gsap&&!instant){
+        gsap.fromTo('#stamp',{scale:2.4,opacity:0,rotate:-24},{scale:1,opacity:.9,rotate:-14,duration:.32,ease:'power4.in',onComplete:function(){gsap.fromTo('#label',{x:-3,y:2},{x:0,y:0,duration:.35,ease:'elastic.out(1.2,.3)'});}});
+        gsap.from(['#plan','#zone'],{yPercent:60,opacity:0,duration:.4,stagger:.05,ease:'power3.out'});
+      }}
+  }
+  slider.addEventListener('input',function(){render(toN(+slider.value),false);});
+  slider.addEventListener('change',function(){render(toN(+slider.value),true);});
+  var tween=null;
+  [].forEach.call(document.querySelectorAll('.preset'),function(b){b.addEventListener('click',function(){
+    var target=toV(+b.dataset.n);
+    if(instant||!window.gsap){slider.value=target;render(+b.dataset.n,false);return;}
+    if(tween)tween.kill();var o={v:+slider.value};
+    tween=gsap.to(o,{v:target,duration:1,ease:'power3.inOut',onUpdate:function(){slider.value=o.v;render(toN(o.v),false);},onComplete:function(){slider.value=target;render(+b.dataset.n,true);}});
+  });});
+  $('yr').addEventListener('click',function(){yearly=!yearly;this.setAttribute('aria-checked',String(yearly));render(toN(+slider.value),true);});
+
+  slider.value=toV(400);render(400,false);
+
+  if(M.ok&&!instant){
+    M.smooth();
+    M.intro(document.querySelector('h1'),['.lede','.dial'],gsap.timeline()
+      .from('#label',{y:120,rotate:8,opacity:0,duration:1.1,ease:'power3.out'})
+      .fromTo('#stamp',{scale:2.4,opacity:0,rotate:-24},{scale:1,opacity:.9,rotate:-14,duration:.32,ease:'power4.in'},'+=.1'));
+    M.reveals('#plans h2, #plans .sub, .p, #how h2, .how > div, .end > *');
+  }
+})();
+</script>
+</body>
+</html>
