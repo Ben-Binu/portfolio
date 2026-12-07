@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ben Binu — Showreel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{--bg:#F2F0FF;--ink:#17122E;--ink2:#5B5578;--violet:#6B4EFF;--line:#DCD7F5}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--ink);overflow:hidden}
+body{font-family:"Figtree",system-ui,sans-serif;-webkit-font-smoothing:antialiased;cursor:pointer}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;margin:-360px 0 0 -640px;background:var(--bg);color:var(--ink);overflow:hidden;transform-origin:50% 50%}
+.disp{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.045em}
+.top{position:absolute;left:64px;right:64px;top:44px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.top b{font:800 26px "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+.top span{font-size:18px;color:var(--ink2);font-weight:600}
+.intro{position:absolute;left:64px;top:170px;width:1100px}
+.intro h1{font-size:118px;line-height:.92}
+.line{display:block;overflow:hidden;padding-bottom:.06em}
+.line i{display:block;font-style:normal}
+.intro h1 .v{color:var(--violet)}
+.intro p{font-size:28px;color:var(--ink2);margin-top:30px}
+
+.scene{position:absolute;inset:0;visibility:hidden}
+.txt{position:absolute;left:64px;top:190px;width:400px}
+.kind{font-size:22px;font-weight:600;color:var(--violet);margin-bottom:14px}
+.txt h2{font-size:70px;line-height:.95}
+.txt p{font-size:25px;line-height:1.3;color:var(--ink2);margin-top:22px}
+.blob{position:absolute;left:560px;top:190px;width:680px;height:470px;border-radius:40px;transform:rotate(-4deg)}
+.frame{position:absolute;left:500px;top:130px;width:720px;height:480px;border-radius:18px;background:#fff;box-shadow:0 2px 0 var(--line),0 50px 90px -40px rgba(23,18,46,.55);overflow:hidden}
+.bar{height:36px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#F7F6FD;border-bottom:1px solid #ECEAF7}
+.bar s{width:11px;height:11px;border-radius:50%;background:#D9D5EE;text-decoration:none}
+.bar em{margin-left:16px;font-style:normal;font-size:13px;color:#8C86A8;background:#fff;border-radius:6px;padding:3px 12px;border:1px solid #ECEAF7}
+.view{position:absolute;top:36px;left:0;right:0;bottom:0;overflow:hidden}
+.scroll{position:absolute;left:0;top:0;width:100%}
+.scroll img{display:block;width:100%}
+
+.end{position:absolute;inset:0;background:var(--ink);color:#fff;padding:120px 64px 0;visibility:hidden;z-index:10}
+.end h2{font-size:104px;line-height:.92;max-width:10em}
+.end p{font-size:28px;color:#B9B2E0;margin-top:28px;max-width:30em}
+.cta{display:inline-block;margin-top:44px;background:var(--violet);color:#fff;font:800 34px "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;padding:22px 38px;border-radius:999px}
+.url{font-size:22px;color:#9B93C9;margin-top:22px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="top"><b>Ben Binu</b><span>Web designer and developer</span></div>
+  <div class="intro">
+    <h1 class="disp"><span class="line"><i>Websites that make</i></span><span class="line"><i class="v">people stop scrolling.</i></span></h1>
+    <p>Five sites I designed and coded this month.</p>
+  </div>
+  <div id="scenes"></div>
+  <div class="end">
+    <h2 class="disp"><span class="line"><i>Want a website</i></span><span class="line"><i>like these?</i></span></h2>
+    <p>Landing pages, business websites and interactive 3D experiences, designed and hand-coded.</p>
+    <div class="cta">Hire me on Contra</div>
+    <div class="url">contra.com/ben_binu_2qnpqyfo</div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+(function(){
+  var LIVE='https://ben-binu.github.io/portfolio/shots/';
+  var P=[
+    {n:'hollis',name:'Hollis',kind:'AI startup landing page',line:'Visitors try the AI support agent right in the page.',c:'#2F4BFF',url:'hollis.ai'},
+    {n:'kepler',name:'Kepler Voyages',kind:'3D WebGL experience',line:'A live 3D planet that turns into the Moon as you scroll.',c:'#070B1F',url:'keplervoyages.com'},
+    {n:'ledgerline',name:'Ledgerline',kind:'SaaS landing page',line:'AI bookkeeping, explained in a single glance.',c:'#D9442B',url:'ledgerline.app'},
+    {n:'brightside',name:'Brightside Dental',kind:'Local business website',line:'Patients book a visit in three taps.',c:'#0F3D33',url:'brightsidedental.com'},
+    {n:'tidewater',name:'Tidewater',kind:'App landing page',line:'A coded phone mockup with live swell charts.',c:'#2BB3A6',url:'tidewater.surf'}];
+  var stage=document.getElementById('stage'),box=document.getElementById('scenes');
+  function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform='scale('+s+')';}
+  addEventListener('resize',fit);fit();
+
+  function img(n){var i=new Image();i.src='../shots/'+n;i.onerror=function(){if(i.src.indexOf(LIVE)!==0)i.src=LIVE+n;};return i;}
+  var imgs=[];
+  P.forEach(function(p){
+    var s=document.createElement('div');s.className='scene';
+    s.innerHTML='<div class="blob" style="background:'+p.c+'"></div><div class="frame"><div class="bar"><s></s><s></s><s></s><em>'+p.url+'</em></div><div class="view"><div class="scroll"></div></div></div>'+
+      '<div class="txt"><div class="kind">'+p.kind+'</div><h2 class="disp">'+p.name+'</h2><p>'+p.line+'</p></div>';
+    var sc=s.querySelector('.scroll'),a=img(p.n+'-1-cover.jpg'),b=img(p.n+'-2-page.jpg');sc.appendChild(a);sc.appendChild(b);imgs.push(a,b);
+    box.appendChild(s);p.el=s;
+  });
+
+  function ready(i){return new Promise(function(r){if(i.complete&&i.naturalWidth)return r();
+    var t=setInterval(function(){if(i.complete&&i.naturalWidth){clearInterval(t);r();}},100);});}
+  Promise.all(imgs.map(ready).concat([document.fonts.ready])).then(build);
+
+  function build(){
+    var tl=gsap.timeline({defaults:{ease:'power3.out'}});
+    // intro
+    tl.from('.top',{opacity:0,y:-14,duration:.6},.1)
+      .from('.intro .line i',{yPercent:110,duration:1,stagger:.14,ease:'power4.out'},.25)
+      .from('.intro p',{opacity:0,y:20,duration:.7},.9)
+      .to('.intro',{y:-80,opacity:0,duration:.5,ease:'power2.in'},2.9);
+    var S=3.3,D=3.7;
+    P.forEach(function(p,i){
+      var t=S+i*D,el=p.el,sc=el.querySelector('.scroll'),view=el.querySelector('.view');
+      var travel=Math.min(sc.offsetHeight-view.offsetHeight,700);
+      tl.set(el,{visibility:'visible'},t)
+        .from(el.querySelector('.blob'),{scale:.7,rotate:-14,opacity:0,duration:.9},t)
+        .from(el.querySelector('.frame'),{y:140,opacity:0,duration:.85},t+.05)
+        .from(el.querySelectorAll('.kind,h2,p'),{y:36,opacity:0,duration:.7,stagger:.08},t+.15)
+        .to(sc,{y:-travel,duration:1.9,ease:'power2.inOut'},t+1.55);
+      if(i<P.length-1){
+        tl.to(el.querySelectorAll('.frame,.txt'),{y:-70,opacity:0,duration:.4,ease:'power2.in'},t+D-.4)
+          .to(el.querySelector('.blob'),{scale:.8,opacity:0,duration:.4,ease:'power2.in'},t+D-.4)
+          .set(el,{visibility:'hidden'},t+D);
+      }
+    });
+    var E=S+P.length*D;
+    tl.set('.end',{visibility:'visible'},E)
+      .fromTo('.end',{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:.7,ease:'power3.inOut'},E)
+      .from('.end .line i',{yPercent:110,duration:.9,stagger:.12,ease:'power4.out'},E+.35)
+      .from('.end p',{opacity:0,y:20,duration:.6},E+.8)
+      .from('.cta',{scale:.6,opacity:0,duration:.7,ease:'back.out(1.8)'},E+1.05)
+      .from('.url',{opacity:0,duration:.5},E+1.4)
+      .to({}, {duration:1.6});
+    window.REEL_LENGTH=tl.duration();
+    window.REEL_READY=true;
+    document.body.addEventListener('click',function(){tl.restart();});
+  }
+})();
+</script>
+</body>
+</html>
