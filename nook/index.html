@@ -320,7 +320,7 @@ footer button{background:none;border:0;text-decoration:underline;cursor:pointer;
     $('tLabel').textContent=u.invited?'You\'re invited. Check your email.':'Your spot in line';$('tName').textContent='Your ticket';
     $('tStatus').textContent=u.invited?'Invited':'Waiting';$('tStatus').className='status'+(u.invited?' in':'');
     $('tTotal').textContent=fmt(u.total);$('tLeft').innerHTML='<b>'+u.referrals+'</b> friend'+(u.referrals===1?'':'s')+' joined';
-    var link=location.origin+location.pathname+'?r='+u.code;
+    var link=(/^(localhost|127\.)/.test(location.hostname)?'https://ben-binu.github.io/portfolio/nook/':location.origin+location.pathname)+'?r='+u.code;
     $('tBot').innerHTML='<p>Each friend who joins through your link moves you up <b>'+u.boost+' spots</b>.</p>'+
       '<div class="share"><div class="link"><span id="linkText">'+link.replace(/^https?:\/\//,'')+'</span><button class="btn dark sm" id="copy">Copy link</button></div>'+
       '<a class="btn sm" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+encodeURIComponent('I\'m on the waitlist for Nook, an inbox that answers the boring emails for you. Join with my link:')+'&url='+encodeURIComponent(link)+'">Share</a></div>'+
