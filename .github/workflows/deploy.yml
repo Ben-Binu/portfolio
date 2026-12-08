@@ -19,8 +19,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install playwright pillow && python -m playwright install --with-deps chromium
-      - run: which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Install browser (skips apt unless needed)
+        run: |
+          pip install playwright pillow
+          python -m playwright install chromium
+          python -c "from playwright.sync_api import sync_playwright as s; p=s().start(); p.chromium.launch().close(); p.stop()" || timeout 900 python -m playwright install --with-deps chromium
       - name: Take screenshots
         run: |
           python -m http.server 8000 &
@@ -61,7 +64,19 @@ jobs:
         with:
           python-version: '3.12'
       - if: steps.find.outputs.new != ''
-        run: pip install playwright && python -m playwright install --with-deps chromium && (which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg))
+        name: Install browser and ffmpeg (skips apt unless needed)
+        run: |
+          pip install playwright pillow
+          python -m playwright install chromium
+          python -c "from playwright.sync_api import sync_playwright as s; p=s().start(); p.chromium.launch().close(); p.stop()" || timeout 900 python -m playwright install --with-deps chromium
+          if ! (which ffmpeg && which ffprobe); then
+            if curl -sL --max-time 240 https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz -o /tmp/ff.tar.xz && tar xJf /tmp/ff.tar.xz -C /tmp; then
+              sudo cp /tmp/ffmpeg-*-amd64-static/ffmpeg /tmp/ffmpeg-*-amd64-static/ffprobe /usr/local/bin/
+            else
+              timeout 900 sudo apt-get update && timeout 900 sudo apt-get install -y ffmpeg
+            fi
+          fi
+          ffmpeg -version | head -1
       - name: Record, commit and redeploy
         if: steps.find.outputs.new != ''
         env:
@@ -92,7 +107,14 @@ jobs:
           NEED=""
           for f in videos/*-square.mp4; do [ -e "$f" ] || continue; n=$(basename "$f" -square.mp4); [ -f "videos/$n-detail.mp4" ] || NEED="$NEED $n"; done
           if [ -n "$NEED" ]; then
-            which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+            if ! (which ffmpeg && which ffprobe); then
+              if curl -sL --max-time 240 https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz -o /tmp/ff.tar.xz && tar xJf /tmp/ff.tar.xz -C /tmp; then
+                sudo cp /tmp/ffmpeg-*-amd64-static/ffmpeg /tmp/ffmpeg-*-amd64-static/ffprobe /usr/local/bin/
+              else
+                timeout 900 sudo apt-get update && timeout 900 sudo apt-get install -y ffmpeg
+              fi
+            fi
+            ffmpeg -version | head -1
             python3 -m pip install pillow 2>/dev/null || python3 -m pip install --break-system-packages pillow
             python3 tools/detail.py videos
             git config user.name "github-actions[bot]"
