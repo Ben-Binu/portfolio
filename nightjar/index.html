@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightjar Radio — Five harbour towns, one dial</title>
+<meta name="description" content="A concept identity for a volunteer radio network. Turn the dial: the logo, waveform and colours retune to each town's station. Make and download your own sticker. By Ben Binu.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#24272C;--fg:#F1F0EA;--ac:#F4E04D;--d:"Anybody",system-ui,sans-serif;--f:"Hanken Grotesk",system-ui,sans-serif;--sig:1}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{font-family:var(--f);color:var(--fg);background:var(--bg);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.mute{opacity:.68}
+
+/* header */
+nav{display:flex;align-items:center;justify-content:space-between;padding:26px 0}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo b{font-family:var(--d);font-weight:800;font-size:34px;line-height:1;letter-spacing:-.01em;font-variation-settings:"wdth" var(--lw,120);display:inline-block;min-width:4.8em}
+.logo svg{width:34px;height:34px}
+.links{display:flex;gap:28px;align-items:center;font-size:15px;font-weight:500}
+.links a{text-decoration:none}
+.links a:hover{text-decoration:underline;text-underline-offset:4px}
+#listen{display:flex;align-items:center;gap:9px;border:1.5px solid currentColor;border-radius:99px;padding:8px 16px;background:none;cursor:pointer;font-weight:600;font-size:14px}
+#listen i{width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.4}
+#listen[aria-pressed="true"]{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+#listen[aria-pressed="true"] i{opacity:1;animation:blink 1.1s infinite}
+@keyframes blink{50%{opacity:.2}}
+
+/* hero */
+.hero{padding:30px 0 0}
+.intro{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:end}
+.read{font-family:var(--d);font-weight:850;font-size:clamp(110px,17vw,232px);line-height:.8;letter-spacing:-.02em;font-variation-settings:"wdth" var(--rw,120);font-variant-numeric:tabular-nums;white-space:nowrap}
+.read small{font-size:.22em;font-weight:700;letter-spacing:0;margin-left:.15em;font-variation-settings:"wdth" 100;color:var(--ac)}
+.now{padding-bottom:12px}
+.now .town{font-family:var(--d);font-weight:700;font-size:30px;line-height:1.1;font-variation-settings:"wdth" 112}
+.now .show{font-size:21px;font-weight:600;margin-top:6px;color:var(--ac)}
+.now p{max-width:30em;margin-top:10px}
+.now .when{margin-top:14px;font-size:15px;display:flex;gap:18px;flex-wrap:wrap}
+.now .when span{display:flex;align-items:center;gap:8px}
+.now .when span:first-child::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ac)}
+.static .now .show,.static .now p,.static .now .when{opacity:.25}
+#wave{display:block;width:100%;height:240px;margin:34px 0 8px}
+
+/* dial */
+.dialrow{display:flex;align-items:center;gap:14px}
+.hint{padding:10px 0 46px 60px;font-size:15px}
+.step{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid currentColor;background:none;cursor:pointer;display:grid;place-items:center}
+.step svg{width:18px;height:18px}
+.step:hover{background:var(--fg);color:var(--bg)}
+#dial{position:relative;flex:1;height:96px;overflow:hidden;cursor:grab;touch-action:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+#dial:active{cursor:grabbing}
+#strip{position:absolute;left:0;top:0;height:100%;will-change:transform}
+.tk{position:absolute;bottom:22px;width:1.5px;height:12px;background:currentColor;opacity:.45}
+.tk.mj{height:26px;opacity:.9}
+.tl{position:absolute;bottom:0;font-size:12px;font-weight:600;transform:translateX(-50%);opacity:.75;font-variant-numeric:tabular-nums}
+.st{position:absolute;top:2px;transform:translateX(-50%);font-size:13px;font-weight:700;white-space:nowrap}
+.sd{position:absolute;top:30px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--ac)}
+#needle{position:absolute;left:50%;top:30px;bottom:0;width:3px;margin-left:-1.5px;background:var(--ac);border-radius:2px;pointer-events:none}
+#needle::before{content:"";position:absolute;top:-4px;left:-6px;border:7.5px solid transparent;border-top:10px solid var(--ac)}
+
+/* sections */
+section{padding:92px 0}
+h2{font-family:var(--d);font-weight:800;font-size:58px;line-height:1;letter-spacing:-.01em;font-variation-settings:"wdth" 118;margin-bottom:14px}
+.sub{max-width:34em;margin-bottom:40px}
+.sched{border-top:1.5px solid var(--fg)}
+.row{display:grid;grid-template-columns:130px 210px 1fr 140px;gap:22px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1.5px solid color-mix(in srgb,var(--fg) 28%,transparent);padding:22px 0;cursor:pointer;transition:background-color .25s}
+.row:hover{background:color-mix(in srgb,var(--fg) 6%,transparent)}
+.row .t{font-variant-numeric:tabular-nums;font-weight:600}
+.row .w{font-family:var(--d);font-weight:700;font-size:22px;font-variation-settings:"wdth" 110;line-height:1.15}
+.row .w small{display:block;font-family:var(--f);font-size:14px;font-weight:500;opacity:.7;font-variation-settings:normal}
+.row .s b{display:block;font-size:18px}
+.row .s span{opacity:.72;font-size:15px}
+.row .go{justify-self:end;font-weight:700;font-size:14px;border:1.5px solid currentColor;border-radius:99px;padding:7px 15px}
+.row.on .go{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+
+.maker{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+#stk{width:100%;max-width:500px;aspect-ratio:1;display:block;margin:0 auto}
+.field{margin-bottom:22px}
+.field label{display:block;font-weight:600;margin-bottom:8px}
+.field input{width:100%;background:transparent;border:0;border-bottom:2px solid var(--fg);padding:8px 0;font-size:24px;font-family:var(--d);font-weight:700;font-variation-settings:"wdth" 110}
+.field input::placeholder{color:inherit;opacity:.35}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{border:1.5px solid currentColor;background:none;border-radius:99px;padding:7px 14px;font-size:14px;font-weight:600;cursor:pointer}
+.pick button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+#dl{margin-top:12px;background:var(--ac);color:var(--bg);border:0;border-radius:99px;padding:16px 28px;font-weight:700;font-size:17px;cursor:pointer;transition:transform .2s}
+#dl:hover{transform:translateY(-2px)}
+#saved{margin-left:14px;font-size:15px;opacity:0;transition:opacity .3s}
+#saved.on{opacity:.8}
+
+.net{display:grid;grid-template-columns:1.1fr 1fr;gap:60px}
+.net p+p{margin-top:14px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:26px 30px}
+.facts b{display:block;font-family:var(--d);font-weight:800;font-size:46px;line-height:1;font-variation-settings:"wdth" 120}
+footer{padding:36px 0 50px;border-top:1.5px solid color-mix(in srgb,var(--fg) 28%,transparent);font-size:14px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .wrap{padding:0 20px}.links a{display:none}
+  .intro,.maker,.net{grid-template-columns:1fr;gap:26px}
+  #wave{height:170px;margin-top:20px}
+  .row{grid-template-columns:90px 1fr;gap:6px 14px}.row .s{grid-column:2}.row .go{display:none}
+  h2{font-size:42px}section{padding:66px 0}
+  .step{display:none}.hint{padding-left:0}
+}
+
+/* square clip */
+body.clip nav,body.clip .now,body.clip main,body.clip footer{display:none}
+body.clip{overflow:hidden}
+body.clip .hero{height:600px;padding:0;position:relative}
+body.clip .wrap{padding:0 26px}
+body.clip .cl{display:flex}
+.cl{display:none;justify-content:space-between;align-items:center;padding:26px 0 0}
+.cl .logo b{font-size:30px}
+.cl .town{font-weight:700;font-size:16px;text-align:right;line-height:1.25}
+.cl .town span{display:block;color:var(--ac);font-weight:600}
+body.clip .intro{display:block;margin-top:26px}
+body.clip .read{font-size:128px}
+body.clip #wave{height:200px;margin:26px 0 16px}
+body.clip .dialrow{padding:0}
+body.clip .step,body.clip .hint{display:none}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#top" aria-label="Nightjar Radio home">
+        <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path id="mark" d="M6 17 Q11 9 17 17 T28 17" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linecap="round"/></svg>
+        <b class="lg">nightjar</b>
+      </a>
+      <div class="links"><a href="#tonight">Tonight</a><a href="#sticker">Sticker</a><a href="#network">The network</a>
+        <button id="listen" aria-pressed="false"><i></i><span>Listen</span></button></div>
+    </nav>
+    <div class="cl"><span class="logo"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M6 17 Q11 9 17 17 T28 17" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linecap="round"/></svg><b class="lg">nightjar</b></span><div class="town" id="clTown">Greyhaven<span>The Phone-in</span></div></div>
+
+    <div class="intro">
+      <div class="read" id="read" aria-live="polite">97.4<small>FM</small></div>
+      <div class="now">
+        <div class="town" id="nTown">Greyhaven</div>
+        <div class="show" id="nShow">The Phone-in</div>
+        <p id="nDesc">Call in with whatever got you through the week. Marta keeps the kettle on until one.</p>
+        <div class="when"><span id="nTime">On air 22:00 to 01:00</span><span id="nHost">with Marta Kessel</span></div>
+      </div>
+    </div>
+    <canvas id="wave" aria-hidden="true"></canvas>
+    <div class="dialrow">
+      <button class="step" id="prev" aria-label="Previous station"><svg viewBox="0 0 18 18"><path d="M11.5 3 5.5 9l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div id="dial" role="slider" tabindex="0" aria-label="Tuning dial" aria-valuemin="87.5" aria-valuemax="108" aria-valuenow="97.4" aria-valuetext="97.4 FM, Greyhaven">
+        <div id="strip"></div><div id="needle"></div>
+      </div>
+      <button class="step" id="next" aria-label="Next station"><svg viewBox="0 0 18 18"><path d="M6.5 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <p class="hint mute">Five harbour towns, five volunteer stations. Drag the dial or use the arrows.</p>
+  </div>
+</header>
+
+<main>
+  <section id="tonight">
+    <div class="wrap">
+      <h2>Tonight on the coast</h2>
+      <p class="sub">Every town runs its own station from a back room, a lifeboat shed or a library. Pick one and the dial swings over.</p>
+      <div class="sched" id="sched"></div>
+    </div>
+  </section>
+
+  <section id="sticker">
+    <div class="wrap maker">
+      <canvas id="stk" width="1000" height="1000" aria-label="Your sticker preview" role="img"></canvas>
+      <div>
+        <h2>Make a station sticker</h2>
+        <p class="sub">Volunteers hand these out at the harbour. Put your name on one for the station you love and download it.</p>
+        <div class="field"><label for="who">Your name</label><input id="who" maxlength="18" placeholder="Night owl" autocomplete="off"></div>
+        <div class="field"><label id="pickL">Station</label><div class="pick" id="pick" role="group" aria-labelledby="pickL"></div></div>
+        <button id="dl">Download sticker</button><span id="saved" role="status"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="network">
+    <div class="wrap net">
+      <div>
+        <h2>One identity, five voices</h2>
+        <p>Nightjar is a single mark that every town tunes to its own sound. The logo is a live waveform: slow swell for Saltmarsh, a bouncing square for Kellsport's soul night, speech bursts for the Greyhaven phone-in, a plucked string in Brannock and birdsong at dawn in Wrenmouth.</p>
+        <p>Between stations the whole page drops into static, so moving the dial always feels like real radio.</p>
+      </div>
+      <div class="facts">
+        <div><b>5</b>towns from Saltmarsh to Wrenmouth</div>
+        <div><b>61</b>volunteer presenters</div>
+        <div><b>22:00</b>first show of the night</div>
+        <div><b>06:00</b>dawn chorus signs off</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap"><span>Nightjar is a concept identity and website by Ben Binu. The towns, shows and hosts are made up.</span><a href="../">More work</a></footer>
+
+<script>
+(function(){
+  var Q=location.search, CLIP=/[?&]clip/.test(Q), B=/[?&]v=b/.test(Q);
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(CLIP)document.body.classList.add('clip');
+  window.CLIP_VARIANTS=['b'];
+  var $=function(id){return document.getElementById(id);};
+
+  var S=[
+    {f:88.6,town:'Saltmarsh',show:'Low Tide',host:'with Ines Barrow',time:'22:00 to 00:00',desc:'Ambient records, slow as the water over the flats. No talking after eleven.',bg:'#0F3D44',fg:'#D6EEE4',ac:'#F2B880',kind:0},
+    {f:92.1,town:'Kellsport',show:'Night Shift',host:'with Dele Amos',time:'23:00 to 02:00',desc:'Soul and boogie for the cannery shift and anyone still up to dance in the kitchen.',bg:'#3B1442',fg:'#FFE4EC',ac:'#FF8FB1',kind:1},
+    {f:97.4,town:'Greyhaven',show:'The Phone-in',host:'with Marta Kessel',time:'22:00 to 01:00',desc:'Call in with whatever got you through the week. Marta keeps the kettle on until one.',bg:'#24272C',fg:'#F1F0EA',ac:'#F4E04D',kind:2},
+    {f:101.8,town:'Brannock',show:'Ferry Lights',host:'with Tom Gerrity',time:'00:00 to 03:00',desc:'Folk sessions recorded live on the last crossing, fiddles and all.',bg:'#14254A',fg:'#F6EBD9',ac:'#FFC46B',kind:3},
+    {f:105.3,town:'Wrenmouth',show:'Dawn Chorus',host:'with Ada Fenn',time:'05:00 to 06:00',desc:'Microphones in the hedgerow and nothing else. The birds sign off for us.',bg:'#F2E7D5',fg:'#2A1A12',ac:'#C2461F',kind:4}
+  ];
+  if(B)S.forEach(function(s){var t=s.bg;s.bg=s.fg;s.fg=t;});
+  var LO=87.5,HI=108,PX=84; // px per MHz
+  var f=97.4, cur=2, tween=null, sig=1;
+
+  // ---------- colour helpers
+  function hex(h){h=h.replace('#','');return[parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)];}
+  S.forEach(function(s){s.c={bg:hex(s.bg),fg:hex(s.fg),ac:hex(s.ac)};});
+  function mix(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];}
+  function grey(c,t){var g=(c[0]*.3+c[1]*.59+c[2]*.11);return mix(c,[g,g,g],t);}
+  function css(c){return'rgb('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+')';}
+
+  // ---------- dial strip
+  var strip=$('strip'), dial=$('dial'), h='';
+  for(var x=Math.ceil(LO*5)*2;x<=HI*10;x+=2){var v=x/10, mj=x%10===0;h+='<i class="tk'+(mj?' mj':'')+'" style="left:'+((v-LO)*PX).toFixed(1)+'px"></i>';if(mj)h+='<span class="tl" style="left:'+((v-LO)*PX)+'px">'+v+'</span>';}
+  S.forEach(function(s){h+='<span class="st" style="left:'+((s.f-LO)*PX)+'px">'+s.town+'</span><i class="sd" style="left:'+((s.f-LO)*PX)+'px"></i>';});
+  strip.innerHTML=h; strip.style.width=((HI-LO)*PX)+'px';
+
+  // ---------- state from frequency
+  function near(){var bi=0,bd=99;S.forEach(function(s,i){var d=Math.abs(s.f-f);if(d<bd){bd=d;bi=i;}});return[bi,bd];}
+  function smooth(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);}
+  var lastTxt='';
+  function apply(){
+    var n=near(), i=n[0], d=n[1];
+    sig=smooth(1-d/0.75);
+    // blend palette: between two neighbours by position, then toward grey static
+    var a=0,b=0,t=0;
+    for(var k=0;k<S.length-1;k++){if(f>=S[k].f&&f<=S[k+1].f){a=k;b=k+1;t=(f-S[k].f)/(S[k+1].f-S[k].f);}}
+    if(f<S[0].f){a=b=0;} if(f>S[S.length-1].f){a=b=S.length-1;}
+    t=smooth(t);
+    var bg=grey(mix(S[a].c.bg,S[b].c.bg,t),(1-sig)*.75), fg=grey(mix(S[a].c.fg,S[b].c.fg,t),(1-sig)*.6), ac=grey(mix(S[a].c.ac,S[b].c.ac,t),(1-sig)*.85);
+    var r=document.documentElement.style;
+    r.setProperty('--bg',css(bg));r.setProperty('--fg',css(fg));r.setProperty('--ac',css(ac));
+    r.setProperty('--lw',(62+68*sig).toFixed(1));r.setProperty('--rw',(70+60*sig).toFixed(1));
+    document.body.classList.toggle('static',sig<.5);
+    strip.style.transform='translateX('+(dial.clientWidth/2-(f-LO)*PX).toFixed(2)+'px)';
+    var txt=f.toFixed(1);
+    if(txt!==lastTxt){lastTxt=txt;$('read').firstChild.nodeValue=txt;dial.setAttribute('aria-valuenow',txt);}
+    if(sig>.5&&i!==cur){cur=i;fill();}
+    if(sig>.5)dial.setAttribute('aria-valuetext',txt+' FM, '+S[cur].town);else dial.setAttribute('aria-valuetext',txt+' FM, static');
+  }
+  function fill(){
+    var s=S[cur];
+    $('nTown').textContent=s.town;$('nShow').textContent=s.show;$('nDesc').textContent=s.desc;
+    $('nTime').textContent='On air '+s.time;$('nHost').textContent=s.host;
+    $('clTown').innerHTML=s.town+'<span>'+s.show+'</span>';
+    [].forEach.call(document.querySelectorAll('.row'),function(r,k){r.classList.toggle('on',k===cur);r.querySelector('.go').textContent=k===cur?'On now':'Tune in';});
+    if(!stkTouched){stk=cur;pickSync();}
+    drawSticker();
+  }
+
+  // ---------- tuning
+  function clampF(v){return Math.max(LO,Math.min(HI,v));}
+  function tuneTo(target,dur){
+    if(RM||dur===0){f=target;tween=null;apply();return;}
+    var from=f, t0=performance.now(); dur=dur||Math.min(1900,500+Math.abs(target-from)*110);
+    tween={from:from,to:target,t0:t0,dur:dur};
+  }
+  window.tuneTo=tuneTo;
+  function snap(){var n=near();if(n[1]<0.9)tuneTo(S[n[0]].f,420);}
+  var drag=null;
+  dial.addEventListener('pointerdown',function(e){drag={x:e.clientX,f:f};tween=null;dial.setPointerCapture(e.pointerId);});
+  dial.addEventListener('pointermove',function(e){if(!drag)return;f=clampF(drag.f-(e.clientX-drag.x)/PX);apply();});
+  function up(){if(!drag)return;drag=null;snap();}
+  dial.addEventListener('pointerup',up);dial.addEventListener('pointercancel',up);
+  var wt;dial.addEventListener('wheel',function(e){e.preventDefault();tween=null;f=clampF(f+(e.deltaY+e.deltaX)*0.004);apply();clearTimeout(wt);wt=setTimeout(snap,260);},{passive:false});
+  dial.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowUp'){f=clampF(Math.round(f*10+1)/10);apply();}
+    else if(k==='ArrowLeft'||k==='ArrowDown'){f=clampF(Math.round(f*10-1)/10);apply();}
+    else if(k==='PageUp'){step(1);}else if(k==='PageDown'){step(-1);}
+    else if(k==='Home'){tuneTo(S[0].f);}else if(k==='End'){tuneTo(S[S.length-1].f);}
+    else return; e.preventDefault();
+  });
+  function step(dir){var n=near()[0], i=n;
+    if(dir>0){i=S.findIndex(function(s){return s.f>f+0.05;});if(i<0)i=0;}
+    else{i=-1;for(var k=S.length-1;k>=0;k--)if(S[k].f<f-0.05){i=k;break;}if(i<0)i=S.length-1;}
+    tuneTo(S[i].f);}
+  $('prev').onclick=function(){step(-1);};$('next').onclick=function(){step(1);};
+
+  // ---------- schedule
+  $('sched').innerHTML=S.map(function(s,i){return'<button class="row" data-st="'+i+'"><span class="t">'+s.time.replace(' to ','–')+'</span><span class="w">'+s.town+'<small>'+s.f.toFixed(1)+' FM</small></span><span class="s"><b>'+s.show+'</b><span>'+s.desc+'</span></span><span class="go">Tune in</span></button>';}).join('');
+  [].forEach.call(document.querySelectorAll('.row'),function(r){r.onclick=function(){var i=+r.dataset.st;tuneTo(S[i].f);if(!CLIP&&!/[?&]video/.test(Q))window.scrollTo({top:0,behavior:RM?'auto':'smooth'});};});
+
+  // ---------- waveform
+  var cv=$('wave'), cx=cv.getContext('2d'), W=0, H=0, DPR=Math.min(2,window.devicePixelRatio||1);
+  function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);}
+  size();addEventListener('resize',function(){size();apply();});
+  function shape(kind,u,t){ // u: 0..1 across, returns -1..1
+    switch(kind){
+      case 0: return .62*Math.sin(u*9+t*.9)+.32*Math.sin(u*23-t*1.4)+.12*Math.sin(u*61+t*2);
+      case 1: return Math.tanh(3.2*Math.sin(u*22-t*3.2))*.8*(.75+.25*Math.sin(u*5+t));
+      case 2: var env=(.18+.82*Math.pow(Math.max(0,Math.sin(u*6.5-t*2.3)),.7))*(.65+.35*Math.sin(u*2.1+t*.7));return env*Math.sin(u*96+t*9)*(.7+.3*Math.sin(u*37+t*5));
+      case 3: var p=((u*3.2-t*.55)%1+1)%1;return Math.exp(-p*5.5)*Math.sin(p*95)*1.05;
+      case 4: var q=((u*5-t*.8)%1+1)%1, burst=q<.32?Math.sin(q/.32*Math.PI):0;return burst*Math.sin(u*420+t*14+Math.sin(u*60)*4)*.85;
+    }
+    return 0;
+  }
+  var N=260, seed=1; function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+  function draw(t){
+    cx.clearRect(0,0,W,H);
+    var a=0,b=0,m=0;
+    for(var k=0;k<S.length-1;k++){if(f>=S[k].f&&f<=S[k+1].f){a=k;b=k+1;m=(f-S[k].f)/(S[k+1].f-S[k].f);}}
+    if(f>S[S.length-1].f){a=b=S.length-1;}
+    var ka=S[a].kind,kb=S[b].kind, mid=H/2, amp=H*.42, cs=getComputedStyle(document.documentElement);
+    var ac=cs.getPropertyValue('--ac'), fg=cs.getPropertyValue('--fg');
+    seed=(Math.floor(t*24)%997)+1;
+    // ghost line
+    cx.lineWidth=1.5;cx.strokeStyle=fg;cx.globalAlpha=.22;cx.beginPath();
+    for(var i=0;i<=N;i++){var u=i/N, v=(1-m)*shape(ka,u,t-.35)+m*shape(kb,u,t-.35);var y=mid+v*amp*sig*.8;i?cx.lineTo(u*W,y):cx.moveTo(0,y);}
+    cx.stroke();
+    // main line
+    cx.globalAlpha=1;cx.lineWidth=4;cx.lineJoin='round';cx.lineCap='round';cx.strokeStyle=ac;cx.beginPath();
+    for(i=0;i<=N;i++){u=i/N;v=(1-m)*shape(ka,u,t)+m*shape(kb,u,t);
+      var n=(rnd()*2-1)*(1-sig)*.62;y=mid+(v*sig+n)*amp*(i===0||i===N?0.98:1);i?cx.lineTo(u*W,y):cx.moveTo(0,y);}
+    cx.stroke();
+    // static grain
+    if(sig<.98){cx.fillStyle=fg;var cnt=Math.floor((1-sig)*900);for(i=0;i<cnt;i++){cx.globalAlpha=rnd()*.5*(1-sig);cx.fillRect(rnd()*W,rnd()*H,2,2);}cx.globalAlpha=1;}
+    // logo mark waveform
+    var pts='M6 17';for(i=1;i<=22;i++){u=i/22;v=(1-m)*shape(ka,u,t)+m*shape(kb,u,t);pts+=' L'+(6+u*22).toFixed(1)+' '+(17-(v*sig+(rnd()*2-1)*(1-sig)*.7)*7).toFixed(1);}
+    [].forEach.call(document.querySelectorAll('.logo path'),function(p){p.setAttribute('d',pts);});
+  }
+  function frame(now){
+    if(tween){var p=Math.min(1,(now-tween.t0)/tween.dur);var e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;f=tween.from+(tween.to-tween.from)*e;if(p>=1){f=tween.to;tween=null;}apply();}
+    draw(now/1000*(RM?.25:1));
+    audio();
+    requestAnimationFrame(frame);
+  }
+
+  // ---------- sound (off until asked)
+  var AC=null, g={};
+  $('listen').onclick=function(){
+    var on=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',on);this.querySelector('span').textContent=on?'Listening':'Listen';
+    if(on&&!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();
+      var buf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=buf.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+      var src=AC.createBufferSource();src.buffer=buf;src.loop=true;var bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2200;bp.Q.value=.6;
+      g.n=AC.createGain();g.n.gain.value=0;src.connect(bp);bp.connect(g.n);
+      g.m=AC.createGain();g.m.gain.value=0;var lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1400;
+      g.o=[0,1,2].map(function(k){var o=AC.createOscillator();o.type=k?'triangle':'sine';o.connect(lp);o.start();return o;});lp.connect(g.m);
+      g.v=AC.createGain();g.v.gain.value=.5;g.n.connect(g.v);g.m.connect(g.v);g.v.connect(AC.destination);src.start();}
+    if(AC){on?AC.resume():AC.suspend();}
+  };
+  var CH=[[110,164.8,220],[98,146.8,196],[130.8,196,261.6],[146.8,220,293.7],[392,523.3,659.3]];
+  function audio(){if(!AC||AC.state!=='running')return;var c=CH[cur],t=AC.currentTime;
+    g.o.forEach(function(o,k){o.frequency.setTargetAtTime(c[k],t,.08);});
+    g.m.gain.setTargetAtTime(.09*sig,t,.05);g.n.gain.setTargetAtTime(.12*(1-sig),t,.05);}
+
+  // ---------- sticker
+  var stk=cur, stkTouched=false, sc=$('stk').getContext('2d');
+  $('pick').innerHTML=S.map(function(s,i){return'<button data-k="'+i+'" aria-pressed="false">'+s.town+'</button>';}).join('');
+  function pickSync(){[].forEach.call(document.querySelectorAll('#pick button'),function(b){b.setAttribute('aria-pressed',+b.dataset.k===stk);});}
+  [].forEach.call(document.querySelectorAll('#pick button'),function(b){b.onclick=function(){stk=+b.dataset.k;stkTouched=true;pickSync();drawSticker();};});
+  $('who').addEventListener('input',drawSticker);
+  function drawSticker(){
+    var s=S[stk], c=sc, R=1000, m=R/2;
+    c.clearRect(0,0,R,R);
+    c.fillStyle=s.bg;c.beginPath();c.arc(m,m,470,0,7);c.fill();
+    c.strokeStyle=s.fg;c.lineWidth=10;c.beginPath();c.arc(m,m,446,0,7);c.stroke();
+    // waveform ring
+    c.strokeStyle=s.ac;c.lineWidth=9;c.lineJoin='round';c.beginPath();
+    for(var i=0;i<=360;i++){var a=i/360*Math.PI*2-Math.PI/2, v=shape(s.kind,i/360,1.3);var r=372+v*42;var x=m+Math.cos(a)*r,y=m+Math.sin(a)*r;i?c.lineTo(x,y):c.moveTo(x,y);}
+    c.closePath();c.stroke();
+    c.fillStyle=s.fg;c.textAlign='center';c.textBaseline='alphabetic';
+    c.font='800 78px Anybody, sans-serif';c.fillText('nightjar',m,330);
+    var fs=250;c.font='800 '+fs+'px Anybody, sans-serif';var mw=c.measureText(s.f.toFixed(1)).width;if(mw>560){fs=Math.floor(fs*560/mw);c.font='800 '+fs+'px Anybody, sans-serif';}c.fillStyle=s.ac;c.fillText(s.f.toFixed(1),m,470+fs*.36);
+    c.fillStyle=s.fg;c.font='700 52px Anybody, sans-serif';c.fillText(s.town,m,650);
+    var who=($('who').value||'').trim();
+    c.font='600 34px "Hanken Grotesk", sans-serif';c.globalAlpha=.8;c.fillText(who?'Tuned in by '+who:s.show,m,712);c.globalAlpha=1;
+  }
+  $('dl').onclick=function(){
+    var s=S[stk], name='nightjar-'+s.town.toLowerCase()+'.png';
+    $('stk').toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;if(!/[?&]video/.test(Q))a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);});
+    $('saved').textContent='Saved '+name;$('saved').classList.add('on');setTimeout(function(){$('saved').classList.remove('on');},2600);
+  };
+
+  // ---------- start
+  pickSync();
+  document.fonts.ready.then(function(){apply();fill();drawSticker();});
+  apply();fill();
+  requestAnimationFrame(frame);
+
+  if(CLIP){
+    f=88.6;apply();
+    window.CLIP_LENGTH=8;
+    window.CLIP=function(){var seq=[[.6,92.1],[2.2,97.4],[3.8,101.8],[5.4,105.3]];
+      seq.forEach(function(x){setTimeout(function(){tuneTo(x[1],1100);},x[0]*1000);});
+      setTimeout(function(){tuneTo(88.6,1200);},6.8*1000);};
+    document.fonts.ready.then(function(){window.CLIP_READY=true;});
+  }
+})();
+</script>
+</body>
+</html>
