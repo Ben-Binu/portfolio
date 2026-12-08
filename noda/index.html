@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noda Ramen Bar — Build your bowl</title>
+<meta name="description" content="A ramen bar website where you build your bowl: pick a broth, tap your toppings and watch them land. A concept by Ben Binu.">
+<link rel="stylesheet" href="../assets/motion-core.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{--red:#C9351F;--red2:#A92A17;--cream:#FFF1DF;--ink:#1E120D;--ink2:rgba(30,18,13,.66);--paper:#F7EBDD;--bowl:#F4EFE8;--rim:#1E120D;
+  --d:"Shippori Mincho",Georgia,serif;--f:"Zen Kaku Gothic New",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--f);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;background:var(--paper)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.top{background:var(--red);color:var(--cream);position:relative;overflow:hidden}
+.noren{position:absolute;left:0;right:0;top:0;height:22px;display:flex;gap:6px;padding:0 6px}
+.noren i{flex:1;background:var(--red2);border-radius:0 0 4px 4px}
+.wrap{position:relative;max-width:1180px;margin:0 auto;padding:0 32px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:42px 0 20px}
+.logo{font-family:var(--d);font-weight:800;font-size:28px;text-decoration:none;letter-spacing:.02em}
+.logo small{font-family:var(--f);font-weight:500;font-size:13px;opacity:.8;margin-left:10px;letter-spacing:0}
+.links{display:flex;gap:26px;font-size:15px}
+.links a{text-decoration:none;opacity:.9}
+.hero{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center;padding:20px 0 90px}
+h1{font-family:var(--d);font-weight:800;font-size:78px;line-height:1.02;letter-spacing:-.01em}
+.lede{font-size:18px;opacity:.9;max-width:26em;margin:20px 0 30px}
+.opts{display:grid;gap:18px}
+.opt h3{font-size:14px;font-weight:700;opacity:.85;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 15px var(--f);padding:9px 14px;border-radius:99px;border:1.5px solid rgba(255,241,223,.45);background:transparent;color:var(--cream);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip:hover{border-color:var(--cream)}
+.chip[aria-pressed=true]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.chip i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.order{display:flex;align-items:center;gap:16px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:99px;font:700 16px var(--f);background:var(--ink);color:var(--cream);border:0;cursor:pointer}
+.btn:hover{background:#3A2519}
+.price{font-family:var(--d);font-weight:800;font-size:34px}
+.price small{font-family:var(--f);font-weight:500;font-size:14px;opacity:.8;margin-left:6px}
+
+/* the bowl */
+.stage{position:relative;display:grid;place-items:center;height:560px}
+#bowl{width:520px;height:520px;overflow:visible}
+.steam path{fill:none;stroke:rgba(255,241,223,.55);stroke-width:5;stroke-linecap:round}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);opacity:0;background:var(--ink);color:var(--cream);padding:12px 18px;border-radius:99px;font-size:15px;transition:transform .45s cubic-bezier(.3,1.3,.5,1),opacity .3s;z-index:5}
+.toast.on{transform:translate(-50%,0);opacity:1}
+
+/* below */
+section{padding:100px 0}
+h2{font-family:var(--d);font-weight:800;font-size:52px;line-height:1.08;max-width:14em}
+.sub{color:var(--ink2);max-width:32em;margin-top:14px;font-size:18px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 60px;margin-top:50px}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:20px 0;border-top:1.5px solid rgba(30,18,13,.15)}
+.item b{font-family:var(--d);font-weight:700;font-size:22px}
+.item span{font-family:var(--d);font-weight:700;font-size:20px}
+.item p{grid-column:1/3;color:var(--ink2);font-size:15.5px}
+.visit{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:start}
+.hours{list-style:none;font-size:17px}
+.hours li{display:flex;justify-content:space-between;padding:12px 0;border-top:1.5px solid rgba(30,18,13,.15)}
+.hours li.today{font-weight:700}
+.hours li.today::after{content:"Open now";font-size:13px;font-weight:700;color:var(--red);margin-left:12px}
+.addr{font-family:var(--d);font-size:26px;line-height:1.35;margin-top:22px}
+footer{display:flex;justify-content:space-between;padding:26px 0 34px;border-top:1.5px solid rgba(30,18,13,.15);font-size:14px;color:var(--ink2)}
+
+/* square clip */
+body.clip nav,body.clip .hero>div:first-child h1,body.clip .lede,body.clip main,body.clip footer,body.clip .order{display:none}
+body.clip .top{height:600px}
+body.clip .hero{display:block;padding:0}
+body.clip .stage{position:absolute;left:50%;top:40px;margin-left:-200px;width:400px;height:400px}
+body.clip #bowl{width:390px;height:390px}
+body.clip .hero>div:first-child{position:absolute;left:0;right:0;top:452px;padding:0 30px}
+body.clip .opts{gap:10px}body.clip .opt:first-child{display:none}
+body.clip .chips{justify-content:center}body.clip .opt h3{display:none}
+body.clip .chip{font-size:13px;padding:7px 11px}
+body.clip .wrap{position:static}
+.cliplogo{display:none}
+body.clip .cliplogo{display:block;position:absolute;left:24px;top:30px;font-family:var(--d);font-weight:800;font-size:22px}
+body.clip .clipprice{display:block}
+.clipprice{display:none;position:absolute;right:24px;top:30px;font-family:var(--d);font-weight:800;font-size:22px}
+
+@media (max-width:980px){.hero{grid-template-columns:1fr}.stage{height:420px;order:-1}#bowl{width:400px;height:400px}h1{font-size:56px}.menu,.visit{grid-template-columns:1fr}.links{display:none}}
+@media (max-width:520px){.wrap{padding:0 18px}h1{font-size:42px}h2{font-size:38px}.stage{height:340px}#bowl{width:330px;height:330px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="noren" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="cliplogo">noda</div><div class="clipprice" id="clipPrice">$15</div>
+  <div class="wrap">
+    <nav><a class="logo" href="#">noda<small>ramen bar · Lisbon</small></a><div class="links"><a href="#menu">Menu</a><a href="#visit">Visit</a></div></nav>
+    <header class="hero">
+      <div>
+        <h1>Build your bowl. We’ll have it ready in eight minutes.</h1>
+        <p class="lede">Pick a broth, tap your toppings and order for pickup. Every bowl is made the moment you order it, the way it would be at our counter.</p>
+        <div class="opts">
+          <div class="opt"><h3>Choose a broth</h3><div class="chips" id="broths"></div></div>
+          <div class="opt"><h3>Add toppings</h3><div class="chips" id="tops"></div></div>
+        </div>
+        <div class="order"><button class="btn" id="orderBtn">Order for pickup</button><div class="price" id="price">$14<small>ready 8 min</small></div></div>
+      </div>
+      <div class="stage">
+        <svg id="bowl" viewBox="0 0 520 520" role="img" aria-label="Your bowl">
+          <defs>
+            <radialGradient id="brothG" cx="45%" cy="40%" r="60%"><stop id="b0" offset="0" stop-color="#E7B56E"/><stop id="b1" offset="1" stop-color="#B9772F"/></radialGradient>
+            <radialGradient id="shadowG" cx="50%" cy="50%" r="50%"><stop offset=".7" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+            <pattern id="noodles" width="40" height="16" patternUnits="userSpaceOnUse"><path d="M0 8 q5 -7 10 0 t10 0 t10 0 t10 0" fill="none" stroke="#F3D98F" stroke-width="3.2" opacity=".9"/></pattern>
+            <clipPath id="brothClip"><circle cx="260" cy="260" r="178"/></clipPath>
+          </defs>
+          <ellipse cx="270" cy="282" rx="236" ry="236" fill="url(#shadowG)"/>
+          <circle id="rim" cx="260" cy="260" r="222" fill="var(--bowl)" stroke="var(--rim)" stroke-width="6"/>
+          <circle cx="260" cy="260" r="206" fill="none" stroke="var(--red)" stroke-width="3" stroke-dasharray="2 10" opacity=".55"/>
+          <circle cx="260" cy="260" r="186" fill="#00000014"/>
+          <circle cx="260" cy="260" r="178" fill="url(#brothG)"/>
+          <g clip-path="url(#brothClip)">
+            <rect x="60" y="230" width="300" height="200" fill="url(#noodles)" transform="rotate(-14 210 330)"/>
+            <g id="oil"></g>
+            <g id="pieces"></g>
+          </g>
+          <g class="steam" id="steam"><path d="M210 120 q-18 -30 0 -60 q18 -30 0 -60"/><path d="M262 110 q-18 -30 0 -60 q18 -30 0 -60"/><path d="M314 124 q-18 -30 0 -60 q18 -30 0 -60"/></g>
+        </svg>
+      </div>
+    </header>
+  </div>
+</div>
+
+<main>
+  <section class="wrap" id="menu">
+    <h2>Four broths, simmered overnight.</h2>
+    <p class="sub">Everything on the menu starts with the broth. Toppings are extra, noodles are made in the morning, and refills of noodles are free.</p>
+    <div class="menu">
+      <div class="item"><b>Shoyu</b><span>$14</span><p>Chicken and dashi, seasoned with aged soy. Clear, light and the one most regulars start with.</p></div>
+      <div class="item"><b>Miso</b><span>$15</span><p>Red and white miso with sesame and a little chilli oil. Warm and nutty.</p></div>
+      <div class="item"><b>Tonkotsu</b><span>$16</span><p>Pork bones boiled for eighteen hours until the broth turns milky and rich.</p></div>
+      <div class="item"><b>Shio</b><span>$14</span><p>Sea salt, kombu and yuzu. The lightest bowl, best on a hot day.</p></div>
+    </div>
+  </section>
+  <section class="wrap visit" id="visit">
+    <div><h2>Twelve seats at the counter.</h2><p class="addr">Rua das Flores 41<br>Chiado, Lisbon</p><p class="sub">No bookings. If there’s a queue, order your bowl here and we’ll text you when your seat is ready.</p></div>
+    <ul class="hours" id="hours"></ul>
+  </section>
+  <footer class="wrap"><span>Noda is a concept restaurant.</span><span>Designed and built by <a href="https://contra.com/ben_binu_2qnpqyfo">Ben Binu</a></span></footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../assets/motion-core.js"></script>
+<script>
+(function(){
+  var CLIP=/[?&]clip/.test(location.search); if(CLIP)document.body.classList.add('clip');
+  if(/[?&]v=b/.test(location.search)){document.documentElement.style.setProperty('--bowl','#1E1714');document.documentElement.style.setProperty('--rim','#0C0907');}
+  window.CLIP_VARIANTS=['b'];
+  var M=window.Motion||{reduce:true,SHOT:false,ok:false}, instant=M.reduce||M.SHOT||!window.gsap;
+  var $=function(id){return document.getElementById(id);};
+  var NS='http://www.w3.org/2000/svg';
+  var BROTHS=[{id:'shoyu',name:'Shoyu',p:14,c:['#D9A15A','#8E5420']},{id:'miso',name:'Miso',p:15,c:['#E7B56E','#B9772F']},{id:'tonkotsu',name:'Tonkotsu',p:16,c:['#F6EEDC','#D9C7A6']},{id:'shio',name:'Shio',p:14,c:['#F2DFA8','#D2B56A']}];
+  // each topping: price, colour dot, and where its pieces land in the bowl
+  var TOPS=[
+    {id:'egg',name:'Ajitama egg',p:2,dot:'#F2A93B',pieces:[[352,236,-20],[350,300,25]]},
+    {id:'chashu',name:'Chashu',p:4,dot:'#D9876F',pieces:[[190,190,-15],[232,170,10],[176,236,-30]]},
+    {id:'nori',name:'Nori',p:1,dot:'#1F2A22',pieces:[[286,130,-78],[322,146,-66]]},
+    {id:'negi',name:'Spring onion',p:1,dot:'#7FB548',pieces:[[256,262,0]]},
+    {id:'menma',name:'Menma',p:2,dot:'#C79A4E',pieces:[[196,330,0]]},
+    {id:'corn',name:'Corn',p:1,dot:'#F4CF3A',pieces:[[282,358,0]]}];
+  var st={broth:BROTHS[1],tops:{}};
+
+  function piece(t,x,y,r){var outer=document.createElementNS(NS,'g');outer.setAttribute('transform','translate('+x+' '+y+') rotate('+r+')');var g=document.createElementNS(NS,'g');outer.appendChild(g);outer.dataset.t=t;var h='';
+    if(t==='egg')h='<ellipse rx="34" ry="26" fill="#FBF3E6" stroke="#E6D7C3" stroke-width="2"/><ellipse rx="17" ry="14" fill="#F2A93B"/><ellipse rx="8" ry="6" cx="-3" cy="-3" fill="#F8C771"/>';
+    if(t==='chashu')h='<ellipse rx="40" ry="32" fill="#C9705A"/><ellipse rx="32" ry="24" fill="#E3A08C"/><path d="M-26 -4 q26 -16 52 0 M-22 10 q22 -12 44 0" stroke="#F3D2C4" stroke-width="3" fill="none"/>';
+    if(t==='nori')h='<rect x="-24" y="-48" width="48" height="96" rx="3" fill="#1F2A22"/><path d="M-24 -20 h48 M-24 10 h48" stroke="#2F3D33" stroke-width="2"/>';
+    if(t==='negi'){for(var i=0;i<16;i++){var a=i*2.4,d=12+i*3.1;h+='<circle cx="'+(Math.cos(a)*d).toFixed(1)+'" cy="'+(Math.sin(a)*d*.8).toFixed(1)+'" r="6" fill="none" stroke="#7FB548" stroke-width="3.5"/>';}}
+    if(t==='menma'){for(var j=0;j<5;j++)h+='<rect x="'+(-30+j*12)+'" y="-26" width="9" height="52" rx="3" fill="#C79A4E" transform="rotate('+(j*7-14)+')"/>';}
+    if(t==='corn'){for(var k=0;k<14;k++)h+='<circle cx="'+((k%5)*11-22)+'" cy="'+(Math.floor(k/5)*11-11)+'" r="5.5" fill="#F4CF3A" stroke="#E0B020" stroke-width="1"/>';}
+    g.innerHTML=h;return outer;}
+
+  function total(){var p=st.broth.p;TOPS.forEach(function(t){if(st.tops[t.id])p+=t.p;});return p;}
+  var shown={p:total()};
+  function price(animate){var p=total();var set=function(v){$('price').innerHTML='$'+Math.round(v)+'<small>ready 8 min</small>';$('clipPrice').textContent='$'+Math.round(v);};
+    if(instant||!animate){shown.p=p;set(p);}else gsap.to(shown,{p:p,duration:.4,onUpdate:function(){set(shown.p);}});}
+  function broth(b,animate){st.broth=b;var s0=$('b0'),s1=$('b1');
+    if(instant||!animate){s0.setAttribute('stop-color',b.c[0]);s1.setAttribute('stop-color',b.c[1]);}
+    else{gsap.to(s0,{attr:{'stop-color':b.c[0]},duration:.6});gsap.to(s1,{attr:{'stop-color':b.c[1]},duration:.6});}
+    // a few drops of oil on the richer broths
+    var oil=$('oil');oil.innerHTML='';if(b.id==='miso'||b.id==='shoyu'){for(var i=0;i<9;i++){var c=document.createElementNS(NS,'circle');c.setAttribute('cx',150+((i*67)%220));c.setAttribute('cy',150+((i*101)%210));c.setAttribute('r',4+(i%3)*2);c.setAttribute('fill','#F7D38A');c.setAttribute('opacity','.55');oil.appendChild(c);}}
+    [].forEach.call(document.querySelectorAll('[data-b]'),function(x){x.setAttribute('aria-pressed',String(x.dataset.b===b.id));});price(animate);}
+  function toggle(t,animate){var on=!st.tops[t.id];st.tops[t.id]=on;var pieces=$('pieces');
+    if(on){t.pieces.forEach(function(p,i){var o=piece(t.id,p[0],p[1],p[2]);pieces.appendChild(o);var g=o.firstChild;
+        if(!instant&&animate){gsap.fromTo(g,{y:-260,scale:1.25,opacity:0,transformOrigin:'50% 50%'},{y:0,scale:1,opacity:1,duration:.55,delay:i*.08,ease:'bounce.out'});
+          gsap.fromTo('#bowl',{rotate:0},{rotate:1.6,duration:.08,yoyo:true,repeat:1,delay:.38+i*.08,transformOrigin:'50% 50%'});}});}
+    else{[].forEach.call(pieces.querySelectorAll('[data-t="'+t.id+'"]'),function(g){if(!instant&&animate)gsap.to(g.firstChild,{y:-120,opacity:0,duration:.35,ease:'power2.in',onComplete:function(){g.remove();}});else g.remove();});}
+    [].forEach.call(document.querySelectorAll('[data-t-btn]'),function(x){x.setAttribute('aria-pressed',String(!!st.tops[x.dataset.tBtn]));});price(animate);}
+
+  $('broths').innerHTML=BROTHS.map(function(b){return '<button class="chip" data-b="'+b.id+'"><i style="background:'+b.c[0]+'"></i>'+b.name+'</button>';}).join('');
+  $('tops').innerHTML=TOPS.map(function(t){return '<button class="chip" data-t-btn="'+t.id+'"><i style="background:'+t.dot+'"></i>'+t.name+' +$'+t.p+'</button>';}).join('');
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-b]');if(b)broth(BROTHS.filter(function(x){return x.id===b.dataset.b;})[0],true);
+    var t=e.target.closest('[data-t-btn]');if(t)toggle(TOPS.filter(function(x){return x.id===t.dataset.tBtn;})[0],true);});
+  broth(BROTHS[1],false);
+  ['egg','chashu','negi'].forEach(function(id){if(!CLIP)toggle(TOPS.filter(function(x){return x.id===id;})[0],false);});
+  $('orderBtn').onclick=function(){var names=TOPS.filter(function(t){return st.tops[t.id];}).map(function(t){return t.name.toLowerCase();});
+    $('toast').textContent=st.broth.name+(names.length?' with '+names.join(', '):'')+'. Ready for pickup in 8 minutes.';$('toast').classList.add('on');clearTimeout(window.__tt);window.__tt=setTimeout(function(){$('toast').classList.remove('on');},2800);};
+
+  // hours, with today highlighted
+  var H=[['Monday','Closed'],['Tuesday','12:00 – 22:30'],['Wednesday','12:00 – 22:30'],['Thursday','12:00 – 22:30'],['Friday','12:00 – 23:30'],['Saturday','12:00 – 23:30'],['Sunday','12:00 – 21:00']];
+  var today=(new Date().getDay()+6)%7;$('hours').innerHTML=H.map(function(h,i){return '<li'+(i===today&&h[1]!=='Closed'?' class="today"':'')+'><span>'+h[0]+'</span><span>'+h[1]+'</span></li>';}).join('');
+
+  if(!instant){gsap.utils.toArray('#steam path').forEach(function(p,i){gsap.fromTo(p,{y:20,opacity:0},{y:-40,opacity:.9,duration:2.6,repeat:-1,delay:i*.8,ease:'sine.inOut',yoyo:false});});}
+
+  if(CLIP){
+    window.CLIP_LENGTH=7;
+    window.CLIP=function(){var seq=[['b','tonkotsu',.4],['t','egg',1.2],['t','chashu',2.1],['t','nori',3],['t','negi',3.8],['t','corn',4.5]];
+      seq.forEach(function(s){gsap.delayedCall(s[2],function(){if(s[0]==='b')broth(BROTHS.filter(function(x){return x.id===s[1];})[0],true);else toggle(TOPS.filter(function(x){return x.id===s[1];})[0],true);});});};
+    document.fonts.ready.then(function(){window.CLIP_READY=true;});
+    return;
+  }
+  if(M.ok&&!instant){
+    M.smooth();
+    M.intro(document.querySelector('h1'),['.lede','.opts','.order'],gsap.timeline().from('#bowl',{y:60,rotate:-20,opacity:0,duration:1.1,ease:'power3.out'}));
+    M.reveals('#menu h2, #menu .sub, .item, .visit > *');
+  }
+})();
+</script>
+</body>
+</html>
