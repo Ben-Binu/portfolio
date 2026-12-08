@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cobble &amp; Chain — A website makeover, before and after</title>
+<meta name="description" content="A redesign study for a made-up neighbourhood bike workshop. Drag to compare the dated site with the new one, then see what changed and why. Concept by Ben Binu.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{--canvas:#ECEAE5;--ink:#1B1B19;--soft:#5E5C56;--line:#CFCCC4;--act:#2F5D46;--f:"Familjen Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--canvas);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 32px}
+
+/* showcase chrome */
+.top{display:flex;justify-content:space-between;align-items:center;padding:24px 0;font-size:15px;color:var(--soft)}
+.top b{color:var(--ink);font-weight:700}
+.top a{color:inherit}
+h1{font-size:clamp(38px,4.6vw,64px);line-height:1.02;letter-spacing:-.025em;font-weight:700;max-width:14em}
+.lede{max-width:40em;margin:16px 0 30px;color:var(--soft);font-size:19px}
+.bar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px}
+.seg button{border:0;background:none;border-radius:99px;padding:8px 16px;font-weight:600;font-size:15px;color:var(--soft)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.hintt{font-size:14px;color:var(--soft)}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+.frame{position:relative;background:#fff;border-radius:16px;box-shadow:0 30px 60px -28px rgba(30,28,24,.35),0 0 0 1px rgba(0,0,0,.06);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.chrome{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-bottom:1px solid #E6E3DC;background:#F7F6F3}
+.chrome i{width:11px;height:11px;border-radius:50%;background:#DDD9D0}
+.chrome span{margin-left:12px;flex:1;max-width:360px;height:24px;border-radius:7px;background:#EDEBE6;font-size:12.5px;color:#7A776F;display:flex;align-items:center;padding:0 10px}
+.vp{position:relative;height:640px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+.stage{position:relative;transform-origin:top left}
+.layer{position:absolute;top:0;left:0;container-type:inline-size}
+.layer.after{clip-path:inset(0 0 0 var(--cut,50%))}
+.handle{position:absolute;top:40px;bottom:0;left:var(--hx,50%);width:0;z-index:5;cursor:ew-resize}
+.handle::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:var(--ink)}
+.knob{position:absolute;top:50%;left:-26px;width:52px;height:52px;margin-top:-26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.knob svg{width:26px;height:26px}
+.tag{position:absolute;bottom:16px;z-index:4;font-size:13px;font-weight:700;padding:5px 11px;border-radius:99px;background:rgba(27,27,25,.82);color:#fff;pointer-events:none;transition:opacity .25s}
+.tag.b{left:16px}.tag.a{right:16px}
+
+/* phone mode */
+.frame.phone{width:430px;margin:0 auto;border-radius:44px;padding:14px;background:#151513}
+.frame.phone .chrome{display:none}
+.frame.phone .vp{height:760px;border-radius:32px;background:#fff}
+.frame.phone .handle{top:14px;bottom:14px}
+.frame.phone .tag{bottom:30px}.frame.phone .tag.b{left:28px}.frame.phone .tag.a{right:28px}
+
+.changes h2{font-size:24px;letter-spacing:-.01em;margin-bottom:6px}
+.changes>p{color:var(--soft);font-size:15px;margin-bottom:16px}
+.chg{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;transition:border-color .2s,box-shadow .2s}
+.chg b{display:block;font-size:17px;margin-bottom:4px}
+.chg span{display:block;font-size:14.5px;color:var(--soft);line-height:1.45}
+.chg[aria-pressed="true"]{border-color:var(--act);box-shadow:0 0 0 2px var(--act)}
+.chg:hover{border-color:#A9A59B}
+
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding:80px 0 70px;border-bottom:1px solid var(--line)}
+.notes h3{font-size:20px;margin-bottom:8px;letter-spacing:-.01em}
+.notes p{color:var(--soft);font-size:16px}
+footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:30px 0 50px;font-size:14px;color:var(--soft)}
+footer a{color:inherit}
+
+/* highlight inside the after site */
+.layer .hl{position:relative}
+.layer .hl.on::after{content:"";position:absolute;inset:-10px;border:3px solid #E0B341;border-radius:14px;pointer-events:none;animation:pulse 1.6s ease-out 2}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(224,179,65,.55)}100%{box-shadow:0 0 0 18px rgba(224,179,65,0)}}
+
+@media (max-width:1100px){.grid{grid-template-columns:minmax(0,1fr)}.notes{grid-template-columns:1fr;gap:22px;padding:56px 0}}
+@media (max-width:640px){.wrap{padding:0 18px}.vp{height:520px}.frame.phone{width:100%;max-width:380px}.frame.phone .vp{height:640px}}
+@media (prefers-reduced-motion:reduce){.layer .hl.on::after{animation:none}}
+
+/* ================= BEFORE: a 2013-era small business template ================= */
+.before{background:#E9EEF3;font-family:Verdana,Geneva,sans-serif;font-size:13px;color:#333;line-height:1.5}
+.b-wrap{width:92%;margin:0 auto;background:#fff;border-left:1px solid #C5CED8;border-right:1px solid #C5CED8;padding-bottom:20px}
+.b-top{background:linear-gradient(#5B7FA6,#3E6189);color:#fff;text-align:center;padding:22px 10px 18px;font-family:Georgia,serif}
+.b-top h3{font-size:34px;font-weight:normal;text-shadow:1px 1px 2px rgba(0,0,0,.4)}
+.b-top p{font-style:italic;font-size:15px;opacity:.9}
+.b-nav{background:#2C4A6E;text-align:center;padding:8px 0;font-size:13px}
+.b-nav a{color:#BFD7F2;margin:0 9px;text-decoration:underline}
+.b-banner{margin:14px;height:220px;border:1px solid #9FB3C8;background:linear-gradient(135deg,#C9DCEE,#F4F8FB);display:flex;align-items:center;justify-content:space-around;font-family:Georgia,serif}
+.b-banner h4{font-size:26px;color:#2C4A6E;font-weight:normal;max-width:9em;text-align:center}
+.b-banner svg{width:230px;height:150px}
+.b-cols{display:grid;grid-template-columns:2fr 1fr;gap:16px;padding:0 14px}
+.b-cols h5{font-family:Georgia,serif;font-size:19px;color:#2C4A6E;font-weight:normal;border-bottom:1px dotted #9FB3C8;margin:12px 0 8px}
+.b-cols ul{margin-left:20px}
+.b-side{background:#F1F5F9;border:1px solid #D3DCE6;padding:10px;font-size:12px}
+.b-side table{width:100%;border-collapse:collapse;margin-top:6px}
+.b-side td{border:1px solid #D3DCE6;padding:3px 5px}
+.b-counter{margin-top:12px;text-align:center;font-family:"Courier New",monospace;background:#222;color:#7CFC00;padding:4px;letter-spacing:2px}
+.b-foot{text-align:center;font-size:11px;color:#777;margin-top:22px}
+.b-call{font-size:11px;color:#666}
+@container (max-width:500px){
+  .b-wrap{width:100%}
+  .b-top h3{font-size:24px}
+  .b-nav a{margin:0 4px;font-size:11px}
+  .b-banner{height:150px}.b-banner svg{display:none}
+  .b-cols{grid-template-columns:1fr}
+}
+
+/* ================= AFTER: the redesign ================= */
+.after{--g:#1F3B2D;--oil:#161512;--brass:#D9A441;--paper:#F3EFE6;background:var(--paper);color:var(--oil);font-family:"Barlow",system-ui,sans-serif;font-size:16px;line-height:1.5}
+.after .d{font-family:"Barlow Condensed",system-ui,sans-serif}
+.a-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 40px;background:var(--g);color:var(--paper)}
+.a-logo{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:28px;letter-spacing:.01em;line-height:1}
+.a-logo em{font-style:normal;color:var(--brass)}
+.a-links{display:flex;gap:26px;align-items:center;font-weight:500}
+.a-btn{display:inline-flex;align-items:center;gap:8px;background:var(--brass);color:var(--oil);border:0;border-radius:10px;padding:12px 20px;font-weight:600;font-size:16px;font-family:"Barlow",sans-serif}
+.a-btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.a-hero{background:var(--g);color:var(--paper);padding:56px 40px 64px 40px;display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
+.a-hero .a-art{order:-1}
+.a-hero h3{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:112px;line-height:.86;letter-spacing:-.01em;text-transform:none}
+.a-hero p{font-size:20px;max-width:26em;margin:18px 0 26px;color:#D9DED6}
+.a-hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.a-art{background:#2A4C3A;border-radius:20px;aspect-ratio:1.15;display:grid;place-items:center;position:relative;overflow:hidden}
+.a-art svg{width:86%}
+.a-art .stamp{position:absolute;right:18px;top:18px;background:var(--brass);color:var(--oil);border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px}
+.a-sec{padding:48px 40px}
+.a-sec h4{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:46px;line-height:1;margin-bottom:6px}
+.a-sec .sub{color:#5B5850;margin-bottom:24px}
+.a-svc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.svc{background:#fff;border:2px solid transparent;border-radius:16px;padding:18px;text-align:left;font-family:"Barlow",sans-serif;transition:border-color .2s,transform .2s}
+.svc:hover{transform:translateY(-2px)}
+.svc[aria-pressed="true"]{border-color:var(--g)}
+.svc .p{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:44px;line-height:1;color:var(--g)}
+.svc b{display:block;font-size:18px;margin:8px 0 2px}
+.svc span{display:block;font-size:14px;color:#6A675F}
+.a-book{margin-top:18px;background:var(--oil);color:var(--paper);border-radius:18px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.a-book .lbl{font-weight:600;margin-right:4px}
+.days,.slots{display:flex;gap:8px;flex-wrap:wrap}
+.days button,.slots button{border:1.5px solid #4A4842;background:none;color:var(--paper);border-radius:9px;padding:7px 12px;font-family:"Barlow",sans-serif;font-size:15px}
+.days button[aria-pressed="true"],.slots button[aria-pressed="true"]{background:var(--paper);color:var(--oil);border-color:var(--paper)}
+.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+#req{margin-left:auto}
+.a-toast{margin-top:12px;background:var(--brass);color:var(--oil);border-radius:12px;padding:12px 16px;font-weight:600;display:none}
+.a-toast.on{display:block}
+.a-visit{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.hours{background:#fff;border-radius:16px;padding:8px 18px}
+.hours div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #ECE7DC}
+.hours div:last-child{border:0}
+.hours .today{font-weight:600;color:var(--g)}
+.open{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--g);margin-bottom:14px}
+.open::before{content:"";width:10px;height:10px;border-radius:50%;background:#3E9A5E}
+.map{border-radius:16px;overflow:hidden;background:#E5DFD2}
+.map svg{display:block;width:100%}
+.a-foot{background:var(--oil);color:#B9B5AB;padding:26px 40px;font-size:14px;display:flex;justify-content:space-between}
+.a-sticky{display:none}
+@container (max-width:500px){
+  .a-nav{padding:14px 18px}.a-links a{display:none}.a-links .a-btn{padding:9px 14px;font-size:14px}
+  .a-logo{font-size:23px}
+  .a-hero{grid-template-columns:1fr;padding:30px 18px 34px;gap:22px}
+  .a-hero .a-art{order:0}
+  .a-hero h3{font-size:70px}
+  .a-hero p{font-size:17px}
+  .a-sec{padding:34px 18px}.a-sec h4{font-size:36px}
+  .a-svc{grid-template-columns:1fr 1fr;gap:10px}
+  .svc .p{font-size:36px}
+  .a-book{padding:16px}#req{margin-left:0;width:100%}
+  .a-visit{grid-template-columns:1fr}
+  .a-foot{flex-direction:column;gap:6px;padding:22px 18px 90px}
+  .a-sticky{display:flex;position:sticky;bottom:12px;margin:0 12px;gap:8px;z-index:3}
+  .a-sticky .a-btn{flex:1;justify-content:center}
+}
+
+/* square clip */
+body.clip{overflow:hidden;background:var(--canvas)}
+body.clip .top,body.clip h1,body.clip .lede,body.clip .bar,body.clip .changes,body.clip .notes,body.clip footer{display:none}
+body.clip .wrap{padding:0}
+body.clip .grid{display:block;padding-top:20px}
+body.clip .frame.phone{width:344px;padding:10px;border-radius:38px}
+body.clip .frame.phone .vp{height:476px;border-radius:30px}
+body.clip .frame.phone .handle{top:10px;bottom:10px}
+body.clip .cap{display:flex}
+.cap{display:none;justify-content:space-between;align-items:baseline;width:520px;margin:0 auto 14px;font-size:15px;color:var(--soft)}
+.cap b{color:var(--ink);font-size:20px;letter-spacing:-.01em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span><b>Makeover study</b></span><span>Concept by Ben Binu</span></div>
+  <h1>Cobble &amp; Chain, before and after</h1>
+  <p class="lede">A redesign for a made-up neighbourhood bike workshop. Their old site made you phone to find out a price. Drag the handle to compare it with the new one, or pick a change on the right to see where it lives.</p>
+
+  <div class="bar">
+    <div class="seg" role="group" aria-label="View">
+      <button id="mBefore" aria-pressed="false">Before</button><button id="mSplit" aria-pressed="true">Split</button><button id="mAfter" aria-pressed="false">After</button>
+    </div>
+    <div class="seg" role="group" aria-label="Device">
+      <button id="dDesk" aria-pressed="true">Desktop</button><button id="dPhone" aria-pressed="false">Phone</button>
+    </div>
+    <span class="hintt">Drag the handle, or use the arrow keys on it.</span>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="cap"><b>Cobble &amp; Chain</b><span>Before and after</span></div>
+      <div class="frame" id="frame">
+        <div class="chrome"><i></i><i></i><i></i><span id="url">cobbleandchain.example</span></div>
+        <div class="vp" id="vp">
+          <div class="stage" id="stage">
+
+<!-- BEFORE -->
+<div class="layer before" id="before" aria-hidden="true">
+  <div class="b-wrap">
+    <div class="b-top"><h3>Welcome to Cobble &amp; Chain Cycles!</h3><p>Your friendly local bike shop since 1998</p></div>
+    <div class="b-nav"><a>Home</a><a>About Us</a><a>Services</a><a>Gallery</a><a>Testimonials</a><a>Links</a><a>Contact Us</a></div>
+    <div class="b-banner"><h4>Quality Bicycle Repairs For All The Family</h4>
+      <svg viewBox="0 0 230 150" aria-hidden="true"><g fill="none" stroke="#3E6189" stroke-width="5"><circle cx="55" cy="100" r="38"/><circle cx="175" cy="100" r="38"/><path d="M55 100 95 45h60l20 55M95 45l20 55h-60M150 45l-8-18h-18M95 45l-6-14"/></g></svg>
+    </div>
+    <div class="b-cols">
+      <div>
+        <h5>Welcome!</h5>
+        <p>Welcome to the official website of Cobble &amp; Chain Cycles. We are a family run business and we have been repairing bicycles for the local community for many years. Our friendly and experienced mechanics can fix all types of bicycles including road bikes, mountain bikes, hybrid bikes, children's bikes and much more. We pride ourselves on our excellent customer service and competitive prices. Please feel free to browse our website to find out more about us and the services that we offer.</p>
+        <h5>Our Services</h5>
+        <ul><li>Puncture repairs</li><li>Gear and brake adjustments</li><li>General servicing</li><li>Wheel truing</li><li>And much more!</li></ul>
+        <p style="margin-top:8px"><i>Please call for prices.</i></p>
+        <h5>Gallery</h5>
+        <p>Coming soon!</p>
+      </div>
+      <div class="b-side">
+        <b>Opening Times</b>
+        <table><tr><td>Mon - Fri</td><td>9.00 - 5.30</td></tr><tr><td>Saturday</td><td>9.00 - 4.00</td></tr><tr><td>Sunday</td><td>Closed</td></tr><tr><td>Bank Hols</td><td>Please ring</td></tr></table>
+        <p style="margin-top:10px"><b>Sign our guestbook!</b><br>We would love to hear from you.</p>
+        <div class="b-counter">004127</div>
+        <p style="text-align:center;font-size:10px">visitors since 2013</p>
+      </div>
+    </div>
+    <div class="b-foot">&copy; 2013 Cobble &amp; Chain Cycles. All rights reserved. Best viewed at 1024x768.<br><span class="b-call">To book a repair please telephone 01632 960418 during opening hours.</span></div>
+  </div>
+</div>
+
+<!-- AFTER -->
+<div class="layer after" id="after">
+  <div class="a-nav"><div class="a-logo">Cobble <em>&amp;</em> Chain</div>
+    <div class="a-links"><a>Prices</a><a>Visit</a><button class="a-btn" data-go="book" tabindex="-1">Book a service</button></div></div>
+  <div class="a-hero">
+    <div class="hl" data-hl="book">
+      <h3>Fixed by Friday.</h3>
+      <p>Independent bike repairs on Weller Street. Pick a job, see the price and book a slot in under a minute.</p>
+      <div class="row"><button class="a-btn" data-go="book" tabindex="-1">Book a service</button><button class="a-btn ghost" tabindex="-1">Call 01632 960418</button></div>
+    </div>
+    <div class="a-art"><span class="stamp">Two mechanics, one workshop dog</span>
+      <svg viewBox="0 0 300 200" aria-hidden="true"><g fill="none" stroke="#F3EFE6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><circle cx="72" cy="132" r="50"/><circle cx="228" cy="132" r="50"/><path d="M72 132 124 60h78l26 72M124 60l26 72H72M196 60l-10-26h-22M124 60l-8-20h-14"/></g><circle cx="150" cy="132" r="12" fill="#D9A441"/><path d="M150 132h-28" stroke="#D9A441" stroke-width="7" stroke-linecap="round"/></svg>
+    </div>
+  </div>
+
+  <div class="a-sec" id="aBook">
+    <div class="hl" data-hl="prices">
+      <h4>Prices, up front</h4>
+      <p class="sub">Every job has a fixed price. Parts are extra and we always ask first.</p>
+      <div class="a-svc">
+        <button class="svc" data-svc="puncture" aria-pressed="false" tabindex="-1"><span class="p">£12</span><b>Puncture</b><span>Same day, usually within the hour</span></button>
+        <button class="svc" data-svc="tune" aria-pressed="true" tabindex="-1"><span class="p">£45</span><b>Tune-up</b><span>Gears, brakes and a safety check</span></button>
+        <button class="svc" data-svc="full" aria-pressed="false" tabindex="-1"><span class="p">£95</span><b>Full service</b><span>Stripped, cleaned and rebuilt</span></button>
+        <button class="svc" data-svc="wheel" aria-pressed="false" tabindex="-1"><span class="p">£20</span><b>Wheel true</b><span>Wobbles out, spokes tensioned</span></button>
+      </div>
+    </div>
+    <div class="a-book">
+      <span class="lbl">Drop it in</span>
+      <div class="days" id="days"></div>
+      <div class="slots" id="slots"></div>
+      <button class="a-btn" id="req" tabindex="-1">Request slot</button>
+    </div>
+    <div class="a-toast" id="toast" role="status"></div>
+  </div>
+
+  <div class="a-sec" style="padding-top:8px">
+    <div class="a-visit">
+      <div class="hl" data-hl="hours">
+        <h4>Visit the workshop</h4>
+        <div class="open" id="openNow">Open now until 17:30</div>
+        <div class="hours" id="hours"></div>
+      </div>
+      <div class="map"><svg viewBox="0 0 400 260" aria-hidden="true"><rect width="400" height="260" fill="#E5DFD2"/><g stroke="#FFFDF8" stroke-width="18"><path d="M-10 150H410"/><path d="M120 -10V270"/><path d="M290 -10 250 270"/></g><g stroke="#D3CBBB" stroke-width="2" fill="#EEE8DC"><rect x="140" y="40" width="80" height="60" rx="4"/><rect x="20" y="30" width="80" height="90" rx="4"/><rect x="20" y="175" width="80" height="70" rx="4"/><rect x="310" y="175" width="80" height="70" rx="4"/></g><text x="210" y="146" font-family="Barlow" font-size="13" fill="#7A746A">Weller Street</text><circle cx="200" cy="120" r="14" fill="#1F3B2D"/><circle cx="200" cy="120" r="5" fill="#D9A441"/></svg></div>
+    </div>
+  </div>
+  <div class="a-sticky hl" data-hl="phone"><button class="a-btn" tabindex="-1">Book</button><button class="a-btn ghost" style="background:#F3EFE6" tabindex="-1">Call</button></div>
+  <div class="a-foot"><span>Cobble &amp; Chain, 14 Weller Street</span><span>Since 1998</span></div>
+</div>
+
+          </div>
+        </div>
+        <span class="tag b" id="tagB">Before</span><span class="tag a" id="tagA">After</span>
+        <div class="handle" id="handle" role="slider" tabindex="0" aria-label="Compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><div class="knob"><svg viewBox="0 0 26 26"><path d="M10 7 4 13l6 6M16 7l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      </div>
+    </div>
+
+    <aside class="changes">
+      <h2>What changed</h2>
+      <p>Pick one to jump to it in the new site.</p>
+      <button class="chg" data-chg="book" aria-pressed="false"><b>Booking is the first thing you see</b><span>Before, the only way to book was a phone number in the footer. Now it's the headline action, twice above the fold.</span></button>
+      <button class="chg" data-chg="prices" aria-pressed="false"><b>Prices on the page</b><span>"Please call for prices" became four fixed prices you can tap to start a booking.</span></button>
+      <button class="chg" data-chg="hours" aria-pressed="false"><b>Opening hours that answer "now?"</b><span>The table is still there, but today is highlighted and the page says whether the door is open.</span></button>
+      <button class="chg" data-chg="phone" aria-pressed="false"><b>Made for the phone in your pocket</b><span>On a phone, Book and Call stay pinned to your thumb while you scroll.</span></button>
+    </aside>
+  </div>
+
+  <section class="notes">
+    <div><h3>Same business, new first question</h3><p>The old site opened with a welcome. The new one opens with the thing customers came to do: get their bike fixed and know what it costs.</p></div>
+    <div><h3>A workshop, not a template</h3><p>Workshop green and brass, condensed type like the lettering on a shop sign, and a plain line drawing instead of clip art.</p></div>
+    <div><h3>Light enough for a bus stop</h3><p>No sliders, no stock photos and no plug-ins. The whole redesign is plain HTML and CSS with a little JavaScript for booking.</p></div>
+  </section>
+  <footer><span>Cobble &amp; Chain, Weller Street and the phone number are made up. 01632 numbers are reserved for fiction. Both versions were designed and built by me for this study.</span><a href="../">More work</a></footer>
+</div>
+
+<script>
+(function(){
+  var Q=location.search, CLIP=/[?&]clip/.test(Q), VID=/[?&]video/.test(Q);
+  var RM=matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(CLIP)document.body.classList.add('clip');
+  window.CLIP_VARIANTS=[];
+  var $=function(id){return document.getElementById(id);};
+  var frame=$('frame'),vp=$('vp'),stage=$('stage'),B=$('before'),A=$('after'),handle=$('handle');
+  var DW=1180, PW=390, phone=false, pos=46, tw=null;
+
+  // ---------- layout: render each site at its design width, scale to fit
+  function layout(){
+    var w=phone?PW:DW, avail=vp.clientWidth, s=avail/w;
+    [B,A].forEach(function(l){l.style.width=w+'px';});
+    stage.style.width=w+'px'; stage.style.transform='scale('+s+')';
+    var h=Math.max(B.offsetHeight,A.offsetHeight);
+    stage.style.height=h+'px'; stage.parentNode.style.setProperty('--sh',h*s+'px');
+    stage.style.marginBottom=(h*s-h)+'px';
+    setPos(pos,true);
+  }
+  window.addEventListener('resize',layout);
+
+  // ---------- comparison position (0 = all after, 100 = all before)
+  function setPos(p,quiet){
+    pos=Math.max(0,Math.min(100,p));
+    var fr=frame.getBoundingClientRect(), vr=vp.getBoundingClientRect();
+    var x=(vr.left-fr.left)+vr.width*pos/100;
+    frame.style.setProperty('--hx',x+'px');
+    A.style.setProperty('--cut',pos+'%');
+    handle.setAttribute('aria-valuenow',Math.round(pos));
+    handle.setAttribute('aria-valuetext',pos>95?'Showing before':pos<5?'Showing after':Math.round(pos)+'% before');
+    $('tagB').style.opacity=pos>8?1:0; $('tagA').style.opacity=pos<92?1:0;
+    if(!quiet){mark(pos>95?'mBefore':pos<5?'mAfter':'mSplit');}
+  }
+  function mark(id){['mBefore','mSplit','mAfter'].forEach(function(k){$(k).setAttribute('aria-pressed',k===id);});}
+  function animateTo(p,dur){
+    if(RM){setPos(p);return;}
+    var from=pos,t0=performance.now();dur=dur||700;
+    tw={from:from,to:p,t0:t0,dur:dur};
+  }
+  window.animateTo=animateTo;
+  function tick(now){
+    if(tw){var k=Math.min(1,(now-tw.t0)/tw.dur), e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;setPos(tw.from+(tw.to-tw.from)*e);if(k>=1)tw=null;}
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  var drag=false;
+  function fromEvent(e){var r=vp.getBoundingClientRect();return (e.clientX-r.left)/r.width*100;}
+  frame.addEventListener('pointerdown',function(e){
+    if(e.target.closest('.handle')||e.target===frame||e.target.closest('.vp')&&e.shiftKey){drag=true;tw=null;frame.setPointerCapture(e.pointerId);setPos(fromEvent(e));e.preventDefault();}
+  });
+  frame.addEventListener('pointermove',function(e){if(drag)setPos(fromEvent(e));});
+  frame.addEventListener('pointerup',function(){drag=false;});
+  frame.addEventListener('pointercancel',function(){drag=false;});
+  handle.addEventListener('keydown',function(e){
+    var k=e.key,d=e.shiftKey?10:2;
+    if(k==='ArrowLeft')setPos(pos-d);else if(k==='ArrowRight')setPos(pos+d);
+    else if(k==='Home')animateTo(0);else if(k==='End')animateTo(100);else return;
+    e.preventDefault();
+  });
+  $('mBefore').onclick=function(){mark('mBefore');animateTo(100);};
+  $('mSplit').onclick=function(){mark('mSplit');animateTo(46);};
+  $('mAfter').onclick=function(){mark('mAfter');animateTo(0);};
+
+  function device(p){
+    phone=p;frame.classList.toggle('phone',p);
+    $('dDesk').setAttribute('aria-pressed',!p);$('dPhone').setAttribute('aria-pressed',p);
+    $('url').textContent='cobbleandchain.example';
+    vp.scrollTop=0;requestAnimationFrame(layout);
+  }
+  $('dDesk').onclick=function(){device(false);};
+  $('dPhone').onclick=function(){device(true);};
+
+  // ---------- what changed: jump to the area in the after site
+  function scale(){return vp.clientWidth/(phone?PW:DW);}
+  function show(key){
+    [].forEach.call(document.querySelectorAll('.chg'),function(b){b.setAttribute('aria-pressed',b.dataset.chg===key);});
+    if(key==='phone'&&!phone)device(true);
+    mark('mAfter');animateTo(0,600);
+    setTimeout(function(){
+      var el=A.querySelector('[data-hl="'+key+'"]'); if(!el)return;
+      var top=0,n=el; while(n&&n!==A){top+=n.offsetTop;n=n.offsetParent;}
+      var target=key==='phone'?vp.scrollHeight:Math.max(0,top*scale()-60);
+      vp.scrollTo({top:target,behavior:RM?'auto':'smooth'});
+      [].forEach.call(A.querySelectorAll('.hl.on'),function(x){x.classList.remove('on');});
+      void el.offsetWidth; el.classList.add('on');
+    },phone||key!=='phone'?350:650);
+  }
+  [].forEach.call(document.querySelectorAll('.chg'),function(b){b.onclick=function(){show(b.dataset.chg);};});
+
+  // ---------- after site: booking widget
+  var DAYS=['Mon','Tue','Wed','Thu','Fri','Sat'], SL=['09:00','10:30','12:00','14:00','15:30'], NAMES={puncture:'puncture repair',tune:'tune-up',full:'full service',wheel:'wheel true'};
+  var svc='tune', day=3, slot=1;
+  $('days').innerHTML=DAYS.map(function(d,i){return'<button tabindex="-1" data-day="'+i+'" aria-pressed="'+(i===day)+'">'+d+'</button>';}).join('');
+  function busy(d,s){return (d*7+s*3)%5===0;}
+  function drawSlots(){
+    $('slots').innerHTML=SL.map(function(t,i){var b=busy(day,i);return'<button tabindex="-1" data-slot="'+i+'" '+(b?'disabled':'')+' aria-pressed="'+(i===slot&&!b)+'">'+t+'</button>';}).join('');
+    if(busy(day,slot)){slot=SL.findIndex(function(_,i){return!busy(day,i);});drawSlots();return;}
+    $('req').textContent='Request '+DAYS[day]+' '+SL[slot];
+  }
+  drawSlots();
+  A.addEventListener('click',function(e){
+    var t=e.target.closest('button'); if(!t)return;
+    if(t.dataset.svc){svc=t.dataset.svc;[].forEach.call(A.querySelectorAll('.svc'),function(b){b.setAttribute('aria-pressed',b===t);});$('toast').classList.remove('on');}
+    else if(t.dataset.day){day=+t.dataset.day;[].forEach.call(A.querySelectorAll('[data-day]'),function(b){b.setAttribute('aria-pressed',b===t);});drawSlots();}
+    else if(t.dataset.slot){slot=+t.dataset.slot;drawSlots();}
+    else if(t.id==='req'){$('toast').textContent='Requested: '+NAMES[svc]+', '+DAYS[day]+' '+SL[slot]+'. We’ll text you to confirm.';$('toast').classList.add('on');layout();}
+    else if(t.dataset.go){var el=$('aBook'),top=el.offsetTop*scale();vp.scrollTo({top:top-20,behavior:RM?'auto':'smooth'});}
+  });
+
+  // ---------- after site: opening hours with today highlighted
+  var H=[['Monday','09:00 to 17:30'],['Tuesday','09:00 to 17:30'],['Wednesday','09:00 to 17:30'],['Thursday','09:00 to 19:00'],['Friday','09:00 to 17:30'],['Saturday','09:00 to 16:00'],['Sunday','Closed']];
+  var dow=(new Date().getDay()+6)%7;
+  $('hours').innerHTML=H.map(function(h,i){return'<div class="'+(i===dow?'today':'')+'"><span>'+h[0]+(i===dow?' (today)':'')+'</span><span>'+h[1]+'</span></div>';}).join('');
+  var hr=new Date().getHours(), shut=H[dow][1].slice(-5);
+  $('openNow').textContent=dow===6?'Closed today, open Monday at 09:00':(hr>=9&&hr<parseInt(shut,10))?'Open now until '+shut:'Closed now, open at 09:00';
+
+  // ---------- start
+  if(!CLIP&&window.innerWidth<700)device(true);
+  document.fonts.ready.then(layout); layout(); setTimeout(layout,600);
+
+  if(CLIP){
+    device(true); pos=88; setPos(88,true);
+    window.CLIP_LENGTH=8;
+    window.CLIP=function(){
+      animateTo(12,1700);
+      setTimeout(function(){animateTo(70,1500);},2600);
+      setTimeout(function(){animateTo(30,1200);},4600);
+      setTimeout(function(){animateTo(88,1300);},6400);
+    };
+    document.fonts.ready.then(function(){setTimeout(function(){layout();setPos(88,true);window.CLIP_READY=true;},300);});
+  }
+})();
+</script>
+</body>
+</html>
