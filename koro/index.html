@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="daylight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KŌRO ONE — Solid Aluminum Acoustic Desk Monitor</title>
+<meta name="description" content="Milled from solid 6061-T6 aluminum with a precision tactile rotary dial and studio-flat Class-D acoustics.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121314'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23F5F4F0' stroke-width='2'/%3E%3Ccircle cx='20' cy='12' r='2.3' fill='%23E24A2B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F4F0;
+  --bg-2:#EBE9E3;
+  --surface:#FFFFFF;
+  --ink:#121314;
+  --ink-2:#5A5D61;
+  --ink-3:#8A8D92;
+  --line:rgba(18,19,20,.10);
+  --line-strong:rgba(18,19,20,.20);
+  --accent:#E24A2B;
+  --accent-soft:rgba(226,74,43,.11);
+  --btn-bg:#121314;
+  --btn-ink:#F5F4F0;
+  --dial-face:linear-gradient(145deg,#FFFFFF 0%,#DCDAD4 100%);
+  --dial-ring:rgba(18,19,20,.16);
+  --display:"Space Grotesk",system-ui,sans-serif;
+  --sans:"Inter",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+html[data-theme="obsidian"]{
+  --bg:#0C0D0F;
+  --bg-2:#131518;
+  --surface:#171A1F;
+  --ink:#F3F2EE;
+  --ink-2:#9A9EA6;
+  --ink-3:#656A73;
+  --line:rgba(243,242,238,.09);
+  --line-strong:rgba(243,242,238,.20);
+  --accent:#E5954E;
+  --accent-soft:rgba(229,149,78,.14);
+  --btn-bg:#F3F2EE;
+  --btn-ink:#0C0D0F;
+  --dial-face:linear-gradient(145deg,#272B33 0%,#121418 100%);
+  --dial-ring:rgba(243,242,238,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--ink);transition:background .55s var(--ease),color .55s var(--ease)}
+body{
+  font-family:var(--sans);background:var(--bg);color:var(--ink);
+  font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  transition:background .55s var(--ease),color .55s var(--ease);
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+.wrap{max-width:1320px;margin:0 auto;padding:0 44px}
+section[id]{scroll-margin-top:86px}
+.mono{font-family:var(--mono)}
+
+/* 1. Swiss Precision Sticky Header + Dual Theme Switch */
+.nav{
+  position:sticky;top:0;z-index:80;
+  background:color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+  transition:background .55s var(--ease),border-color .55s var(--ease);
+}
+.nav-inner{
+  max-width:1320px;margin:0 auto;padding:0 44px;height:72px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.brand{
+  display:inline-flex;align-items:center;gap:11px;
+  font:700 18px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;
+}
+.brand-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);transition:background .4s ease}
+.nav-links{
+  display:flex;align-items:center;gap:28px;
+  font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);
+}
+.nav-links a:hover{color:var(--ink)}
+.nav-right{display:flex;align-items:center;gap:14px}
+
+/* Dual Direction Theme Switch (Hero A / Hero B) */
+.theme-switch{
+  display:inline-flex;align-items:center;padding:4px;border-radius:999px;
+  background:var(--bg-2);border:1px solid var(--line);gap:2px;
+}
+.ts-btn{
+  padding:7px 13px;border-radius:999px;font:500 11px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;
+  color:var(--ink-2);transition:all .3s var(--ease);
+}
+.ts-btn.active{background:var(--btn-bg);color:var(--btn-ink)}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:11px 20px;border-radius:999px;font-size:13px;font-weight:600;
+  transition:transform .25s var(--ease),background .3s ease,color .3s ease,border-color .3s ease;
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn-solid{background:var(--btn-bg);color:var(--btn-ink)}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-outline{border:1px solid var(--line-strong);color:var(--ink)}
+.btn-outline:hover{border-color:var(--ink)}
+
+/* 2. Industrial Hero Stage */
+.hero{padding:46px 0 64px}
+.hero-grid{
+  display:grid;grid-template-columns:.92fr 1.08fr;gap:46px;align-items:center;
+}
+.tag-line{
+  display:inline-flex;align-items:center;gap:9px;
+  font:500 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);
+  margin-bottom:22px;
+}
+.tag-line i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:block}
+.hero-h1{
+  font:600 clamp(44px, 5.2vw, 74px)/0.97 var(--display);
+  letter-spacing:-.042em;color:var(--ink);
+}
+.hero-h1 span{color:var(--accent)}
+.hero-sub{margin-top:20px;font-size:16.5px;color:var(--ink-2);max-width:42ch}
+.hero-actions{margin-top:28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+
+/* Interactive Tactile Rotary Dial + Acoustic Console */
+.audio-panel{
+  margin-top:34px;padding:20px 22px;border-radius:18px;
+  background:var(--surface);border:1px solid var(--line);
+  display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;
+  transition:background .55s var(--ease),border-color .55s var(--ease);
+}
+.dial-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+.rotary-dial{
+  width:84px;height:84px;border-radius:50%;position:relative;
+  background:var(--dial-face);
+  border:1px solid var(--dial-ring);
+  box-shadow:0 12px 26px -12px rgba(0,0,0,.35),inset 0 1px 2px rgba(255,255,255,.3);
+  cursor:grab;user-select:none;
+  display:grid;place-items:center;
+}
+.rotary-dial:active{cursor:grabbing}
+.dial-rotor{
+  position:absolute;inset:8px;border-radius:50%;
+  border:1px dashed var(--line-strong);
+  transition:transform .28s var(--ease);
+}
+.dial-dot{
+  position:absolute;top:6px;left:50%;transform:translateX(-50%);
+  width:7px;height:7px;border-radius:50%;background:var(--accent);
+}
+.dial-val{font:600 12px/1 var(--mono);color:var(--ink)}
+.dial-hint{font:500 10px/1 var(--mono);color:var(--ink-3);letter-spacing:.08em}
+
+.panel-right{display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.mode-pills{display:flex;gap:6px;flex-wrap:wrap}
+.mode-btn{
+  padding:6px 10px;border-radius:7px;font:500 11px/1 var(--mono);letter-spacing:.05em;
+  border:1px solid var(--line);color:var(--ink-2);transition:all .2s ease;
+}
+.mode-btn.active,.mode-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.tone-btn{
+  font:500 11px/1 var(--mono);color:var(--ink-2);padding:6px 10px;border-radius:7px;
+  border:1px solid var(--line);display:inline-flex;align-items:center;gap:6px;
+}
+.tone-btn.playing{border-color:var(--accent);color:var(--accent)}
+#waveCanvas{width:100%;height:56px;display:block;border-radius:8px}
+
+/* Hero Product Frame (Crossfades Daylight <-> Obsidian) */
+.product-stage{
+  position:relative;border-radius:24px;overflow:hidden;
+  aspect-ratio:16/11;background:var(--bg-2);border:1px solid var(--line);
+}
+.product-stage img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:86% center;
+  transition:opacity .65s var(--ease),transform .9s var(--ease);
+}
+.img-obsidian{opacity:0}
+html[data-theme="obsidian"] .img-daylight{opacity:0}
+html[data-theme="obsidian"] .img-obsidian{opacity:1}
+.stage-badge{
+  position:absolute;left:20px;bottom:18px;z-index:2;
+  padding:8px 13px;border-radius:999px;
+  background:color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter:blur(10px);border:1px solid var(--line);
+  font:500 11px/1 var(--mono);letter-spacing:.07em;color:var(--ink);
+  display:inline-flex;align-items:center;gap:8px;
+}
+.stage-badge i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block}
+
+/* 3. Swiss Spec Hairline Matrix */
+.spec-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.spec-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.spec-cell{
+  padding:28px 24px;border-right:1px solid var(--line);
+  display:flex;flex-direction:column;gap:6px;
+}
+.spec-cell:last-child{border-right:none}
+.spec-num{font:600 28px/1 var(--display);letter-spacing:-.03em;color:var(--ink)}
+.spec-lbl{font:400 11.5px/1.4 var(--mono);color:var(--ink-3);text-transform:uppercase}
+
+/* Shared Section Headers */
+.section{padding:108px 0}
+.kicker{font:500 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;display:block}
+.sec-h2{font:600 clamp(34px, 4vw, 52px)/1.02 var(--display);letter-spacing:-.035em;color:var(--ink)}
+.sec-sub{margin-top:14px;font-size:16px;color:var(--ink-2);max-width:46ch}
+
+/* 4. Interactive Acoustic Engineering Layers */
+.arch-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center;margin-top:46px}
+.arch-photo{
+  position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3;
+  border:1px solid var(--line);background:var(--bg-2);
+}
+.arch-photo img{width:100%;height:100%;object-fit:cover}
+.arch-callout{
+  position:absolute;left:20px;right:20px;bottom:18px;
+  padding:14px 18px;border-radius:14px;
+  background:color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter:blur(12px);border:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+}
+.layer-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.layer-btn{
+  text-align:left;padding:22px 4px;border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:baseline;
+  transition:padding-left .3s var(--ease);
+}
+.layer-btn:hover{padding-left:8px}
+.layer-id{font:500 12px/1 var(--mono);color:var(--ink-3)}
+.layer-title{font:600 21px/1.15 var(--display);color:var(--ink-2);transition:color .2s}
+.layer-metric{font:500 12px/1 var(--mono);color:var(--ink-3)}
+.layer-body{
+  grid-column:2 / 4;font-size:14.5px;color:var(--ink-2);
+  max-height:0;overflow:hidden;opacity:0;transition:max-height .35s var(--ease),opacity .3s ease,margin-top .3s ease;
+}
+.layer-btn.active .layer-id,.layer-btn.active .layer-metric{color:var(--accent)}
+.layer-btn.active .layer-title{color:var(--ink)}
+.layer-btn.active .layer-body{max-height:110px;opacity:1;margin-top:9px}
+
+/* 5. In-Space Living Editorial Split */
+.living-band{
+  background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:104px 0;transition:background .55s var(--ease);
+}
+.living-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:56px;align-items:center}
+.living-img{border-radius:22px;overflow:hidden;aspect-ratio:4/3;border:1px solid var(--line)}
+.living-img img{width:100%;height:100%;object-fit:cover}
+.living-points{margin-top:28px;display:grid;gap:14px;padding-top:24px;border-top:1px solid var(--line)}
+.lp-row{display:flex;justify-content:space-between;font-size:14.5px}
+.lp-row span:first-child{color:var(--ink-2)}
+.lp-row strong{font:500 13.5px/1 var(--mono);color:var(--ink)}
+
+/* 6. Interactive Edition Configurator */
+.conf-grid{display:grid;grid-template-columns:1fr .92fr;gap:48px;align-items:start;margin-top:46px}
+.conf-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:34px;
+  display:grid;gap:26px;transition:background .55s var(--ease);
+}
+.c-lbl{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:12px;display:block}
+.finish-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fin-btn{
+  padding:14px 12px;border-radius:12px;border:1px solid var(--line);text-align:left;
+  display:flex;flex-direction:column;gap:9px;transition:all .2s ease;
+}
+.fin-btn.active,.fin-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+.swatch{width:26px;height:26px;border-radius:50%;border:1px solid rgba(128,128,128,.35)}
+.fin-btn strong{font-size:13px;font-weight:600}
+.fin-btn span{font:400 11px/1 var(--mono);color:var(--ink-2)}
+
+.opt-row{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:14px 16px;border-radius:12px;border:1px solid var(--line);cursor:pointer;
+  transition:border-color .2s,background .2s;
+}
+.opt-row.on{border-color:var(--accent);background:var(--accent-soft)}
+
+.summary-box{
+  background:var(--surface);border:1px solid var(--line-strong);border-radius:22px;padding:34px;
+  position:sticky;top:98px;
+}
+.sum-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.sum-head h3{font:600 24px/1 var(--display)}
+.sum-lines{margin:20px 0;display:grid;gap:12px;font-size:14px;color:var(--ink-2)}
+.sum-line{display:flex;justify-content:space-between}
+.sum-total{padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.sum-total strong{font:700 36px/1 var(--display);letter-spacing:-.03em}
+.order-form{margin-top:20px;display:grid;gap:12px}
+.o-input{
+  width:100%;padding:12px 14px;border-radius:10px;
+  background:var(--bg);border:1px solid var(--line-strong);color:var(--ink);font-size:14px;
+}
+.o-input:focus{outline:none;border-color:var(--accent)}
+.o-done{
+  display:none;padding:14px;border-radius:10px;
+  background:var(--accent-soft);border:1px solid var(--accent);font-size:13.5px;color:var(--ink);
+}
+.o-done.show{display:block}
+
+footer{
+  border-top:1px solid var(--line);padding:46px 0;font-size:13px;color:var(--ink-3);
+}
+.foot-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+body.instant .reveal{opacity:1;transform:none;transition:none}
+
+@media (max-width:1020px){
+  .hero-grid,.arch-grid,.living-grid,.conf-grid{grid-template-columns:1fr}
+  .spec-grid{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none}
+}
+@media (max-width:680px){
+  .wrap,.nav-inner{padding-left:20px;padding-right:20px}
+  .finish-row{grid-template-columns:1fr}
+  .audio-panel{grid-template-columns:1fr}
+  .section,.living-band{padding:72px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#"><span class="brand-dot"></span>KŌRO</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#acoustics">Acoustics</a>
+      <a href="#space">In Space</a>
+      <a href="#edition">Configure</a>
+    </nav>
+    <div class="nav-right">
+      <div class="theme-switch" role="group" aria-label="Visual direction">
+        <button class="ts-btn active" type="button" data-theme-set="daylight">Daylight</button>
+        <button class="ts-btn" type="button" data-theme-set="obsidian">Obsidian</button>
+      </div>
+      <a class="btn btn-solid" href="#edition">Order &middot; $680</a>
+    </div>
+  </div>
+</header>
+
+<!-- 1. INDUSTRIAL HERO STAGE -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="tag-line"><i></i> KŌRO ONE &middot; SERIES 01 DESK MONITOR</div>
+      <h1 class="hero-h1">Pure sound, carved from <span>solid aluminum.</span></h1>
+      <p class="hero-sub">CNC-milled from a single billet of 6061-T6 aluminum with one tactile rotary dial, zero plastic resonance, and studio-flat Class-D acoustics built to last decades.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#edition">Configure Edition &mdash; $680</a>
+        <button class="btn btn-outline" type="button" id="flipThemeHero">Compare Obsidian / Daylight</button>
+      </div>
+
+      <!-- Interactive Machined Rotary Dial + Live Acoustic Spectrum -->
+      <div class="audio-panel" aria-label="Interactive acoustic monitor controls">
+        <div class="dial-wrap">
+          <button class="rotary-dial" id="rotaryDial" type="button" title="Click or drag to adjust gain" aria-label="Adjust acoustic gain">
+            <span class="dial-rotor" id="dialRotor"><span class="dial-dot"></span></span>
+            <span class="dial-val" id="dialVal">-8 dB</span>
+          </button>
+          <span class="dial-hint">TURN DIAL</span>
+        </div>
+        <div class="panel-right">
+          <div class="panel-top">
+            <div class="mode-pills" id="modePills">
+              <button class="mode-btn active" type="button" data-mode="flat">STUDIO FLAT</button>
+              <button class="mode-btn" type="button" data-mode="warm">WARM TUBE</button>
+              <button class="mode-btn" type="button" data-mode="spatial">SPATIAL</button>
+            </div>
+            <button class="tone-btn" type="button" id="auditionBtn">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span id="auditionLbl">AUDITION</span>
+            </button>
+          </div>
+          <canvas id="waveCanvas" width="460" height="56" aria-label="Real-time acoustic response curve"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-stage">
+      <img class="img-daylight" src="img/koro-daylight.jpg" alt="KORO ONE brushed silver aluminum wireless desk monitor on porcelain stone in daylight">
+      <img class="img-obsidian" src="img/koro-obsidian.jpg" alt="KORO ONE matte anodized obsidian aluminum wireless desk monitor on dark basalt stone">
+      <div class="stage-badge"><i></i> <span id="stageLabel">EDITION 01 · RAW BRUSHED ALUMINUM</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. SWISS TECHNICAL SPEC MATRIX -->
+<section class="spec-strip">
+  <div class="wrap spec-grid">
+    <div class="spec-cell reveal"><span class="spec-num">38 Hz – 24 kHz</span><span class="spec-lbl">Calibrated Frequency Response (&plusmn;1.2 dB)</span></div>
+    <div class="spec-cell reveal"><span class="spec-num">6061-T6</span><span class="spec-lbl">Single-Billet CNC Aluminum Enclosure</span></div>
+    <div class="spec-cell reveal"><span class="spec-num">2 &times; 45W</span><span class="spec-lbl">Bi-Amplified Reference Class-D Stage</span></div>
+    <div class="spec-cell reveal"><span class="spec-num">AirPlay 2 + USB-C</span><span class="spec-lbl">Lossless 24-bit/192kHz &amp; Balanced Line-In</span></div>
+  </div>
+</section>
+
+<!-- 3. INTERACTIVE ACOUSTIC ARCHITECTURE -->
+<section class="section" id="acoustics">
+  <div class="wrap">
+    <div class="reveal" style="max-width:620px">
+      <span class="kicker">01 / ACOUSTIC ARCHITECTURE</span>
+      <h2 class="sec-h2">Nothing decorative. Every millimeter moves air cleanly.</h2>
+      <p class="sec-sub">Inspect the four internal assemblies engineered to eliminate cabinet vibration and deliver studio-grade imaging at desk distance.</p>
+    </div>
+
+    <div class="arch-grid">
+      <div class="arch-photo reveal">
+        <img src="img/koro-detail.jpg" alt="Macro detail of machined aluminum rotary volume dial with micro-knurled edge">
+        <div class="arch-callout">
+          <div>
+            <div class="mono" style="font-size:11px;color:var(--accent)" id="archTag">LAYER 01 · ENCLOSURE</div>
+            <div style="font-size:14px;font-weight:600;margin-top:2px" id="archTitle">4.5mm CNC-Milled Aluminum Monoblock</div>
+          </div>
+          <span class="mono" style="font-size:12px;color:var(--ink-2)" id="archVal">3.8 KG</span>
+        </div>
+      </div>
+
+      <div class="layer-list reveal" id="layerList">
+        <button class="layer-btn active" type="button" data-layer="0">
+          <span class="layer-id">01</span>
+          <span class="layer-title">Solid Aluminum Monoblock</span>
+          <span class="layer-metric">3.8 KG</span>
+          <span class="layer-body">Machined from a single 14kg aluminum block over four hours to eliminate box resonance and hollow plastic coloration.</span>
+        </button>
+        <button class="layer-btn" type="button" data-layer="1">
+          <span class="layer-id">02</span>
+          <span class="layer-title">Custom Silk-Dome Tweeter</span>
+          <span class="layer-metric">28 MM</span>
+          <span class="layer-body">Waveguide-mounted silk dome disperses high frequencies smoothly across wide listening angles without ear fatigue.</span>
+        </button>
+        <button class="layer-btn" type="button" data-layer="2">
+          <span class="layer-id">03</span>
+          <span class="layer-title">Machined Optical Rotary Dial</span>
+          <span class="layer-metric">64 STEPS</span>
+          <span class="layer-body">Weighted stainless-steel bearing mechanism with optical encoder feedback — zero scratchy potentiometers for life.</span>
+        </button>
+        <button class="layer-btn" type="button" data-layer="3">
+          <span class="layer-id">04</span>
+          <span class="layer-title">Walnut &amp; Cork Decoupling Plinth</span>
+          <span class="layer-metric">-18 dB</span>
+          <span class="layer-body">Natural oiled walnut plinth lined with high-density cork isolates low-end energy from glass or wood desks.</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. IN-SPACE LIVING GALLERY -->
+<section class="living-band" id="space">
+  <div class="wrap living-grid">
+    <div class="reveal">
+      <span class="kicker">02 / QUIET OBJECT DESIGN</span>
+      <h2 class="sec-h2">Built to outlive five generations of phones.</h2>
+      <p class="sec-sub">No mandatory apps, no cloud account locks, and modular replaceable electronics. Plug in a turntable, laptop, or stream losslessly over Wi-Fi.</p>
+      <div class="living-points">
+        <div class="lp-row"><span>Finish Longevity</span><strong>Bead-blasted anodized coat</strong></div>
+        <div class="lp-row"><span>Serviceability</span><strong>User-accessible rear amp tray</strong></div>
+        <div class="lp-row"><span>Warranty</span><strong>5-Year Direct Studio Guarantee</strong></div>
+      </div>
+    </div>
+    <div class="living-img reveal">
+      <img src="img/koro-walnut.jpg" alt="KORO ONE aluminum and walnut speaker on a pale travertine credenza in afternoon window light">
+    </div>
+  </div>
+</section>
+
+<!-- 5. EDITION CONFIGURATOR -->
+<section class="section" id="edition">
+  <div class="wrap">
+    <div class="reveal" style="max-width:600px">
+      <span class="kicker">03 / BATCH 04 RESERVATION</span>
+      <h2 class="sec-h2">Configure your KŌRO ONE.</h2>
+    </div>
+
+    <div class="conf-grid">
+      <div class="conf-card reveal">
+        <div>
+          <span class="c-lbl">1. Chassis Finish</span>
+          <div class="finish-row" id="finishRow">
+            <button class="fin-btn active" type="button" data-fin="silver" data-name="Raw Brushed Aluminum" data-theme-link="daylight">
+              <span class="swatch" style="background:linear-gradient(135deg,#EAEAEA,#BDBDBD)"></span>
+              <strong>Raw Aluminum</strong>
+              <span>Included</span>
+            </button>
+            <button class="fin-btn" type="button" data-fin="obsidian" data-name="Anodized Obsidian" data-theme-link="obsidian">
+              <span class="swatch" style="background:linear-gradient(135deg,#2C3037,#101215)"></span>
+              <strong>Anodized Obsidian</strong>
+              <span>Included</span>
+            </button>
+            <button class="fin-btn" type="button" data-fin="walnut" data-name="Aluminum + Walnut Grille" data-theme-link="daylight">
+              <span class="swatch" style="background:linear-gradient(135deg,#966B4B,#5B3D28)"></span>
+              <strong>Walnut Edition</strong>
+              <span>+$40</span>
+            </button>
+          </div>
+        </div>
+
+        <div style="display:grid;gap:10px">
+          <span class="c-lbl" style="margin-bottom:2px">2. Studio Setup Options</span>
+          <button class="opt-row" type="button" id="optPair">
+            <span><strong>Matched Stereo Pair (2 &times; KŌRO ONE)</strong><br><span style="font-size:13px;color:var(--ink-2)">Acoustically matched left/right channels &middot; Save $70</span></span>
+            <span class="mono" style="font-size:13px">+$610</span>
+          </button>
+          <button class="opt-row on" type="button" id="optCable">
+            <span><strong>Braided Studio Aux + USB-C Cable Kit</strong><br><span style="font-size:13px;color:var(--ink-2)">2m woven oxygen-free copper</span></span>
+            <span class="mono" style="font-size:13px">+$45</span>
+          </button>
+        </div>
+      </div>
+
+      <aside class="summary-box reveal">
+        <div class="sum-head">
+          <h3>KŌRO ONE</h3>
+          <span class="mono" style="font-size:11.5px;color:var(--accent)">BATCH 04 &middot; JAN 2027</span>
+        </div>
+        <div class="sum-lines" id="sumLines"></div>
+        <div class="sum-total">
+          <span class="mono" style="font-size:11.5px;color:var(--ink-3)">TOTAL USD</span>
+          <strong id="sumTotal">$725</strong>
+        </div>
+        <form class="order-form" id="orderForm">
+          <input class="o-input" id="orderEmail" type="email" placeholder="studio@yourdomain.com" required>
+          <button class="btn btn-accent" type="submit" style="width:100%;padding:14px">Reserve Batch 04 Allocation</button>
+          <div class="o-done" id="orderDone"></div>
+        </form>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="brand" style="font-size:15px"><span class="brand-dot"></span>KŌRO AUDIO &middot; TOKYO / ZURICH</div>
+    <div>Concept Industrial Design Brand &amp; Website by <a href="https://contra.com/ben_binu_2qnpqyfo" style="color:var(--accent);text-decoration:underline">Ben Binu</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const qs = new URLSearchParams(location.search);
+  const instant = qs.has('shot') || qs.has('video');
+  if (instant) document.body.classList.add('instant');
+
+  // 1. Dual Direction Theme Switch (Daylight <-> Obsidian)
+  function setTheme(t){
+    document.documentElement.setAttribute('data-theme', t);
+    document.querySelectorAll('[data-theme-set]').forEach(b => b.classList.toggle('active', b.dataset.themeSet === t));
+    document.getElementById('stageLabel').textContent = t === 'obsidian'
+      ? 'EDITION 02 · ANODIZED OBSIDIAN'
+      : 'EDITION 01 · RAW BRUSHED ALUMINUM';
+    try { drawWave(800); } catch(_){}
+  }
+  if (qs.get('theme') === 'obsidian') setTheme('obsidian');
+  document.querySelectorAll('[data-theme-set]').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.themeSet)));
+  document.getElementById('flipThemeHero').addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    setTheme(cur === 'obsidian' ? 'daylight' : 'obsidian');
+  });
+
+  // 2. Interactive Machined Rotary Dial + Real-Time Acoustic Spectrum Canvas
+  let gainStep = 4; // 0..6 => -24dB..0dB
+  const GAIN_DB = [-24, -20, -16, -12, -8, -4, 0];
+  let mode = 'flat';
+  const dialRotor = document.getElementById('dialRotor');
+  const dialVal = document.getElementById('dialVal');
+
+  function updateDial(){
+    const deg = -120 + (gainStep / 6) * 240;
+    dialRotor.style.transform = `rotate(${deg}deg)`;
+    dialVal.textContent = `${GAIN_DB[gainStep]} dB`;
+  }
+  updateDial();
+  document.getElementById('rotaryDial').addEventListener('click', () => {
+    gainStep = (gainStep + 1) % GAIN_DB.length;
+    updateDial();
+  });
+
+  document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
+    mode = b.dataset.mode;
+    document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('active', x === b));
+  }));
+
+  // Optional subtle Web Audio harmonic audition
+  let audioCtx = null, oscs = [], playing = false;
+  const audBtn = document.getElementById('auditionBtn');
+  const audLbl = document.getElementById('auditionLbl');
+  audBtn.addEventListener('click', () => {
+    if (playing) {
+      oscs.forEach(o => { try { o.stop(); } catch(_){} });
+      oscs = []; playing = false;
+      audBtn.classList.remove('playing'); audLbl.textContent = 'AUDITION';
+      return;
+    }
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const master = audioCtx.createGain();
+      master.gain.value = 0.04;
+      master.connect(audioCtx.destination);
+      const freqs = mode === 'warm' ? [196, 246.94, 293.66] : mode === 'spatial' ? [220, 277.18, 329.63, 440] : [261.63, 329.63, 392.0];
+      oscs = freqs.map(f => {
+        const o = audioCtx.createOscillator();
+        o.type = mode === 'warm' ? 'triangle' : 'sine';
+        o.frequency.value = f;
+        o.connect(master); o.start(); return o;
+      });
+      playing = true; audBtn.classList.add('playing'); audLbl.textContent = 'STOP';
+    } catch(_){}
+  });
+
+  // Live hairline frequency spectrum
+  const wCanvas = document.getElementById('waveCanvas');
+  const wCtx = wCanvas.getContext('2d');
+  function drawWave(ts){
+    const t = ts * 0.0022;
+    const w = wCanvas.width, h = wCanvas.height;
+    wCtx.clearRect(0, 0, w, h);
+    const dark = document.documentElement.getAttribute('data-theme') === 'obsidian';
+    const accent = dark ? '#E5954E' : '#E24A2B';
+    const faint = dark ? 'rgba(243,242,238,0.16)' : 'rgba(18,19,20,0.14)';
+    const amp = 0.35 + (gainStep / 6) * 0.65;
+    const bars = 46;
+    const step = w / bars;
+
+    for (let i = 0; i < bars; i++) {
+      const norm = i / (bars - 1);
+      let curve = 1.0;
+      if (mode === 'warm') curve = 1.25 - norm * 0.55;
+      else if (mode === 'spatial') curve = 0.72 + Math.sin(norm * Math.PI) * 0.58;
+      else curve = 0.92 + Math.sin(norm * Math.PI * 2) * 0.12;
+      const pulse = 0.52 + 0.48 * Math.sin(t * (playing ? 3.2 : 1.35) + i * 0.34);
+      const bh = Math.max(5, Math.min(h - 6, pulse * curve * amp * (h - 10)));
+      wCtx.fillStyle = (i > 12 && i < 34) ? accent : faint;
+      wCtx.fillRect(Math.round(i * step + 2), Math.round((h - bh) / 2), Math.max(3, Math.floor(step - 5)), Math.round(bh));
+    }
+    if (!qs.has('shot')) requestAnimationFrame(drawWave);
+  }
+  drawWave(800);
+
+  // 3. Acoustic Architecture Layers
+  const LAYERS = [
+    { tag: 'LAYER 01 · ENCLOSURE', title: '4.5mm CNC-Milled Aluminum Monoblock', val: '3.8 KG' },
+    { tag: 'LAYER 02 · HIGH FREQUENCY', title: 'Waveguide-Mounted Silk-Dome Tweeter', val: '28 MM' },
+    { tag: 'LAYER 03 · INTERFACE', title: 'Optical Stainless-Bearing Rotary Dial', val: '64 STEPS' },
+    { tag: 'LAYER 04 · ISOLATION', title: 'Oiled Walnut & High-Density Cork Base', val: '-18 dB' }
+  ];
+  document.querySelectorAll('.layer-btn').forEach(b => b.addEventListener('click', () => {
+    const idx = Number(b.dataset.layer);
+    document.querySelectorAll('.layer-btn').forEach(x => x.classList.toggle('active', x === b));
+    document.getElementById('archTag').textContent = LAYERS[idx].tag;
+    document.getElementById('archTitle').textContent = LAYERS[idx].title;
+    document.getElementById('archVal').textContent = LAYERS[idx].val;
+  }));
+
+  // 4. Edition Configurator
+  let finish = { id:'silver', name:'Raw Brushed Aluminum', add:0 };
+  const optPair = document.getElementById('optPair');
+  const optCable = document.getElementById('optCable');
+
+  document.querySelectorAll('.fin-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.fin-btn').forEach(x => x.classList.toggle('active', x === b));
+    finish = { id: b.dataset.fin, name: b.dataset.name, add: b.dataset.fin === 'walnut' ? 40 : 0 };
+    setTheme(b.dataset.themeLink);
+    renderSum();
+  }));
+  [optPair, optCable].forEach(el => el.addEventListener('click', () => { el.classList.toggle('on'); renderSum(); }));
+
+  function renderSum(){
+    let total = 680 + finish.add;
+    const lines = [
+      `<div class="sum-line"><span>KŌRO ONE (${finish.name})</span><span class="mono">$${680 + finish.add}</span></div>`
+    ];
+    if (optPair.classList.contains('on')) {
+      total += 610;
+      lines.push(`<div class="sum-line"><span>Matched Stereo Pair Upgrade</span><span class="mono">+$610</span></div>`);
+    }
+    if (optCable.classList.contains('on')) {
+      total += 45;
+      lines.push(`<div class="sum-line"><span>Braided Studio Cable Kit</span><span class="mono">+$45</span></div>`);
+    }
+    lines.push(`<div class="sum-line"><span>Insured Direct Shipping</span><span class="mono">Complimentary</span></div>`);
+    document.getElementById('sumLines').innerHTML = lines.join('');
+    document.getElementById('sumTotal').textContent = '$' + total.toLocaleString();
+  }
+  renderSum();
+
+  document.getElementById('orderForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const em = document.getElementById('orderEmail').value.trim() || 'collector@studio.com';
+    const done = document.getElementById('orderDone');
+    done.innerHTML = `<strong>Batch 04 unit reserved.</strong> Build sheet for <em>${finish.name}</em> dispatched to <span class="mono">${em}</span>.`;
+    done.classList.add('show');
+  });
+
+  if (!instant && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {threshold: 0.1});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+
+  window.KORO_DEMO = { setTheme, setGain: g => { gainStep = g; updateDial(); } };
+})();
+</script>
+</body>
+</html>
