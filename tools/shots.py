@@ -16,7 +16,7 @@ async def grab(b, url, path, w, h, scale=1, full=False):
     pg = await b.new_page(viewport={'width': w, 'height': h}, device_scale_factor=scale)
     await pg.goto(url, wait_until='networkidle')
     await pg.wait_for_timeout(4800)
-    await pg.screenshot(path=path, full_page=full)
+    await pg.screenshot(path=path, full_page=full, timeout=120000)
     await pg.close()
 
 
@@ -24,9 +24,13 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(args=ARGS)
         for n in PAGES:
-            await grab(b, f'{BASE}/{n}/', f'/tmp/{n}-cover.png', 1600, 1200)
-            await grab(b, f'{BASE}/{n}/?shot', f'/tmp/{n}-full.png', 1600, 1200, full=True)
-            await grab(b, f'{BASE}/{n}/', f'/tmp/{n}-mobile.png', 390, 844, scale=2)
+            try:
+                await grab(b, f'{BASE}/{n}/?shot', f'/tmp/{n}-cover.png', 1600, 1200)
+                await grab(b, f'{BASE}/{n}/?shot', f'/tmp/{n}-full.png', 1600, 1200, full=True)
+                await grab(b, f'{BASE}/{n}/?shot', f'/tmp/{n}-mobile.png', 390, 844, scale=2)
+            except Exception as e:  # one slow page should never stop the whole deploy
+                print('shot FAILED', n, repr(e)[:200])
+                continue
 
             c = Image.open(f'/tmp/{n}-cover.png').convert('RGB')
             c.resize((1440, 1080), Image.LANCZOS).save(f'{OUT}/{n}-1-cover.jpg', quality=82, optimize=True)
