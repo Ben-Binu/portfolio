@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alder House — Architectural Cabins &amp; Coastal Retreat, Big Sur</title>
+<meta name="description" content="Four off-grid charred-cedar and glass architectural residences nestled in the misty coastal redwoods of Big Sur, California.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23151615'/%3E%3Cpath d='M16 6L25 24H7L16 6Z' fill='none' stroke='%23F4F2EE' stroke-width='1.8'/%3E%3Cline x1='16' y1='13' x2='16' y2='24' stroke='%23B55B3A' stroke-width='1.8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --stone:#F4F2EE;
+  --stone-2:#EAE6DF;
+  --white:#FFFFFF;
+  --charcoal:#151615;
+  --pine:#1B2620;
+  --pine-2:#24332B;
+  --cedar:#B55B3A;
+  --cedar-dark:#99482A;
+  --ink:#181918;
+  --ink-2:#5A5C58;
+  --ink-3:#8A8B86;
+  --line:rgba(24,25,24,.11);
+  --line-dark:rgba(244,242,238,.13);
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--stone);color:var(--ink)}
+body{
+  font-family:var(--sans);
+  background:var(--stone);
+  color:var(--ink);
+  font-size:15.5px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+:focus-visible{outline:2px solid var(--cedar);outline-offset:3px;border-radius:4px}
+
+.wrap{max-width:1320px;margin:0 auto;padding:0 44px}
+section[id]{scroll-margin-top:86px}
+.mono{font-family:var(--mono)}
+
+/* 1. Minimalist 3-Column Centered Architectural Header */
+.nav-bar{
+  position:sticky;top:0;z-index:80;
+  background:rgba(244,242,238,.86);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:1320px;margin:0 auto;padding:0 44px;height:74px;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;
+}
+.nav-links{
+  display:flex;align-items:center;gap:28px;
+  font:500 12px/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--ink-2);
+}
+.nav-links a{transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-brand{
+  font:500 22px/1 var(--serif);letter-spacing:.18em;text-transform:uppercase;color:var(--ink);
+  display:inline-flex;align-items:center;gap:10px;
+}
+.nav-right{display:flex;align-items:center;justify-content:flex-end;gap:20px}
+.nav-coords{font:400 11px/1 var(--mono);color:var(--ink-3);letter-spacing:.06em}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:11px 20px;border-radius:999px;font-size:13px;font-weight:500;
+  transition:transform .28s var(--ease),background .25s ease,color .25s ease,border-color .25s ease;
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn-dark{background:var(--charcoal);color:var(--stone)}
+.btn-dark:hover{background:#2B2D2B}
+.btn-cedar{background:var(--cedar);color:#fff}
+.btn-cedar:hover{background:var(--cedar-dark)}
+.btn-line{border:1px solid rgba(24,25,24,.22);color:var(--ink)}
+.btn-line:hover{border-color:var(--ink);background:rgba(24,25,24,.04)}
+
+/* 2. Editorial Top Stage + Scroll-Expanding Architectural Frame Hero */
+.hero-stage{padding:56px 0 36px}
+.hero-top{
+  display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:end;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font:400 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);
+  margin-bottom:20px;
+}
+.hero-eyebrow::before{content:"";width:24px;height:1px;background:var(--cedar)}
+.hero-h1{
+  font:400 clamp(50px, 6.2vw, 88px)/0.96 var(--serif);
+  letter-spacing:-.025em;color:var(--ink);
+}
+.hero-h1 em{font-style:italic;color:var(--cedar)}
+.hero-side{padding-bottom:8px;display:flex;flex-direction:column;gap:22px}
+.hero-side p{font-size:15.5px;color:var(--ink-2);max-width:38ch}
+.hero-meta-row{
+  display:flex;gap:24px;padding-top:16px;border-top:1px solid var(--line);
+  font:400 11.5px/1.4 var(--mono);color:var(--ink-3);
+}
+.hero-meta-row strong{display:block;color:var(--ink);font-weight:500;margin-top:3px}
+
+/* Scroll-Expanding Cinematic Frame */
+.hero-media-outer{
+  padding:14px 0 0;
+  display:flex;justify-content:center;
+}
+.hero-frame{
+  position:relative;
+  width:min(1232px, calc(100% - 88px));
+  height:min(74vh, 650px);min-height:480px;
+  border-radius:22px;overflow:hidden;
+  background:#1E2220;
+  transition:width .18s linear,border-radius .18s linear;
+  will-change:width,border-radius;
+}
+.hero-frame img{
+  width:100%;height:100%;object-fit:cover;object-position:center 55%;
+  transform:scale(1.03);transition:transform 1.2s var(--ease);
+}
+.hero-frame-scrim{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(21,22,21,0) 56%,rgba(21,22,21,.58) 100%);
+}
+/* Floating Architectural Quick Availability Bar */
+.avail-bar{
+  position:absolute;left:28px;right:28px;bottom:24px;z-index:3;
+  background:rgba(244,242,238,.94);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,.65);
+  border-radius:16px;padding:12px 14px 12px 24px;
+  display:grid;grid-template-columns:1.3fr .9fr .9fr auto;gap:18px;align-items:center;
+  box-shadow:0 24px 50px -24px rgba(15,16,15,.5);
+}
+.ab-cell{border-right:1px solid var(--line);padding-right:16px}
+.ab-cell:last-of-type{border-right:none}
+.ab-label{display:block;font:400 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:5px}
+.ab-select{
+  width:100%;background:transparent;border:none;font-size:14px;font-weight:500;color:var(--ink);
+  cursor:pointer;outline:none;
+}
+
+/* 3. Hairline Architectural Spec Ribbon */
+.spec-ribbon{
+  margin-top:46px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.spec-grid{
+  display:grid;grid-template-columns:repeat(5,1fr);
+}
+.spec-item{
+  padding:24px 20px;border-right:1px solid var(--line);
+  display:flex;flex-direction:column;gap:5px;
+}
+.spec-item:last-child{border-right:none}
+.spec-k{font:400 10.5px/1 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3)}
+.spec-v{font:500 14px/1.3 var(--sans);color:var(--ink)}
+
+/* Shared Architectural Section Headers */
+.section{padding:116px 0}
+.sec-label{
+  display:inline-flex;align-items:center;gap:10px;
+  font:400 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);
+  margin-bottom:16px;
+}
+.sec-label span{color:var(--cedar)}
+.sec-h2{
+  font:400 clamp(38px, 4.4vw, 58px)/1.02 var(--serif);
+  letter-spacing:-.02em;color:var(--ink);
+}
+.sec-h2 em{font-style:italic;color:var(--cedar)}
+
+/* 4. Interactive Tabbed Residence Explorer */
+.res-grid{
+  display:grid;grid-template-columns:.88fr 1.12fr;gap:56px;align-items:start;margin-top:52px;
+}
+.res-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.res-tab{
+  text-align:left;padding:26px 4px;border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:46px 1fr auto;gap:16px;align-items:baseline;
+  transition:padding-left .35s var(--ease),background .25s ease;
+}
+.res-tab:hover{padding-left:10px}
+.res-tab-num{font:400 12px/1 var(--mono);color:var(--ink-3)}
+.res-tab-name{font:400 32px/1.05 var(--serif);color:var(--ink-2);transition:color .25s ease}
+.res-tab-sub{
+  grid-column:2 / 4;font-size:14px;color:var(--ink-2);
+  max-height:0;overflow:hidden;opacity:0;transition:max-height .4s var(--ease),opacity .35s ease,margin-top .35s ease;
+}
+.res-tab-rate{font:400 13px/1 var(--mono);color:var(--ink-3)}
+.res-tab.active .res-tab-num{color:var(--cedar)}
+.res-tab.active .res-tab-name{color:var(--ink)}
+.res-tab.active .res-tab-rate{color:var(--ink);font-weight:500}
+.res-tab.active .res-tab-sub{max-height:110px;opacity:1;margin-top:10px}
+
+.res-stage{display:flex;flex-direction:column;gap:20px}
+.res-photo-box{
+  position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:var(--stone-2);
+}
+.res-photo-box img{
+  width:100%;height:100%;object-fit:cover;
+  transition:opacity .45s ease,transform .9s var(--ease);
+}
+.res-photo-box.switching img{opacity:.25;transform:scale(1.03)}
+.res-meta-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  padding:20px 24px;border-radius:16px;background:var(--white);border:1px solid var(--line);
+}
+.res-specs{display:flex;gap:24px;flex-wrap:wrap}
+.res-spec-col span{display:block;font:400 10.5px/1 var(--mono);color:var(--ink-3);text-transform:uppercase}
+.res-spec-col strong{display:block;margin-top:5px;font-size:13.5px;font-weight:500;color:var(--ink)}
+
+/* 5. Deep Redwood Pine — Interactive Time-of-Day Atmosphere Dial */
+.atmo-band{
+  background:var(--pine);color:var(--stone);
+  padding:120px 0;position:relative;overflow:hidden;
+  transition:background .8s var(--ease);
+}
+.atmo-band[data-phase="noon"]{background:#242E27}
+.atmo-band[data-phase="dusk"]{background:#141A18}
+.atmo-grid{
+  display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center;
+}
+.atmo-band .sec-label{color:rgba(244,242,238,.6)}
+.atmo-band .sec-h2{color:var(--stone)}
+.atmo-band .sec-h2 em{color:#E09B78}
+.atmo-desc{margin-top:18px;font-size:16px;color:rgba(244,242,238,.78);max-width:44ch}
+
+.phase-tabs{
+  margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+}
+.phase-btn{
+  padding:14px 14px;border-radius:12px;text-align:left;
+  border:1px solid var(--line-dark);background:rgba(255,255,255,.03);
+  transition:all .3s var(--ease);
+}
+.phase-btn:hover{background:rgba(255,255,255,.07)}
+.phase-btn.active{background:rgba(244,242,238,.12);border-color:rgba(224,155,120,.7)}
+.phase-time{display:block;font:400 11px/1 var(--mono);color:#E09B78}
+.phase-name{display:block;margin-top:6px;font:500 13.5px/1.2 var(--sans);color:#fff}
+
+.atmo-notes{
+  margin-top:26px;padding-top:24px;border-top:1px solid var(--line-dark);
+  display:grid;grid-template-columns:1fr 1fr;gap:18px;
+}
+.atmo-note-k{font:400 10.5px/1 var(--mono);color:rgba(244,242,238,.55);text-transform:uppercase}
+.atmo-note-v{margin-top:6px;font-size:14.5px;color:#fff}
+
+.atmo-visual{
+  position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;
+  border:1px solid var(--line-dark);
+}
+.atmo-visual img{
+  width:100%;height:100%;object-fit:cover;
+  transition:filter .8s var(--ease),transform .9s var(--ease);
+}
+.atmo-band[data-phase="morning"] .atmo-visual img{filter:brightness(.98) saturate(.92) contrast(1.02)}
+.atmo-band[data-phase="noon"] .atmo-visual img{filter:brightness(1.05) sepia(.12) saturate(1.08)}
+.atmo-band[data-phase="dusk"] .atmo-visual img{filter:brightness(.76) contrast(1.12) saturate(.95) hue-rotate(-6deg)}
+.atmo-arc-hud{
+  position:absolute;left:22px;right:22px;bottom:20px;
+  background:rgba(20,26,24,.72);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:14px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+
+/* 6. Asymmetric Architectural Bento Experience Grid */
+.exp-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap;
+  margin-bottom:48px;
+}
+.bento-arch{
+  display:grid;grid-template-columns:repeat(12,1fr);gap:22px;
+}
+.b-card{
+  border-radius:20px;overflow:hidden;position:relative;
+  background:var(--white);border:1px solid var(--line);
+}
+.b-photo{min-height:460px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;border:none}
+.b-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.b-photo:hover img{transform:scale(1.04)}
+.b-photo::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(21,22,21,0) 40%,rgba(21,22,21,.78) 100%);
+}
+.b-photo-body{position:relative;z-index:2;padding:30px}
+.b-photo-body h3{font:400 32px/1.05 var(--serif);color:#fff;margin-top:8px}
+.b-photo-body p{margin-top:8px;font-size:14px;color:rgba(255,255,255,.84);max-width:42ch}
+.col-7{grid-column:span 7}
+.col-5{grid-column:span 5}
+.col-6{grid-column:span 6}
+.b-editorial{
+  padding:32px;display:flex;flex-direction:column;justify-content:space-between;min-height:280px;
+}
+.b-editorial h3{font:400 30px/1.1 var(--serif);margin-top:10px}
+.b-editorial p{margin-top:10px;font-size:14.5px;color:var(--ink-2)}
+
+/* 7. Minimalist Hairline Press Strip */
+.press-band{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:var(--stone-2);
+}
+.press-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.press-col{
+  padding:54px 36px;border-right:1px solid var(--line);
+  display:flex;flex-direction:column;justify-content:space-between;gap:24px;
+}
+.press-col:last-child{border-right:none}
+.press-quote{font:400 25px/1.28 var(--serif);color:var(--ink)}
+.press-src{font:400 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+
+/* 8. Interactive Stay Estimator & Folio Reservation */
+.book-grid{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:46px;align-items:start;margin-top:46px;
+}
+.builder-box{
+  background:var(--white);border:1px solid var(--line);border-radius:22px;padding:34px;
+  display:grid;gap:28px;
+}
+.b-lbl{display:block;font:400 11px/1 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);margin-bottom:12px}
+.cabin-pills{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.c-pill{
+  padding:14px 12px;border-radius:12px;border:1px solid var(--line);text-align:left;
+  transition:all .2s ease;
+}
+.c-pill.active,.c-pill:hover{border-color:var(--charcoal);background:var(--stone)}
+.c-pill strong{display:block;font-size:13.5px;font-weight:600}
+.c-pill span{font:400 11.5px/1 var(--mono);color:var(--ink-2)}
+
+.nights-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.nights-head strong{font:400 28px/1 var(--serif)}
+input[type="range"]{
+  width:100%;appearance:none;height:3px;background:rgba(24,25,24,.18);border-radius:99px;outline:none;cursor:pointer;
+}
+input[type="range"]::-webkit-slider-thumb{
+  appearance:none;width:18px;height:18px;border-radius:50%;background:var(--charcoal);
+  border:3px solid var(--stone);box-shadow:0 2px 10px rgba(0,0,0,.22);
+}
+
+.addon-list{display:grid;gap:10px}
+.addon-row{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:14px 16px;border-radius:12px;border:1px solid var(--line);cursor:pointer;
+  transition:border-color .2s,background .2s;
+}
+.addon-row.on{border-color:var(--cedar);background:rgba(181,91,58,.06)}
+.addon-title{font-size:14px;font-weight:500}
+.addon-price{font:400 12.5px/1 var(--mono);color:var(--ink-2)}
+
+/* Folio Receipt Card */
+.folio{
+  background:var(--charcoal);color:var(--stone);border-radius:22px;padding:34px;
+  position:sticky;top:100px;
+}
+.folio-top{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:18px;border-bottom:1px solid var(--line-dark)}
+.folio-title{font:400 28px/1 var(--serif)}
+.folio-lines{margin:20px 0;display:grid;gap:12px;font-size:14px;color:rgba(244,242,238,.8)}
+.folio-line{display:flex;justify-content:space-between}
+.folio-total{
+  padding-top:18px;border-top:1px solid var(--line-dark);
+  display:flex;justify-content:space-between;align-items:baseline;
+}
+.folio-total strong{font:400 38px/1 var(--serif);color:#fff}
+.folio-form{margin-top:22px;display:grid;gap:12px}
+.folio-input{
+  width:100%;padding:12px 14px;border-radius:10px;
+  background:rgba(255,255,255,.07);border:1px solid var(--line-dark);color:#fff;font-size:14px;
+}
+.folio-input::placeholder{color:rgba(244,242,238,.45)}
+.folio-input:focus{outline:none;border-color:#E09B78}
+.folio-ok{
+  display:none;margin-top:12px;padding:14px;border-radius:10px;
+  background:rgba(181,91,58,.2);border:1px solid rgba(224,155,120,.5);
+  font-size:13.5px;color:#F8DDD0;
+}
+.folio-ok.show{display:block}
+
+/* 9. Minimalist Charcoal Architectural Footer + Monumental Wordmark */
+.site-footer{
+  background:#121312;color:var(--stone);padding:84px 0 36px;overflow:hidden;
+}
+.foot-cols{
+  display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:36px;padding-bottom:64px;
+  border-bottom:1px solid var(--line-dark);
+}
+.foot-h{font:400 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(244,242,238,.48);margin-bottom:16px}
+.foot-list{list-style:none;display:grid;gap:9px;font-size:14px;color:rgba(244,242,238,.82)}
+.foot-list a:hover{color:#E09B78}
+.monument{
+  margin-top:38px;text-align:center;
+  font:400 clamp(46px, 10.4vw, 150px)/0.88 var(--serif);
+  letter-spacing:.08em;color:rgba(244,242,238,.12);user-select:none;
+  white-space:nowrap;
+}
+.foot-bottom{
+  margin-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  font:400 12px/1 var(--mono);color:rgba(244,242,238,.48);
+}
+
+/* Reveals */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+body.instant .reveal{opacity:1;transform:none;transition:none}
+
+@media (max-width:1040px){
+  .hero-top,.res-grid,.atmo-grid,.book-grid,.press-grid,.foot-cols{grid-template-columns:1fr}
+  .col-7,.col-5,.col-6{grid-column:span 12}
+  .spec-grid{grid-template-columns:repeat(2,1fr)}
+  .avail-bar{grid-template-columns:1fr 1fr;gap:12px}
+  .ab-cell{border-right:none;padding-right:0}
+  .press-col{border-right:none;border-bottom:1px solid var(--line)}
+  .nav-links,.nav-coords{display:none}
+  .nav-inner{grid-template-columns:auto 1fr}
+}
+@media (max-width:680px){
+  .wrap,.nav-inner{padding-left:20px;padding-right:20px}
+  .hero-frame{width:calc(100% - 24px);border-radius:16px}
+  .avail-bar{grid-template-columns:1fr;left:14px;right:14px;bottom:14px}
+  .cabin-pills,.phase-tabs{grid-template-columns:1fr}
+  .section{padding:76px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="nav-bar">
+  <div class="nav-inner">
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#residences">Residences</a>
+      <a href="#atmosphere">Atmosphere</a>
+      <a href="#experiences">Experiences</a>
+    </nav>
+    <a class="nav-brand" href="#">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3L21 20H3L12 3Z"/><line x1="12" y1="10" x2="12" y2="20" stroke="#B55B3A"/></svg>
+      Alder House
+    </a>
+    <div class="nav-right">
+      <span class="nav-coords">36°16′N · BIG SUR</span>
+      <a class="btn btn-dark" href="#reserve">Reserve a Stay</a>
+    </div>
+  </div>
+</header>
+
+<!-- 1. EDITORIAL ARCHITECTURAL HERO + SCROLL-EXPANDING FRAME -->
+<section class="hero-stage">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <div class="hero-eyebrow">BIG SUR, CALIFORNIA &middot; FOUR PRIVATE RESIDENCES</div>
+        <h1 class="hero-h1">Quiet architecture for <em>unhurried</em> weekends.</h1>
+      </div>
+      <div class="hero-side">
+        <p>Four off-grid charred-cedar and glass pavilions perched along a private coastal redwood ridge. Built for morning fog, wood-fired warmth, and uninterrupted stillness.</p>
+        <div class="hero-meta-row">
+          <div>ELEVATION<strong>640 FT</strong></div>
+          <div>SEASONAL RATE<strong>FROM $490 / NT</strong></div>
+          <div>CHECK-IN<strong>PRIVATE KEYLESS</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-media-outer">
+    <div class="hero-frame" id="heroFrame">
+      <img src="img/hero-cabin.jpg" alt="Minimalist charred cedar and glass architectural cabin nestled in misty coastal redwoods">
+      <div class="hero-frame-scrim"></div>
+      <div class="avail-bar">
+        <div class="ab-cell">
+          <label class="ab-label" for="qCabin">Residence</label>
+          <select class="ab-select" id="qCabin">
+            <option value="ridge">01 · The Ridge Pavilion ($540/nt)</option>
+            <option value="bath">02 · The Travertine Bath House ($620/nt)</option>
+            <option value="courtyard">03 · The Cedar Courtyard ($490/nt)</option>
+          </select>
+        </div>
+        <div class="ab-cell">
+          <label class="ab-label" for="qNights">Duration</label>
+          <select class="ab-select" id="qNights">
+            <option value="2">2 Nights · Weekend</option>
+            <option value="3" selected>3 Nights · Long Stay</option>
+            <option value="5">5 Nights · Sabbatical</option>
+          </select>
+        </div>
+        <div class="ab-cell">
+          <label class="ab-label" for="qSeason">Window</label>
+          <select class="ab-select" id="qSeason">
+            <option>Jan 16 – Jan 19</option>
+            <option>Jan 23 – Jan 26</option>
+            <option>Feb 06 – Feb 09</option>
+          </select>
+        </div>
+        <button class="btn btn-dark" type="button" id="quickCheckBtn">Check Rates</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="spec-ribbon">
+    <div class="wrap spec-grid">
+      <div class="spec-item"><span class="spec-k">01 · Architecture</span><span class="spec-v">Charred cedar &amp; oak</span></div>
+      <div class="spec-item"><span class="spec-k">02 · Thermal</span><span class="spec-v">Cedar sauna &amp; cold plunge</span></div>
+      <div class="spec-item"><span class="spec-k">03 · Footprint</span><span class="spec-v">100% solar off-grid</span></div>
+      <div class="spec-item"><span class="spec-k">04 · Grounds</span><span class="spec-v">42 private coastal acres</span></div>
+      <div class="spec-item"><span class="spec-k">05 · Provisions</span><span class="spec-v">Local sourdough &amp; roast</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. INTERACTIVE TABBED RESIDENCE EXPLORER -->
+<section class="section" id="residences">
+  <div class="wrap">
+    <div class="reveal" style="max-width:660px">
+      <div class="sec-label"><span>01</span> / THE RESIDENCES</div>
+      <h2 class="sec-h2">Three distinct vantage points across the <em>coastal ridge.</em></h2>
+    </div>
+
+    <div class="res-grid">
+      <div class="res-list reveal" role="tablist">
+        <button class="res-tab active" type="button" data-res="ridge" role="tab" aria-selected="true">
+          <span class="res-tab-num">01</span>
+          <span class="res-tab-name">The Ridge Pavilion</span>
+          <span class="res-tab-rate">$540 / nt</span>
+          <span class="res-tab-sub">Cantilevered over second-growth redwoods with 24 feet of frameless glass, matte black hearth fireplace, and an east-facing cedar deck built for sunrise fog.</span>
+        </button>
+
+        <button class="res-tab" type="button" data-res="bath" role="tab" aria-selected="false">
+          <span class="res-tab-num">02</span>
+          <span class="res-tab-name">The Travertine Bath House</span>
+          <span class="res-tab-rate">$620 / nt</span>
+          <span class="res-tab-sub">Anchored by a hand-carved monolithic travertine soaking tub framed against misty hillside pines, heated limestone floors, and a quiet reading alcove.</span>
+        </button>
+
+        <button class="res-tab" type="button" data-res="courtyard" role="tab" aria-selected="false">
+          <span class="res-tab-num">03</span>
+          <span class="res-tab-name">The Cedar Courtyard</span>
+          <span class="res-tab-rate">$490 / nt</span>
+          <span class="res-tab-sub">Our most sheltered studio cabin — wrapped around a walled gravel garden with outdoor fire pit, custom oak desk, and direct access to the coastal canyon trail.</span>
+        </button>
+      </div>
+
+      <div class="res-stage reveal">
+        <div class="res-photo-box" id="resPhotoBox">
+          <img id="resImg" src="img/cabin-ridge.jpg" alt="The Ridge Pavilion minimalist interior overlooking foggy pines">
+        </div>
+        <div class="res-meta-bar">
+          <div class="res-specs">
+            <div class="res-spec-col"><span>Area</span><strong id="resArea">920 sq ft</strong></div>
+            <div class="res-spec-col"><span>Materials</span><strong id="resMat">Pale Oak · Travertine · Linen</strong></div>
+            <div class="res-spec-col"><span>Sleeps</span><strong id="resSleeps">2 Guests</strong></div>
+          </div>
+          <button class="btn btn-cedar" type="button" id="resSelectBtn">Reserve This Residence</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. INTERACTIVE DAY-TO-DUSK ATMOSPHERE SECTION -->
+<section class="atmo-band" id="atmosphere" data-phase="morning">
+  <div class="wrap atmo-grid">
+    <div class="reveal">
+      <div class="sec-label"><span>02</span> / LIGHT &amp; RHYTHM</div>
+      <h2 class="sec-h2">Designed around the way coastal light moves through <em>timber.</em></h2>
+      <p class="atmo-desc" id="atmoDesc">At dawn, marine fog curls quietly past the floor-to-ceiling glass while freshly roasted single-origin coffee warms the pale oak counter.</p>
+
+      <div class="phase-tabs" role="tablist">
+        <button class="phase-btn active" type="button" data-phase="morning">
+          <span class="phase-time">07:00 AM</span>
+          <span class="phase-name">Morning Mist</span>
+        </button>
+        <button class="phase-btn" type="button" data-phase="noon">
+          <span class="phase-time">03:00 PM</span>
+          <span class="phase-name">Golden Timber</span>
+        </button>
+        <button class="phase-btn" type="button" data-phase="dusk">
+          <span class="phase-time">09:00 PM</span>
+          <span class="phase-name">Hearth Dusk</span>
+        </button>
+      </div>
+
+      <div class="atmo-notes">
+        <div>
+          <div class="atmo-note-k">Ambient Conditions</div>
+          <div class="atmo-note-v" id="atmoCond">54°F &middot; Pacific Marine Fog</div>
+        </div>
+        <div>
+          <div class="atmo-note-k">Curated Ritual</div>
+          <div class="atmo-note-v" id="atmoRitual">Pour-over bar &amp; silent ridge walk</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="atmo-visual reveal">
+      <img id="atmoImg" src="img/hero-cabin.jpg" alt="Alder House architectural pavilion shifting across morning, afternoon, and dusk light">
+      <div class="atmo-arc-hud">
+        <div>
+          <div class="mono" style="font-size:10.5px;color:#E09B78;letter-spacing:.1em" id="hudPhase">PHASE 01 &middot; DAWN</div>
+          <div style="font-size:13.5px;color:#fff;margin-top:3px" id="hudLabel">East-facing glass captures soft diffused fog</div>
+        </div>
+        <svg width="110" height="44" viewBox="0 0 110 44" fill="none" aria-hidden="true">
+          <path d="M 8 38 Q 55 -4 102 38" stroke="rgba(244,242,238,0.28)" stroke-width="1.2" stroke-dasharray="3 4"/>
+          <circle id="sunOrb" cx="22" cy="26" r="5.5" fill="#E09B78"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. ASYMMETRIC ARCHITECTURAL BENTO EXPERIENCES -->
+<section class="section" id="experiences">
+  <div class="wrap">
+    <div class="exp-head reveal">
+      <div>
+        <div class="sec-label"><span>03</span> / ON THE GROUNDS</div>
+        <h2 class="sec-h2">Restorative rituals, never an <em>itinerary.</em></h2>
+      </div>
+      <a class="btn btn-line" href="#reserve">Customize Your Stay</a>
+    </div>
+
+    <div class="bento-arch">
+      <article class="b-card b-photo col-7 reveal">
+        <img src="img/exp-sauna.jpg" alt="Wood-fired architectural cedar sauna overlooking misty forest">
+        <div class="b-photo-body">
+          <span class="mono" style="font-size:11px;letter-spacing:.12em;color:#E09B78">THERMAL SANCTUARY</span>
+          <h3>Wood-Fired Cedar Sauna &amp; Cold Plunge</h3>
+          <p>Reserved exclusively for one cabin at a time. Hand-split oak firewood, wild eucalyptus steam, and a spring-fed cedar plunge looking down the valley.</p>
+        </div>
+      </article>
+
+      <article class="b-card b-photo col-5 reveal">
+        <img src="img/exp-hearth.jpg" alt="Minimalist timber dining table with handmade ceramic bowls and pour-over coffee in warm sunlight">
+        <div class="b-photo-body">
+          <span class="mono" style="font-size:11px;letter-spacing:.12em;color:#E09B78">PROVISIONS &amp; HEARTH</span>
+          <h3>Seasonal Coastal Table</h3>
+          <p>Each cabin arrives stocked with hearth-baked sourdough, cultured butter, and small-lot beans — with private fire-cooked dinners available by request.</p>
+        </div>
+      </article>
+
+      <article class="b-card b-editorial col-6 reveal">
+        <div>
+          <span class="mono" style="font-size:11px;letter-spacing:.12em;color:var(--cedar)">42 PRIVATE ACRES</span>
+          <h3>Mapped Coastal Ridge Trails</h3>
+          <p>Step directly from your courtyard onto three miles of maintained coastal pine singletrack descending toward secluded ocean bluffs.</p>
+        </div>
+        <svg viewBox="0 0 420 84" width="100%" height="84" fill="none" style="margin-top:20px" aria-hidden="true">
+          <path d="M0 72 C75 40, 145 76, 220 38 C295 2, 355 48, 420 18" stroke="#B55B3A" stroke-width="1.4"/>
+          <path d="M0 80 C85 56, 155 82, 235 54 C315 26, 365 62, 420 38" stroke="rgba(24,25,24,.18)" stroke-width="1"/>
+          <path d="M0 56 C65 24, 145 58, 210 20 C275 -8, 345 30, 420 6" stroke="rgba(24,25,24,.12)" stroke-width="1"/>
+        </svg>
+      </article>
+
+      <article class="b-card b-editorial col-6 reveal" style="background:var(--stone-2)">
+        <div>
+          <span class="mono" style="font-size:11px;letter-spacing:.12em;color:var(--cedar)">ANALOG LISTENING</span>
+          <h3>Vinyl Library &amp; Zero Screens</h3>
+          <p>No televisions, no notifications. Every pavilion includes a hand-tuned turntable, sixty curated ambient &amp; jazz pressings, and monographs on coastal architecture.</p>
+        </div>
+        <div class="mono" style="font-size:12px;color:var(--ink-2);padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between">
+          <span>STARLINK AVAILABLE ON REQUEST</span>
+          <span>QUIET HOURS ALL DAY</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. EDITORIAL PRESS & GUEST IMPRESSIONS -->
+<section class="press-band">
+  <div class="wrap press-grid">
+    <div class="press-col reveal">
+      <p class="press-quote">"A quiet study in charred cedar, honed travertine, and knowing exactly when to let the fog do the talking."</p>
+      <span class="press-src">NORTHERN ARCHITECTURE QUARTERLY</span>
+    </div>
+    <div class="press-col reveal">
+      <p class="press-quote">"The rarest luxury left on the California coast: four days of wood-fired heat, warm stone, and uninterrupted silence."</p>
+      <span class="press-src">CLAIRE &amp; HENRIK · SAN FRANCISCO</span>
+    </div>
+    <div class="press-col reveal">
+      <p class="press-quote">"Every joint, linen drape, and morning shadow feels considered — like staying inside a monograph brought to life."</p>
+      <span class="press-src">SOLSTICE DESIGN JOURNAL</span>
+    </div>
+  </div>
+</section>
+
+<!-- 6. INTERACTIVE STAY ESTIMATOR & FOLIO RESERVATION -->
+<section class="section" id="reserve">
+  <div class="wrap">
+    <div class="reveal" style="max-width:620px">
+      <div class="sec-label"><span>04</span> / PLAN YOUR STAY</div>
+      <h2 class="sec-h2">Transparent rates, zero hidden <em>resort fees.</em></h2>
+    </div>
+
+    <div class="book-grid">
+      <div class="builder-box reveal">
+        <div>
+          <span class="b-lbl">1. Select Residence</span>
+          <div class="cabin-pills" id="cabinPills">
+            <button class="c-pill active" type="button" data-cid="ridge" data-rate="540" data-name="The Ridge Pavilion">
+              <strong>Ridge Pavilion</strong>
+              <span>$540 / night</span>
+            </button>
+            <button class="c-pill" type="button" data-cid="bath" data-rate="620" data-name="The Travertine Bath House">
+              <strong>Travertine Bath</strong>
+              <span>$620 / night</span>
+            </button>
+            <button class="c-pill" type="button" data-cid="courtyard" data-rate="490" data-name="The Cedar Courtyard">
+              <strong>Cedar Courtyard</strong>
+              <span>$490 / night</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="nights-head">
+            <span class="b-lbl" style="margin-bottom:0">2. Length of Stay</span>
+            <strong id="nightsReadout">3 Nights</strong>
+          </div>
+          <input type="range" id="nightsSlider" min="2" max="7" step="1" value="3" aria-label="Number of nights">
+          <div class="mono" style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink-3);margin-top:8px">
+            <span>2 NT MIN</span><span>4+ NT SAVE 10%</span><span>7 NT MAX</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="b-lbl">3. Optional On-Property Rituals</span>
+          <div class="addon-list" id="addonList">
+            <button class="addon-row on" type="button" data-addon="sauna" data-cost="110" data-label="Private Cedar Sauna &amp; Plunge">
+              <span class="addon-title">Private Wood-Fired Sauna &amp; Cold Plunge Session</span>
+              <span class="addon-price">+$110</span>
+            </button>
+            <button class="addon-row" type="button" data-addon="chef" data-cost="185" data-label="In-Cabin Hearth Dinner for Two">
+              <span class="addon-title">In-Cabin Seasonal Hearth Dinner for Two</span>
+              <span class="addon-price">+$185</span>
+            </button>
+            <button class="addon-row on" type="button" data-addon="provisions" data-cost="0" data-label="Morning Sourdough &amp; Roast Basket">
+              <span class="addon-title">Morning Sourdough &amp; Single-Origin Roast Basket</span>
+              <span class="addon-price">Included</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="folio reveal">
+        <div class="folio-top">
+          <span class="folio-title" id="fCabinName">The Ridge Pavilion</span>
+          <span class="mono" style="font-size:11.5px;color:#E09B78">DIRECT BOOKING</span>
+        </div>
+        <div class="folio-lines" id="folioLines"></div>
+        <div class="folio-total">
+          <span class="mono" style="font-size:11.5px;color:rgba(244,242,238,.6)">ESTIMATED TOTAL</span>
+          <strong id="folioTotal">$1,730</strong>
+        </div>
+        <form class="folio-form" id="folioForm">
+          <input class="folio-input" id="guestEmail" type="email" placeholder="your@email.com" required>
+          <button class="btn btn-cedar" type="submit" style="width:100%;padding:14px">Request Direct Reservation</button>
+          <div class="folio-ok" id="folioOk"></div>
+        </form>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 7. MINIMALIST ARCHITECTURAL FOOTER + MONUMENTAL WORDMARK -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div>
+        <div class="foot-h">Location</div>
+        <p style="font-size:14.5px;color:rgba(244,242,238,.78);max-width:28ch">Coast Ridge Road, Big Sur, CA 93920<br><span class="mono" style="font-size:12px;color:#E09B78">36.2704° N, 121.8081° W</span></p>
+      </div>
+      <div>
+        <div class="foot-h">Residences</div>
+        <ul class="foot-list">
+          <li><a href="#residences">The Ridge Pavilion</a></li>
+          <li><a href="#residences">Travertine Bath House</a></li>
+          <li><a href="#residences">The Cedar Courtyard</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="foot-h">Sanctuary</div>
+        <ul class="foot-list">
+          <li><a href="#atmosphere">Light &amp; Rhythm</a></li>
+          <li><a href="#experiences">Cedar Sauna &amp; Plunge</a></li>
+          <li><a href="#reserve">Direct Rates</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="foot-h">Private Dispatch</div>
+        <p style="font-size:13.5px;color:rgba(244,242,238,.66)">Seasonal release dates sent four times a year to guests on our list.</p>
+      </div>
+    </div>
+
+    <div class="monument" aria-hidden="true">ALDER HOUSE</div>
+
+    <div class="foot-bottom">
+      <span>&copy; 2026 ALDER HOUSE BIG SUR</span>
+      <span>CONCEPT HOSPITALITY BRAND &amp; WEBSITE BY <a href="https://contra.com/ben_binu_2qnpqyfo" style="color:#E09B78;text-decoration:underline">BEN BINU</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const qs = new URLSearchParams(location.search);
+  const instant = qs.has('shot') || qs.has('video');
+  if (instant) document.body.classList.add('instant');
+
+  // 1. Scroll-Expanding Hero Architectural Frame
+  const heroFrame = document.getElementById('heroFrame');
+  function updateHeroScale(){
+    if (window.innerWidth < 760) return;
+    const p = Math.max(0, Math.min(1, window.scrollY / 360));
+    const margin = Math.round(88 * (1 - p));
+    const rad = Math.round(22 * (1 - p));
+    heroFrame.style.width = margin === 0 ? '100%' : `min(1320px, calc(100% - ${margin}px))`;
+    heroFrame.style.borderRadius = `${rad}px`;
+  }
+  window.addEventListener('scroll', updateHeroScale, {passive:true});
+
+  // 2. Interactive Tabbed Residence Switcher
+  const RESIDENCES = {
+    ridge: {
+      img: 'img/cabin-ridge.jpg',
+      alt: 'The Ridge Pavilion minimalist interior overlooking foggy pines',
+      area: '920 sq ft',
+      mat: 'Pale Oak · Travertine · Linen',
+      sleeps: '2 Guests'
+    },
+    bath: {
+      img: 'img/cabin-bath.jpg',
+      alt: 'Monolithic travertine soaking tub framed by misty pines',
+      area: '1,140 sq ft',
+      mat: 'Honed Travertine · Cedar · Wool',
+      sleeps: '2 Guests'
+    },
+    courtyard: {
+      img: 'img/hero-cabin.jpg',
+      alt: 'Charred cedar courtyard pavilion among coastal redwoods',
+      area: '840 sq ft',
+      mat: 'Charred Cedar · Gravel · Oak',
+      sleeps: '2 Guests'
+    }
+  };
+  let activeRes = 'ridge';
+  const resBox = document.getElementById('resPhotoBox');
+  const resImg = document.getElementById('resImg');
+
+  function setResidence(key){
+    activeRes = key;
+    const d = RESIDENCES[key];
+    document.querySelectorAll('.res-tab').forEach(b => {
+      const on = b.dataset.res === key;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    resBox.classList.add('switching');
+    setTimeout(() => {
+      resImg.src = d.img;
+      resImg.alt = d.alt;
+      document.getElementById('resArea').textContent = d.area;
+      document.getElementById('resMat').textContent = d.mat;
+      document.getElementById('resSleeps').textContent = d.sleeps;
+      resBox.classList.remove('switching');
+    }, 150);
+  }
+  document.querySelectorAll('.res-tab').forEach(b => b.addEventListener('click', () => setResidence(b.dataset.res)));
+  document.getElementById('resSelectBtn').addEventListener('click', () => {
+    selectCabinPill(activeRes);
+    document.getElementById('reserve').scrollIntoView({behavior:'smooth'});
+  });
+
+  // 3. Interactive Day-to-Dusk Atmosphere Dial
+  const PHASES = {
+    morning: {
+      desc: 'At dawn, marine fog curls quietly past the floor-to-ceiling glass while freshly roasted single-origin coffee warms the pale oak counter.',
+      cond: '54°F · Pacific Marine Fog',
+      ritual: 'Pour-over bar & silent ridge walk',
+      hudPhase: 'PHASE 01 · DAWN',
+      hudLabel: 'East-facing glass captures soft diffused fog',
+      orb: [22, 26]
+    },
+    noon: {
+      desc: 'By mid-afternoon, coastal fog lifts to reveal golden redwood shafts across travertine stone — ideal for a wood-fired cedar sauna and cold plunge.',
+      cond: '68°F · Amber Redwood Sun',
+      ritual: 'Wood-fired sauna & valley plunge',
+      hudPhase: 'PHASE 02 · GOLDEN HOUR',
+      hudLabel: 'Warm shafts trace across pale oak timber',
+      orb: [55, 17]
+    },
+    dusk: {
+      desc: 'After sunset, the exterior disappears into dark cypress silhouettes while the matte black wood stove and analog turntable hold the room in amber glow.',
+      cond: '51°F · Clear Coastal Stars',
+      ritual: 'Wood hearth, vinyl & stargazing',
+      hudPhase: 'PHASE 03 · HEARTH DUSK',
+      hudLabel: 'Interior hearth glow against zero light pollution',
+      orb: [88, 26]
+    }
+  };
+  const atmoBand = document.getElementById('atmosphere');
+  const sunOrb = document.getElementById('sunOrb');
+  function setPhase(key){
+    const d = PHASES[key];
+    atmoBand.setAttribute('data-phase', key);
+    document.querySelectorAll('.phase-btn').forEach(b => b.classList.toggle('active', b.dataset.phase === key));
+    document.getElementById('atmoDesc').textContent = d.desc;
+    document.getElementById('atmoCond').textContent = d.cond;
+    document.getElementById('atmoRitual').textContent = d.ritual;
+    document.getElementById('hudPhase').textContent = d.hudPhase;
+    document.getElementById('hudLabel').textContent = d.hudLabel;
+    sunOrb.setAttribute('cx', d.orb[0]);
+    sunOrb.setAttribute('cy', d.orb[1]);
+  }
+  document.querySelectorAll('.phase-btn').forEach(b => b.addEventListener('click', () => setPhase(b.dataset.phase)));
+
+  // 4. Interactive Stay Estimator & Folio Calculator
+  let stayCabin = { id:'ridge', name:'The Ridge Pavilion', rate:540 };
+  const nightsSlider = document.getElementById('nightsSlider');
+
+  function selectCabinPill(cid){
+    const btn = document.querySelector(`.c-pill[data-cid="${cid}"]`);
+    if (!btn) return;
+    document.querySelectorAll('.c-pill').forEach(x => x.classList.toggle('active', x === btn));
+    stayCabin = { id: cid, name: btn.dataset.name, rate: Number(btn.dataset.rate) };
+    renderFolio();
+  }
+  document.querySelectorAll('.c-pill').forEach(b => b.addEventListener('click', () => selectCabinPill(b.dataset.cid)));
+  nightsSlider.addEventListener('input', renderFolio);
+  document.querySelectorAll('.addon-row').forEach(row => {
+    row.addEventListener('click', () => { row.classList.toggle('on'); renderFolio(); });
+  });
+
+  function renderFolio(){
+    const nights = Number(nightsSlider.value);
+    document.getElementById('nightsReadout').textContent = `${nights} Nights`;
+    document.getElementById('fCabinName').textContent = stayCabin.name;
+
+    const base = stayCabin.rate * nights;
+    const disc = nights >= 4 ? Math.round(base * 0.1) : 0;
+    let total = base - disc;
+    const lines = [`<div class="folio-line"><span>$${stayCabin.rate} × ${nights} nights</span><span class="mono">$${base.toLocaleString()}</span></div>`];
+    if (disc > 0) {
+      lines.push(`<div class="folio-line" style="color:#E09B78"><span>Extended stay savings (10%)</span><span class="mono">−$${disc.toLocaleString()}</span></div>`);
+    }
+    document.querySelectorAll('.addon-row.on').forEach(row => {
+      const c = Number(row.dataset.cost);
+      total += c;
+      lines.push(`<div class="folio-line"><span>${row.dataset.label}</span><span class="mono">${c === 0 ? 'Included' : '+$' + c}</span></div>`);
+    });
+    document.getElementById('folioLines').innerHTML = lines.join('');
+    document.getElementById('folioTotal').textContent = '$' + total.toLocaleString();
+  }
+  renderFolio();
+
+  // Quick bar sync
+  document.getElementById('quickCheckBtn').addEventListener('click', () => {
+    selectCabinPill(document.getElementById('qCabin').value);
+    nightsSlider.value = document.getElementById('qNights').value;
+    renderFolio();
+    document.getElementById('reserve').scrollIntoView({behavior:'smooth'});
+  });
+
+  document.getElementById('folioForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const em = document.getElementById('guestEmail').value.trim() || 'guest@example.com';
+    const ok = document.getElementById('folioOk');
+    ok.innerHTML = `<strong>Hold received for ${stayCabin.name}.</strong> Direct confirmation and ridge arrival notes sent to <span class="mono">${em}</span>.`;
+    ok.classList.add('show');
+  });
+
+  // 5. Scroll Reveals
+  if (!instant && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {threshold: 0.1});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+
+  window.ALDER_DEMO = { setResidence, setPhase, selectCabinPill };
+})();
+</script>
+</body>
+</html>
