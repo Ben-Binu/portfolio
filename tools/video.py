@@ -29,13 +29,14 @@ DEMOS = {
     'halden': [('[data-c="clay"]', 1.6), ('[data-m="nylon"]', 1.4), ('[data-c="ink"]', 1.6), ('[data-s="24"]', 1.6), ('#add', 2.6)],
     'brisk': [('[data-r="7"]', 2.2), ('[data-r="365"]', 2.4), ('#compare', 1.6), ('#compare', 1.6), ('[data-r="30"]', 2.2)],
     'lull': [],
+    'cobble': [('#mBefore', 1.8), ('#mAfter', 1.8), ('#mSplit', 1.6), ('[data-chg="prices"]', 2.4), ('[data-svc="full"]', 1.2), ('#req', 2.0), ('[data-chg="phone"]', 2.8)],
     'nightjar': [('#next', 2.2), ('#next', 2.2), ('.row[data-st="0"]', 2.4), ('.row[data-st="4"]', 2.6), ('#pick button[data-k="1"]', 1.6), ('#dl', 2.2)],
     'noda': [('[data-b="tonkotsu"]', 1.6), ('[data-t-btn="nori"]', 1.6), ('[data-t-btn="corn"]', 1.6), ('[data-t-btn="menma"]', 1.6), ('#orderBtn', 2.4)],
     'fold': [('.ex[data-i="2"]', 4.5), ('.ex[data-i="1"]', 4.0), ('.tab[data-style="product"]', 1.5), ('.tab[data-style="loud"]', 1.5)],
 }
-HOLDS = {'nightjar': 3.0, 'noda': 2.5, 'lull': 6.0, 'brisk': 3.0, 'halden': 2.0, 'sundial': 2.5, 'ferry': 2.5, 'loop': 9.0, 'hollis': 6.5, 'fold': 3.5, 'nook': 3.0}  # seconds to watch the hero before scrolling
+HOLDS = {'cobble': 2.5, 'nightjar': 3.0, 'noda': 2.5, 'lull': 6.0, 'brisk': 3.0, 'halden': 2.0, 'sundial': 2.5, 'ferry': 2.5, 'loop': 9.0, 'hollis': 6.5, 'fold': 3.5, 'nook': 3.0}  # seconds to watch the hero before scrolling
 TOPZ = {'brisk'}  # pages whose demo controls sit at the very top
-ZONE = {'nightjar': 0.97, 'noda': 0.97, 'brisk': 0.97, 'halden': 0.97, 'sundial': 0.97, 'ferry': 0.97, 'fold': 0.97, 'nook': 0.97}  # click as soon as the element is this far down the screen
+ZONE = {'cobble': 0.97, 'nightjar': 0.97, 'noda': 0.97, 'brisk': 0.97, 'halden': 0.97, 'sundial': 0.97, 'ferry': 0.97, 'fold': 0.97, 'nook': 0.97}  # click as soon as the element is this far down the screen
 # timed pages (the showreel): fixed size, frame rate and length, no scrolling
 REELS = {'reel': {'size': (1280, 720), 'fps': 30, 'crf': 21}}
 os.makedirs(OUT, exist_ok=True)
