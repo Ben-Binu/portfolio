@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veridian — Autonomous Treasury &amp; Spend Governance for Finance Teams</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314E8A6'/%3E%3Cpath d='M7 10l9 14 9-14' fill='none' stroke='%2304150F' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="description" content="Real-time AI spend controls, automated treasury yield sweeps, and continuous ERP reconciliation built for high-growth B2B finance teams.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06080C;
+  --bg-elev:#0C1017;
+  --bg-card:#101621;
+  --bg-card-2:#141C2A;
+  --line:rgba(255,255,255,.08);
+  --line-strong:rgba(255,255,255,.16);
+  --ink:#F4F7FB;
+  --ink-2:#9AA6BA;
+  --ink-3:#6B778C;
+  --mint:#14E8A6;
+  --mint-2:#0CC58B;
+  --mint-dim:rgba(20,232,166,.12);
+  --mint-glow:rgba(20,232,166,.26);
+  --amber:#F5B841;
+  --coral:#FF6B6B;
+  --paper:#F5F6F2;
+  --paper-card:#FFFFFF;
+  --paper-ink:#0D131D;
+  --paper-ink-2:#4B5668;
+  --paper-line:rgba(13,19,29,.10);
+  --radius:20px;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
+  --display:"Plus Jakarta Sans",system-ui,sans-serif;
+  --sans:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--ink)}
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--ink);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:8px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+section[id], .card[id]{scroll-margin-top:88px}
+.mono{font-family:var(--mono)}
+
+/* Top announcement + nav */
+.nav-shell{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  background:rgba(6,8,12,.76);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  height:72px;gap:24px;
+}
+.brand{
+  display:inline-flex;align-items:center;gap:11px;
+  font:800 19px/1 var(--display);letter-spacing:-.03em;color:#fff;
+}
+.brand-mark{
+  width:30px;height:30px;border-radius:9px;
+  background:linear-gradient(135deg,#14E8A6 0%,#088F68 100%);
+  display:grid;place-items:center;
+  box-shadow:0 0 24px rgba(20,232,166,.35);
+}
+.nav-links{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:500;color:var(--ink-2)}
+.nav-links a{transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 18px;border-radius:11px;font-size:14px;font-weight:600;
+  transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s,box-shadow .2s;
+  white-space:nowrap;
+}
+.btn:active{transform:scale(.98)}
+.btn-ghost{color:var(--ink-2);border:1px solid transparent}
+.btn-ghost:hover{color:#fff;background:rgba(255,255,255,.05)}
+.btn-outline{color:#fff;border:1px solid var(--line-strong);background:rgba(255,255,255,.03)}
+.btn-outline:hover{border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.07)}
+.btn-primary{
+  background:var(--mint);color:#04150F;
+  box-shadow:0 10px 30px -10px rgba(20,232,166,.65);
+}
+.btn-primary:hover{background:#2BF4B6;transform:translateY(-1px);box-shadow:0 14px 36px -10px rgba(20,232,166,.8)}
+.btn-lg{padding:14px 22px;font-size:15px;border-radius:12px}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  padding:74px 0 88px;
+  border-bottom:1px solid var(--line);
+}
+#heroCanvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;opacity:.9;
+}
+.hero-grid-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.032) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.032) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 20%,#000 30%,transparent 100%);
+}
+.hero-inner{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1.02fr 1.08fr;gap:48px;align-items:center;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:6px 12px 6px 8px;border-radius:999px;
+  background:rgba(20,232,166,.08);border:1px solid rgba(20,232,166,.26);
+  font:500 12px/1 var(--mono);letter-spacing:.03em;color:#8CFAD6;
+  margin-bottom:24px;
+}
+.pulse-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--mint);
+  box-shadow:0 0 0 0 rgba(20,232,166,.7);
+  animation:pulse 2.2s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(20,232,166,.65)}
+  70%{box-shadow:0 0 0 9px rgba(20,232,166,0)}
+  100%{box-shadow:0 0 0 0 rgba(20,232,166,0)}
+}
+h1{
+  font:800 58px/1.03 var(--display);
+  letter-spacing:-.042em;color:#fff;
+  max-width:12.5em;
+}
+h1 .accent{
+  background:linear-gradient(95deg,#FFFFFF 0%,#8EF8D5 48%,#14E8A6 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-sub{
+  margin-top:22px;font-size:18px;line-height:1.6;color:var(--ink-2);
+  max-width:34em;
+}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-proof{
+  display:flex;flex-wrap:wrap;gap:22px;margin-top:30px;padding-top:24px;
+  border-top:1px solid var(--line);font-size:13px;color:var(--ink-2);
+}
+.hero-proof span{display:inline-flex;align-items:center;gap:7px}
+.hero-proof svg{color:var(--mint);flex-shrink:0}
+
+/* Interactive Policy Console (Hero Right) */
+.console{
+  background:linear-gradient(180deg,rgba(18,25,38,.94) 0%,rgba(10,14,22,.98) 100%);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:22px;
+  box-shadow:0 40px 100px -30px rgba(0,0,0,.85),0 0 0 1px rgba(20,232,166,.08) inset;
+  overflow:hidden;
+}
+.console-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 18px;border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.02);
+}
+.console-dots{display:flex;gap:7px}
+.console-dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.16);display:block}
+.console-title{font:500 12px/1 var(--mono);color:var(--ink-2);display:flex;align-items:center;gap:8px}
+.console-status{
+  font:600 11px/1 var(--mono);color:var(--mint);
+  padding:4px 8px;border-radius:6px;background:rgba(20,232,166,.12);
+}
+.scenario-tabs{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  padding:14px 16px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.22);
+}
+.s-tab{
+  text-align:left;padding:10px 12px;border-radius:12px;
+  border:1px solid transparent;background:rgba(255,255,255,.025);
+  transition:all .22s ease;
+}
+.s-tab:hover{background:rgba(255,255,255,.05);border-color:var(--line)}
+.s-tab.active{
+  background:rgba(20,232,166,.11);
+  border-color:rgba(20,232,166,.45);
+  box-shadow:0 8px 24px -14px rgba(20,232,166,.7);
+}
+.s-tab-k{font:600 10px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+.s-tab.active .s-tab-k{color:var(--mint)}
+.s-tab-v{margin-top:5px;font:600 12.5px/1.25 var(--sans);color:#fff}
+
+.console-body{padding:18px}
+.event-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
+  padding:16px;border-radius:14px;background:rgba(255,255,255,.03);
+  border:1px solid var(--line);
+}
+.event-vendor{font:700 16px/1.2 var(--display);color:#fff}
+.event-meta{margin-top:4px;font:400 12px/1.4 var(--mono);color:var(--ink-2)}
+.event-amt{text-align:right}
+.event-amt strong{display:block;font:700 22px/1 var(--mono);color:#fff;letter-spacing:-.02em}
+.event-badge{
+  display:inline-flex;align-items:center;gap:5px;margin-top:6px;
+  font:600 11px/1 var(--mono);padding:4px 8px;border-radius:6px;
+}
+.badge-warn{background:rgba(245,184,65,.14);color:var(--amber);border:1px solid rgba(245,184,65,.28)}
+.badge-danger{background:rgba(255,107,107,.14);color:#FF9494;border:1px solid rgba(255,107,107,.28)}
+.badge-mint{background:rgba(20,232,166,.14);color:var(--mint);border:1px solid rgba(20,232,166,.28)}
+
+.rule-trace{margin-top:14px;display:grid;gap:8px}
+.rule-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:11px 13px;border-radius:11px;
+  background:rgba(255,255,255,.022);border:1px solid var(--line);
+  font-size:13px;
+  transition:border-color .25s,background .25s;
+}
+.rule-row.highlight{border-color:rgba(20,232,166,.35);background:rgba(20,232,166,.06)}
+.rule-left{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.rule-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.rule-right{font:500 12px/1 var(--mono);color:var(--ink-2)}
+
+.console-foot{
+  margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-top:14px;border-top:1px solid var(--line);flex-wrap:wrap;
+}
+.impact-pill{
+  display:flex;flex-direction:column;gap:2px;
+}
+.impact-pill span{font:500 11px/1 var(--mono);color:var(--ink-3);text-transform:uppercase}
+.impact-pill strong{font:700 15px/1.2 var(--mono);color:var(--mint)}
+.console-actions{display:flex;gap:8px}
+.mini-btn{
+  padding:8px 13px;border-radius:9px;font-size:12.5px;font-weight:600;
+  border:1px solid var(--line-strong);color:#fff;background:rgba(255,255,255,.04);
+  transition:all .2s;
+}
+.mini-btn:hover{background:rgba(255,255,255,.1)}
+.mini-btn.exec{background:var(--mint);color:#04150F;border-color:var(--mint)}
+.mini-btn.exec:hover{background:#2BF4B6}
+.exec-toast{
+  margin-top:12px;padding:10px 13px;border-radius:10px;
+  background:rgba(20,232,166,.12);border:1px solid rgba(20,232,166,.32);
+  font:500 12.5px/1.4 var(--mono);color:#A2FCE0;
+  display:none;align-items:center;justify-content:space-between;gap:10px;
+}
+.exec-toast.show{display:flex}
+
+/* Logo strip + metrics */
+.trust-strip{
+  padding:42px 0;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,#080B10 0%,#06080C 100%);
+}
+.trust-label{
+  text-align:center;font:500 12px/1 var(--mono);letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-3);margin-bottom:24px;
+}
+.logos{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:16px;align-items:center;
+}
+.logo-item{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  color:#8592A8;font:700 16px/1 var(--display);letter-spacing:-.02em;
+  opacity:.82;padding:10px;
+}
+.metrics-band{
+  margin-top:34px;padding-top:34px;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+}
+.metric-box{
+  padding:18px 20px;border-radius:16px;background:var(--bg-elev);border:1px solid var(--line);
+}
+.metric-val{font:800 34px/1 var(--display);letter-spacing:-.035em;color:#fff}
+.metric-val span{color:var(--mint)}
+.metric-lbl{margin-top:8px;font-size:13.5px;color:var(--ink-2)}
+
+/* Section headers */
+.section{padding:96px 0}
+.section-head{max-width:660px;margin-bottom:46px}
+.kicker{
+  display:inline-block;font:600 12px/1 var(--mono);letter-spacing:.09em;
+  text-transform:uppercase;color:var(--mint);margin-bottom:14px;
+}
+h2{
+  font:800 42px/1.08 var(--display);letter-spacing:-.038em;color:#fff;
+}
+.section-sub{margin-top:14px;font-size:17px;color:var(--ink-2)}
+
+/* Bento Interactive Platform Grid */
+.bento{
+  display:grid;grid-template-columns:1.25fr .95fr;gap:22px;
+}
+.card{
+  background:linear-gradient(180deg,var(--bg-card) 0%,var(--bg-elev) 100%);
+  border:1px solid var(--line);border-radius:22px;padding:28px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;
+}
+.card-wide{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1.15fr;gap:34px;align-items:center}
+.card-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font:600 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.07em;
+  color:var(--mint);background:var(--mint-dim);padding:6px 10px;border-radius:7px;
+  width:fit-content;margin-bottom:16px;
+}
+.card h3{font:700 25px/1.18 var(--display);letter-spacing:-.028em;color:#fff}
+.card p{margin-top:10px;font-size:15px;color:var(--ink-2);max-width:44ch}
+
+/* Yield Simulator */
+.sim-controls{margin-top:24px}
+.sim-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.sim-row span{font-size:13px;color:var(--ink-2)}
+.sim-row strong{font:700 24px/1 var(--mono);color:#fff}
+input[type="range"]{
+  width:100%;appearance:none;height:6px;border-radius:999px;
+  background:linear-gradient(90deg,var(--mint) 0%,rgba(255,255,255,.14) 0%);
+  outline:none;cursor:pointer;
+}
+input[type="range"]::-webkit-slider-thumb{
+  appearance:none;width:20px;height:20px;border-radius:50%;
+  background:#fff;border:3px solid var(--mint);
+  box-shadow:0 0 16px rgba(20,232,166,.65);
+}
+.sim-presets{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.preset-pill{
+  padding:6px 11px;border-radius:8px;font:500 12px/1 var(--mono);
+  border:1px solid var(--line);color:var(--ink-2);background:rgba(255,255,255,.02);
+  transition:all .2s;
+}
+.preset-pill:hover,.preset-pill.active{border-color:var(--mint);color:#fff;background:var(--mint-dim)}
+.sim-chart-box{
+  background:rgba(5,8,12,.72);border:1px solid var(--line);border-radius:16px;padding:20px;
+}
+.sim-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.sim-stat{padding:12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.sim-stat span{display:block;font:500 11px/1 var(--mono);color:var(--ink-3);text-transform:uppercase}
+.sim-stat strong{display:block;margin-top:7px;font:700 19px/1 var(--mono);color:#fff}
+.sim-stat strong.mint{color:var(--mint)}
+
+/* Virtual Card & Guardrails */
+.vcard{
+  margin-top:22px;padding:20px;border-radius:16px;
+  background:radial-gradient(circle at 85% 15%,rgba(20,232,166,.28),transparent 55%),linear-gradient(135deg,#172031 0%,#0B1019 100%);
+  border:1px solid rgba(255,255,255,.15);
+  box-shadow:0 20px 40px -24px rgba(0,0,0,.9);
+}
+.vcard-top{display:flex;justify-content:space-between;align-items:center}
+.vcard-chip{font:600 11px/1 var(--mono);color:#98FCE0;padding:4px 8px;border-radius:6px;background:rgba(20,232,166,.16)}
+.vcard-num{margin-top:24px;font:600 17px/1 var(--mono);letter-spacing:.12em;color:#fff}
+.vcard-foot{margin-top:16px;display:flex;justify-content:space-between;font:500 12px/1 var(--mono);color:var(--ink-2)}
+.guard-list{margin-top:18px;display:grid;gap:10px}
+.guard-item{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.025);border:1px solid var(--line);
+  font-size:13.5px;color:#fff;cursor:pointer;transition:border-color .2s;
+}
+.guard-item:hover{border-color:var(--line-strong)}
+.switch{
+  width:38px;height:22px;border-radius:999px;background:rgba(255,255,255,.14);
+  position:relative;transition:background .2s;flex-shrink:0;
+}
+.switch::after{
+  content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;
+  background:#fff;transition:transform .2s;
+}
+.guard-item[aria-pressed="true"] .switch{background:var(--mint)}
+.guard-item[aria-pressed="true"] .switch::after{transform:translateX(16px);background:#04150F}
+
+/* ERP Sync Webhook Viewer */
+.erp-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.erp-btn{
+  padding:8px 12px;border-radius:9px;font:600 12.5px/1 var(--sans);
+  border:1px solid var(--line);color:var(--ink-2);background:rgba(255,255,255,.02);
+  transition:all .2s;
+}
+.erp-btn.active,.erp-btn:hover{border-color:var(--mint);color:#fff;background:var(--mint-dim)}
+.code-pane{
+  margin-top:16px;padding:16px;border-radius:14px;
+  background:#070A0F;border:1px solid var(--line);
+  font:400 12.5px/1.65 var(--mono);color:#C8D3E5;overflow-x:auto;
+}
+.code-pane .k{color:#7EE8C7}
+.code-pane .s{color:#A9C8FF}
+.code-pane .n{color:#F5B841}
+
+/* Porcelain Editorial Contrast Section */
+.paper-section{
+  background:var(--paper);color:var(--paper-ink);
+  padding:96px 0;
+}
+.paper-section .kicker{color:#057A55}
+.paper-section h2{color:var(--paper-ink)}
+.paper-section .section-sub{color:var(--paper-ink-2)}
+.compare-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:36px;
+}
+.compare-card{
+  background:var(--paper-card);border:1px solid var(--paper-line);
+  border-radius:20px;padding:28px;
+}
+.compare-card.winner{
+  background:#0B111A;color:#fff;border-color:rgba(20,232,166,.35);
+  box-shadow:0 30px 70px -36px rgba(6,14,24,.55);
+}
+.compare-card h3{font:700 22px/1.2 var(--display);margin-bottom:18px;display:flex;align-items:center;justify-content:space-between}
+.compare-list{list-style:none;display:grid;gap:13px;font-size:15px}
+.compare-list li{display:flex;align-items:flex-start;gap:10px}
+.compare-card.winner .compare-list{color:#D4DDEB}
+
+.quotes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.quote-card{
+  background:var(--paper-card);border:1px solid var(--paper-line);
+  border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;
+}
+.quote-metric{
+  font:800 28px/1 var(--display);letter-spacing:-.03em;color:#057A55;
+}
+.quote-text{font-size:15px;line-height:1.6;color:var(--paper-ink)}
+.quote-author{font-size:13px;color:var(--paper-ink-2);padding-top:14px;border-top:1px solid var(--paper-line)}
+.quote-author strong{display:block;color:var(--paper-ink);font-weight:600}
+
+/* Pricing */
+.pricing-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:42px}
+.billing-toggle{
+  display:inline-flex;align-items:center;gap:6px;padding:5px;border-radius:12px;
+  background:var(--bg-elev);border:1px solid var(--line);
+}
+.bill-btn{
+  padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--ink-2);transition:all .2s;
+}
+.bill-btn.active{background:var(--mint);color:#04150F}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.plan{
+  background:var(--bg-elev);border:1px solid var(--line);border-radius:22px;padding:28px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.plan.featured{
+  background:linear-gradient(180deg,rgba(20,232,166,.10) 0%,var(--bg-card) 42%);
+  border-color:rgba(20,232,166,.45);
+  box-shadow:0 32px 80px -40px rgba(20,232,166,.45);
+}
+.plan-name{font:700 18px/1 var(--display);color:#fff;display:flex;align-items:center;justify-content:space-between}
+.plan-badge{font:600 11px/1 var(--mono);color:#04150F;background:var(--mint);padding:4px 8px;border-radius:6px}
+.plan-price{margin-top:20px;font:800 42px/1 var(--display);letter-spacing:-.04em;color:#fff}
+.plan-price span{font:500 15px/1 var(--sans);color:var(--ink-2);letter-spacing:0}
+.plan-desc{margin-top:12px;font-size:14px;color:var(--ink-2)}
+.plan-feats{list-style:none;margin:24px 0 28px;display:grid;gap:11px;font-size:14px;color:#CFD8E6}
+.plan-feats li{display:flex;align-items:center;gap:9px}
+.plan-feats svg{color:var(--mint);flex-shrink:0}
+
+/* Lead Capture CTA */
+.cta-band{
+  padding:88px 0 100px;border-top:1px solid var(--line);
+  background:radial-gradient(ellipse 70% 80% at 50% 0%,rgba(20,232,166,.13),transparent 70%);
+}
+.cta-box{
+  background:var(--bg-card);border:1px solid rgba(255,255,255,.12);border-radius:26px;
+  padding:44px;display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center;
+}
+.lead-form{
+  background:rgba(6,8,12,.72);border:1px solid var(--line);border-radius:18px;padding:24px;
+  display:grid;gap:14px;
+}
+.field label{display:block;font:500 12px/1 var(--mono);color:var(--ink-2);margin-bottom:7px;text-transform:uppercase}
+.field input,.field select{
+  width:100%;padding:12px 14px;border-radius:10px;
+  background:#0D131D;border:1px solid var(--line-strong);color:#fff;font-size:14.5px;
+}
+.field input:focus,.field select:focus{outline:none;border-color:var(--mint)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-note{font:400 12px/1.4 var(--mono);color:var(--ink-3)}
+.form-success{
+  display:none;padding:18px;border-radius:12px;
+  background:rgba(20,232,166,.11);border:1px solid rgba(20,232,166,.35);
+  color:#A9FDE2;font-size:14px;
+}
+.form-success.show{display:block}
+
+footer{
+  border-top:1px solid var(--line);padding:42px 0;font-size:13.5px;color:var(--ink-3);
+}
+.foot-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+
+/* Reveal animations */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s cubic-bezier(.2,.8,.2,1),transform .65s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+body.instant .reveal{opacity:1;transform:none;transition:none}
+
+@media (max-width:1020px){
+  .hero-inner,.card-wide,.compare-grid,.cta-box{grid-template-columns:1fr}
+  .bento,.pricing-grid,.quotes-grid{grid-template-columns:1fr}
+  .metrics-band{grid-template-columns:repeat(2,1fr)}
+  .logos{grid-template-columns:repeat(3,1fr)}
+  h1{font-size:44px}
+}
+@media (max-width:680px){
+  .wrap{padding:0 20px}
+  .nav-links,.btn-ghost{display:none}
+  .hero{padding:44px 0 60px}
+  h1{font-size:36px}
+  h2{font-size:30px}
+  .scenario-tabs{grid-template-columns:1fr}
+  .metrics-band,.sim-stats,.form-row{grid-template-columns:1fr}
+  .logos{grid-template-columns:repeat(2,1fr)}
+  .cta-box{padding:24px}
+}
+</style>
+</head>
+<body>
+
+<div class="nav-shell">
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#04150F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l8 12 8-12"/><path d="M8.5 7L12 12.2 15.5 7"/></svg>
+      </span>
+      Veridian
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#platform">Platform</a>
+      <a href="#yield">Treasury</a>
+      <a href="#compare">Why Veridian</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="#demo-form">Sign in</a>
+      <a class="btn btn-primary" href="#demo-form">Book walkthrough</a>
+    </div>
+  </div>
+</div>
+
+<section class="hero">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow"><span class="pulse-dot"></span> LIVE POLICY ENGINE &middot; $4.8B MONITORED</div>
+      <h1>Treasury and spend control that <span class="accent">closes your books in real time.</span></h1>
+      <p class="hero-sub">Veridian pairs autonomous AI spend guardrails with instant 4.92% treasury sweeps and continuous ERP reconciliation — so lean finance teams stop chasing receipts and start compounding cash.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="#demo-form">
+          Book a 15-min walkthrough
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+        </a>
+        <a class="btn btn-outline btn-lg" href="#yield">Estimate treasury yield</a>
+      </div>
+      <div class="hero-proof">
+        <span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          SOC 2 Type II &amp; ISO 27001
+        </span>
+        <span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          140ms policy enforcement
+        </span>
+        <span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+          Native NetSuite &amp; QuickBooks sync
+        </span>
+      </div>
+    </div>
+
+    <div class="console" id="policyConsole" aria-label="Interactive AI Policy Engine">
+      <div class="console-bar">
+        <div class="console-dots"><i></i><i></i><i></i></div>
+        <div class="console-title">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#14E8A6" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          veridian-guard / live-sandbox
+        </div>
+        <span class="console-status" id="consoleLatency">138ms &middot; ACTIVE</span>
+      </div>
+
+      <div class="scenario-tabs" role="tablist">
+        <button class="s-tab active" data-sc="duplicate" role="tab" aria-selected="true">
+          <div class="s-tab-k">Rule 01</div>
+          <div class="s-tab-v">Duplicate Invoice</div>
+        </button>
+        <button class="s-tab" data-sc="renewal" role="tab" aria-selected="false">
+          <div class="s-tab-k">Rule 02</div>
+          <div class="s-tab-v">SaaS Seat Spike</div>
+        </button>
+        <button class="s-tab" data-sc="sweep" role="tab" aria-selected="false">
+          <div class="s-tab-k">Rule 03</div>
+          <div class="s-tab-v">FX Yield Sweep</div>
+        </button>
+      </div>
+
+      <div class="console-body">
+        <div class="event-head">
+          <div>
+            <div class="event-vendor" id="scVendor">AWS Cloud Services &middot; INV-88412</div>
+            <div class="event-meta" id="scMeta">Matched invoice #INV-88390 paid 4 days ago &middot; Cost Center: Infra</div>
+          </div>
+          <div class="event-amt">
+            <strong id="scAmount">$18,400.00</strong>
+            <span class="event-badge badge-danger" id="scBadge">AUTO-HELD</span>
+          </div>
+        </div>
+
+        <div class="rule-trace" id="scTrace"></div>
+
+        <div class="console-foot">
+          <div class="impact-pill">
+            <span id="scImpactLabel">Cash Protected</span>
+            <strong id="scImpactVal">$18,400 saved immediately</strong>
+          </div>
+          <div class="console-actions">
+            <button class="mini-btn" id="scRouteBtn" type="button">Route to Slack</button>
+            <button class="mini-btn exec" id="scExecBtn" type="button">Confirm Hold</button>
+          </div>
+        </div>
+
+        <div class="exec-toast" id="execToast" role="status" aria-live="polite">
+          <span id="execToastMsg"></span>
+          <span class="mono" style="color:var(--mint)">SYNCED</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust-strip">
+  <div class="wrap">
+    <div class="trust-label">Trusted by finance teams across Series A to pre-IPO operators</div>
+    <div class="logos">
+      <div class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg>Kestrel Cloud</div>
+      <div class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>Northstar Bio</div>
+      <div class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Arclight Logistics</div>
+      <div class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><path d="M13 7h8M3 17h8"/></svg>Foundry Labs</div>
+      <div class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7l8-4z"/></svg>Meridia Health</div>
+    </div>
+
+    <div class="metrics-band">
+      <div class="metric-box reveal">
+        <div class="metric-val">140<span>ms</span></div>
+        <div class="metric-lbl">Median spend rule check before settlement</div>
+      </div>
+      <div class="metric-box reveal">
+        <div class="metric-val">4.92<span>%</span></div>
+        <div class="metric-lbl">Automated overnight U.S. Treasury yield</div>
+      </div>
+      <div class="metric-box reveal">
+        <div class="metric-val">11<span>hrs</span></div>
+        <div class="metric-lbl">Saved per finance analyst every monthly close</div>
+      </div>
+      <div class="metric-box reveal">
+        <div class="metric-val">99.99<span>%</span></div>
+        <div class="metric-lbl">Ledger sync accuracy across ERP connectors</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="platform">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Autonomous Finance Stack</span>
+      <h2>Every dollar governed before it leaves the account.</h2>
+      <p class="section-sub">Replace disconnected corporate cards, spreadsheet cash forecasts, and manual month-end accruals with one programmable financial control plane.</p>
+    </div>
+
+    <div class="bento">
+      <!-- Module 1: Treasury Yield Simulator -->
+      <div class="card card-wide reveal" id="yield">
+        <div>
+          <span class="card-tag">Treasury Automation</span>
+          <h3>Idle operating cash compounds automatically overnight.</h3>
+          <p>Set a minimum operating buffer and Veridian sweeps excess cash into T-bill liquidity every evening with next-morning wire availability.</p>
+
+          <div class="sim-controls">
+            <div class="sim-row">
+              <span>Idle Operating Cash</span>
+              <strong id="cashReadout">$6,500,000</strong>
+            </div>
+            <input type="range" id="cashSlider" min="500000" max="25000000" step="500000" value="6500000" aria-label="Idle operating cash amount">
+            <div class="sim-presets">
+              <button class="preset-pill" data-cash="1500000" type="button">$1.5M Seed</button>
+              <button class="preset-pill active" data-cash="6500000" type="button">$6.5M Series A</button>
+              <button class="preset-pill" data-cash="18000000" type="button">$18M Series B</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-chart-box">
+          <div class="sim-stats">
+            <div class="sim-stat">
+              <span>Annual Veridian Yield</span>
+              <strong class="mint" id="yieldAnnual">+$319,800</strong>
+            </div>
+            <div class="sim-stat">
+              <span>vs. Legacy Bank (0.45%)</span>
+              <strong id="yieldDelta">+$290,550</strong>
+            </div>
+            <div class="sim-stat">
+              <span>Runway Added</span>
+              <strong id="yieldRunway">+2.4 mo</strong>
+            </div>
+          </div>
+          <svg id="yieldSvg" viewBox="0 0 540 185" width="100%" height="185" role="img" aria-label="12-month treasury yield comparison chart">
+            <defs>
+              <linearGradient id="mintFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#14E8A6" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#14E8A6" stop-opacity="0.01"/>
+              </linearGradient>
+            </defs>
+            <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+              <line x1="0" y1="35" x2="540" y2="35"/>
+              <line x1="0" y1="85" x2="540" y2="85"/>
+              <line x1="0" y1="135" x2="540" y2="135"/>
+            </g>
+            <path id="bankLine" d="M 10 154 L 530 144" fill="none" stroke="#6B778C" stroke-width="2" stroke-dasharray="5 5"/>
+            <path id="yieldArea" d="" fill="url(#mintFill)"/>
+            <path id="yieldPath" d="" fill="none" stroke="#14E8A6" stroke-width="3" stroke-linecap="round"/>
+            <circle id="yieldDot" cx="530" cy="40" r="6" fill="#14E8A6" stroke="#06080C" stroke-width="2.5"/>
+            <text x="12" y="174" fill="#6B778C" font-family="JetBrains Mono" font-size="11">M1</text>
+            <text x="180" y="174" fill="#6B778C" font-family="JetBrains Mono" font-size="11">M4</text>
+            <text x="355" y="174" fill="#6B778C" font-family="JetBrains Mono" font-size="11">M8</text>
+            <text x="502" y="174" fill="#14E8A6" font-family="JetBrains Mono" font-size="11">M12</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Module 2: Programmable Virtual Cards -->
+      <div class="card reveal">
+        <div>
+          <span class="card-tag">Programmable Cards</span>
+          <h3>Vendor-locked cards that enforce policy at swipe time.</h3>
+          <p>Issue department cards with automatic receipt matching, merchant category locks, and instant freeze triggers.</p>
+
+          <div class="vcard">
+            <div class="vcard-top">
+              <span class="mono" style="font-size:12px;color:var(--ink-2)">CLOUD INFRA &middot; CAP $25,000/MO</span>
+              <span class="vcard-chip" id="cardStateBadge">3 RULES ARMED</span>
+            </div>
+            <div class="vcard-num">4829 &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 9042</div>
+            <div class="vcard-foot">
+              <span>VERIDIAN CORPORATE</span>
+              <span id="cardLimitTxt">ACTIVE &middot; 09/29</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="guard-list" id="guardList">
+          <button class="guard-item" type="button" aria-pressed="true" data-guard="mcc">
+            <span>Lock to Cloud &amp; SaaS merchants only</span>
+            <span class="switch"></span>
+          </button>
+          <button class="guard-item" type="button" aria-pressed="true" data-guard="receipt">
+            <span>Require receipt match over $150</span>
+            <span class="switch"></span>
+          </button>
+          <button class="guard-item" type="button" aria-pressed="true" data-guard="variance">
+            <span>Auto-hold if charge exceeds 15% MoM</span>
+            <span class="switch"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Module 3: Real-time ERP Webhook Sync -->
+      <div class="card reveal">
+        <div>
+          <span class="card-tag">Continuous Close</span>
+          <h3>Zero-touch ERP coding &amp; audit-ready trails.</h3>
+          <p>Every transaction is mapped to your chart of accounts, department tags, and tax codes within milliseconds of settlement.</p>
+
+          <div class="erp-tabs" id="erpTabs">
+            <button class="erp-btn active" type="button" data-erp="netsuite">NetSuite</button>
+            <button class="erp-btn" type="button" data-erp="qbo">QuickBooks</button>
+            <button class="erp-btn" type="button" data-erp="snowflake">Snowflake</button>
+            <button class="erp-btn" type="button" data-erp="slack">Slack Ops</button>
+          </div>
+        </div>
+
+        <pre class="code-pane" id="erpCode"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="paper-section" id="compare">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Why Finance Leaders Switch</span>
+      <h2>Built for operators who outgrew spreadsheets and manual approvals.</h2>
+      <p class="section-sub">Traditional spend tools alert you weeks after money leaves. Veridian validates contracts, prevents duplicates, and sweeps yield in real time.</p>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-card reveal">
+        <h3>Legacy Finance Stack <span class="mono" style="font-size:12px;color:#7B8596">PATCHWORK</span></h3>
+        <ul class="compare-list">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C94A4A" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Duplicate vendor invoices caught only during month-end close</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C94A4A" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Idle operating cash sitting at 0.35%–0.50% in checking</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C94A4A" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Manual CSV exports to NetSuite or QuickBooks every Friday</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C94A4A" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Silent SaaS auto-renewals inflating annual burn by 12–18%</li>
+        </ul>
+      </div>
+
+      <div class="compare-card winner reveal">
+        <h3>Veridian Control Plane <span class="mono" style="font-size:12px;color:var(--mint)">AUTONOMOUS</span></h3>
+        <ul class="compare-list">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14E8A6" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Pre-settlement AI rule checks catch duplicates in 140ms</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14E8A6" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Overnight 4.92% U.S. Treasury sweeps with next-day liquidity</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14E8A6" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Real-time bi-directional ERP coding with full audit snapshots</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14E8A6" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Contract renewal radar flags seat creep 45 days before billing</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="quotes-grid">
+      <article class="quote-card reveal">
+        <div class="quote-metric">9 days &rarr; 36 hrs</div>
+        <p class="quote-text">"Our NetSuite close used to stall the entire finance team for a week and a half. With Veridian coding expenses live, board reporting happens on day two."</p>
+        <div class="quote-author"><strong>Maya Subramanian</strong>VP of Finance, Kestrel Cloud</div>
+      </article>
+      <article class="quote-card reveal">
+        <div class="quote-metric">$94,200 saved</div>
+        <p class="quote-text">"In our first 60 days, Veridian blocked three duplicate cloud invoices and flagged an unapproved analytics renewal before ACH cleared."</p>
+        <div class="quote-author"><strong>Daniel Lindqvist</strong>Head of FP&amp;A, Arclight Logistics</div>
+      </article>
+      <article class="quote-card reveal">
+        <div class="quote-metric">+$312K / year</div>
+        <p class="quote-text">"Automated overnight treasury sweeps turned our Series B runway buffer into a self-funding engineering hire without adding operational risk."</p>
+        <div class="quote-author"><strong>Claire Deschamps</strong>CFO, Northstar Bio</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="wrap">
+    <div class="pricing-head reveal">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="kicker">Transparent Pricing</span>
+        <h2>Scales with your treasury, not your headcount.</h2>
+      </div>
+      <div class="billing-toggle" role="group" aria-label="Billing interval">
+        <button class="bill-btn" type="button" data-bill="monthly">Monthly</button>
+        <button class="bill-btn active" type="button" data-bill="annual">Annual (Save 20%)</button>
+      </div>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="plan reveal">
+        <div>
+          <div class="plan-name">Growth</div>
+          <div class="plan-price"><span class="p-num" data-m="$490" data-a="$390">$390</span> <span>/ month</span></div>
+          <p class="plan-desc">For Seed to Series A startups automating cards, approvals, and treasury yield.</p>
+          <ul class="plan-feats">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Up to $5M managed treasury</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Unlimited virtual vendor cards</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>QuickBooks &amp; Xero real-time sync</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Slack approval workflows</li>
+          </ul>
+        </div>
+        <a class="btn btn-outline btn-lg" href="#demo-form">Start with Growth</a>
+      </div>
+
+      <div class="plan featured reveal">
+        <div>
+          <div class="plan-name">Scale <span class="plan-badge">MOST POPULAR</span></div>
+          <div class="plan-price"><span class="p-num" data-m="$1,450" data-a="$1,160">$1,160</span> <span>/ month</span></div>
+          <p class="plan-desc">For Series B+ finance teams needing AI duplicate detection, NetSuite sync, and multi-entity control.</p>
+          <ul class="plan-feats">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Up to $50M managed treasury</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>AI contract &amp; duplicate invoice engine</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>NetSuite &amp; Snowflake live sync</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Multi-currency FX sweep rules</li>
+          </ul>
+        </div>
+        <a class="btn btn-primary btn-lg" href="#demo-form">Book Scale walkthrough</a>
+      </div>
+
+      <div class="plan reveal">
+        <div>
+          <div class="plan-name">Enterprise</div>
+          <div class="plan-price">Custom</div>
+          <p class="plan-desc">For global finance orgs requiring custom VPC deployment, SAML SSO, and dedicated treasury advisory.</p>
+          <ul class="plan-feats">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Unlimited multi-entity treasury</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Custom API webhooks &amp; audit exports</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Dedicated implementation engineer</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>99.99% contractual SLA</li>
+          </ul>
+        </div>
+        <a class="btn btn-outline btn-lg" href="#demo-form">Talk to sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="demo-form">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <div>
+        <span class="kicker">Live Architecture Walkthrough</span>
+        <h2>See Veridian running on your ERP stack in 15 minutes.</h2>
+        <p class="section-sub">We will map your current spend approval flow, benchmark your idle cash yield, and deliver a custom implementation plan — zero sales fluff.</p>
+        <div class="hero-proof" style="border-top:none;padding-top:8px">
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg>Instant CRM routing</span>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg>Live in 48 hours</span>
+        </div>
+      </div>
+
+      <form class="lead-form" id="leadForm" novalidate>
+        <div class="field">
+          <label for="fEmail">Work Email</label>
+          <input id="fEmail" type="email" placeholder="alex@kestrelcloud.io" required>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="fErp">Primary ERP</label>
+            <select id="fErp">
+              <option>NetSuite</option>
+              <option>QuickBooks Online</option>
+              <option>Xero</option>
+              <option>Sage Intacct</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fCash">Idle Cash Balance</label>
+            <select id="fCash">
+              <option>$1M – $5M</option>
+              <option selected>$5M – $25M</option>
+              <option>$25M+</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-lg" type="submit" style="width:100%">Request live walkthrough</button>
+        <div class="form-note">Direct routing to Finance Solutions Engineering &middot; SOC 2 Type II protected.</div>
+        <div class="form-success" id="formSuccess">
+          <strong>Walkthrough reserved.</strong> Lead payload synced to CRM for <span id="outEmail" class="mono"></span> (<span id="outErp"></span>). Calendar invite dispatched.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="brand" style="font-size:16px">
+      <span class="brand-mark" style="width:24px;height:24px;border-radius:7px" aria-hidden="true">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#04150F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l8 12 8-12"/></svg>
+      </span>
+      Veridian Financial Technologies
+    </div>
+    <div>Concept B2B Fintech Marketing Site &middot; Designed &amp; Engineered by <a href="https://contra.com/ben_binu_2qnpqyfo" style="color:var(--mint);text-decoration:underline">Ben Binu</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const qs = new URLSearchParams(location.search);
+  const instant = qs.has('shot') || qs.has('video');
+  if (instant) document.body.classList.add('instant');
+
+  // 1. Subtle procedural aurora + liquidity mesh canvas in Hero
+  const canvas = document.getElementById('heroCanvas');
+  const ctx = canvas.getContext('2d');
+  let cw = 0, ch = 0, mx = 0.55, my = 0.35;
+  function resize(){
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = canvas.clientWidth; ch = canvas.clientHeight;
+    canvas.width = cw * dpr; canvas.height = ch * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  window.addEventListener('pointermove', e => {
+    mx = e.clientX / window.innerWidth;
+    my = Math.min(e.clientY / Math.max(ch, 500), 1);
+  });
+
+  function drawHero(ts){
+    const t = ts * 0.00045;
+    ctx.clearRect(0, 0, cw, ch);
+
+    const g1 = ctx.createRadialGradient(
+      cw * (0.68 + Math.sin(t) * 0.06 + (mx - 0.5) * 0.08),
+      ch * (0.26 + Math.cos(t * 0.8) * 0.06 + (my - 0.4) * 0.06),
+      20,
+      cw * 0.65, ch * 0.3, cw * 0.55
+    );
+    g1.addColorStop(0, 'rgba(20, 232, 166, 0.20)');
+    g1.addColorStop(0.45, 'rgba(12, 148, 136, 0.07)');
+    g1.addColorStop(1, 'rgba(6, 8, 12, 0)');
+    ctx.fillStyle = g1;
+    ctx.fillRect(0, 0, cw, ch);
+
+    const g2 = ctx.createRadialGradient(
+      cw * (0.22 + Math.cos(t * 0.7) * 0.05),
+      ch * (0.72 + Math.sin(t * 0.9) * 0.05),
+      10,
+      cw * 0.25, ch * 0.7, cw * 0.42
+    );
+    g2.addColorStop(0, 'rgba(56, 139, 253, 0.13)');
+    g2.addColorStop(1, 'rgba(6, 8, 12, 0)');
+    ctx.fillStyle = g2;
+    ctx.fillRect(0, 0, cw, ch);
+
+    // Subtle animated treasury flow wave
+    ctx.save();
+    ctx.beginPath();
+    for (let x = 0; x <= cw; x += 28) {
+      const y = ch * 0.78 + Math.sin(x * 0.0045 + t * 2.2) * 22 + Math.cos(x * 0.009 - t * 1.4) * 10;
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = 'rgba(20, 232, 166, 0.16)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+
+    if (!qs.has('shot')) requestAnimationFrame(drawHero);
+  }
+  drawHero(1200);
+
+  // 2. Hero Interactive Policy Engine
+  const SCENARIOS = {
+    duplicate: {
+      latency: '138ms · ACTIVE',
+      vendor: 'AWS Cloud Services · INV-88412',
+      meta: 'Matched invoice #INV-88390 paid 4 days ago · Cost Center: Infra',
+      amount: '$18,400.00',
+      badge: 'AUTO-HELD',
+      badgeCls: 'badge-danger',
+      impactLabel: 'Cash Protected',
+      impactVal: '$18,400 saved immediately',
+      execLabel: 'Confirm Hold',
+      execDone: 'Wire #88412 permanently blocked · NetSuite accrual reversed',
+      routeDone: 'Alert sent to #finance-approvals with invoice diff attached',
+      trace: [
+        {text: 'Hash & line-item similarity check vs. 90-day ledger', right: '99.4% MATCH', color: '#FF6B6B', hi: true},
+        {text: 'ACH settlement paused before clearing window', right: '138ms', color: '#14E8A6', hi: false},
+        {text: 'Vendor billing owner notified with duplicate PDF proof', right: 'QUEUED', color: '#F5B841', hi: false}
+      ]
+    },
+    renewal: {
+      latency: '124ms · ACTIVE',
+      vendor: 'Datapulse Analytics · Annual Renewal',
+      meta: 'Auto-renewal up +34% YoY vs. signed MSA cap · 18 unused seats',
+      amount: '$42,600.00',
+      badge: 'CAP EXCEEDED',
+      badgeCls: 'badge-warn',
+      impactLabel: 'Contract Variance',
+      impactVal: '$11,850 negotiable savings',
+      execLabel: 'Freeze Renewal',
+      execDone: 'Virtual card paused · Renegotiation brief sent to Procurement',
+      routeDone: 'Seat utilization audit posted to #saas-ops & CFO',
+      trace: [
+        {text: 'Signed MSA cap check (max 5% annual uplift allowed)', right: '+34% BREACH', color: '#F5B841', hi: true},
+        {text: 'SSO telemetry audit: 18 of 42 paid seats inactive >60d', right: '42% IDLE', color: '#FF6B6B', hi: false},
+        {text: 'Vendor counter-offer brief drafted from market benchmarks', right: 'READY', color: '#14E8A6', hi: false}
+      ]
+    },
+    sweep: {
+      latency: '92ms · ACTIVE',
+      vendor: 'Operating Reserve → U.S. T-Bill Sweep',
+      meta: 'Excess above $1.5M liquidity floor detected at 4:45 PM EST',
+      amount: '$3,250,000',
+      badge: '4.92% APY',
+      badgeCls: 'badge-mint',
+      impactLabel: 'Projected Annual Yield',
+      impactVal: '+$159,900 passive runway',
+      execLabel: 'Execute Sweep',
+      execDone: '$3.25M swept to overnight T-bill custody · Next-day liquidity active',
+      routeDone: 'Treasury summary posted to #exec-finance digest',
+      trace: [
+        {text: 'Payroll & AP obligations cleared for next 14 days', right: 'VERIFIED', color: '#14E8A6', hi: false},
+        {text: 'Overnight T-bill allocation routed via SIPC custody', right: '4.92% NET', color: '#14E8A6', hi: true},
+        {text: 'Auto-recall threshold armed if operating balance < $1.5M', right: 'ARMED', color: '#7EE8C7', hi: false}
+      ]
+    }
+  };
+
+  let activeSc = 'duplicate';
+  const toast = document.getElementById('execToast');
+  const toastMsg = document.getElementById('execToastMsg');
+
+  function renderScenario(key){
+    activeSc = key;
+    const d = SCENARIOS[key];
+    document.querySelectorAll('.s-tab').forEach(b => {
+      const on = b.dataset.sc === key;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on);
+    });
+    document.getElementById('consoleLatency').textContent = d.latency;
+    document.getElementById('scVendor').textContent = d.vendor;
+    document.getElementById('scMeta').textContent = d.meta;
+    document.getElementById('scAmount').textContent = d.amount;
+    const badge = document.getElementById('scBadge');
+    badge.textContent = d.badge;
+    badge.className = 'event-badge ' + d.badgeCls;
+    document.getElementById('scImpactLabel').textContent = d.impactLabel;
+    document.getElementById('scImpactVal').textContent = d.impactVal;
+    document.getElementById('scExecBtn').textContent = d.execLabel;
+    toast.classList.remove('show');
+
+    const traceEl = document.getElementById('scTrace');
+    traceEl.innerHTML = d.trace.map(r => `
+      <div class="rule-row ${r.hi ? 'highlight' : ''}">
+        <div class="rule-left"><span class="rule-dot" style="background:${r.color}"></span>${r.text}</div>
+        <div class="rule-right">${r.right}</div>
+      </div>
+    `).join('');
+  }
+  document.querySelectorAll('.s-tab').forEach(b => b.addEventListener('click', () => renderScenario(b.dataset.sc)));
+  document.getElementById('scExecBtn').addEventListener('click', () => {
+    toastMsg.textContent = SCENARIOS[activeSc].execDone;
+    toast.classList.add('show');
+  });
+  document.getElementById('scRouteBtn').addEventListener('click', () => {
+    toastMsg.textContent = SCENARIOS[activeSc].routeDone;
+    toast.classList.add('show');
+  });
+  renderScenario('duplicate');
+
+  // 3. Treasury Yield Simulator
+  const slider = document.getElementById('cashSlider');
+  const fmtUSD = n => '$' + Math.round(n).toLocaleString('en-US');
+
+  function updateYield(val){
+    const cash = Number(val);
+    const pct = ((cash - 500000) / (25000000 - 500000)) * 100;
+    slider.style.background = `linear-gradient(90deg, #14E8A6 ${pct}%, rgba(255,255,255,.14) ${pct}%)`;
+    document.getElementById('cashReadout').textContent = fmtUSD(cash);
+    const annual = cash * 0.0492;
+    const legacy = cash * 0.0045;
+    const delta = annual - legacy;
+    const runway = Math.max(0.4, (annual / 135000)).toFixed(1);
+    document.getElementById('yieldAnnual').textContent = '+' + fmtUSD(annual);
+    document.getElementById('yieldDelta').textContent = '+' + fmtUSD(delta);
+    document.getElementById('yieldRunway').textContent = '+' + runway + ' mo';
+
+    // Update SVG curve height dynamically based on cash level
+    const endY = Math.round(112 - (pct / 100) * 86);
+    const midY = Math.round(145 - (155 - endY) * 0.44);
+    const dPath = `M 10 155 Q 270 ${midY} 530 ${endY}`;
+    document.getElementById('yieldPath').setAttribute('d', dPath);
+    document.getElementById('yieldArea').setAttribute('d', `${dPath} L 530 160 L 10 160 Z`);
+    document.getElementById('yieldDot').setAttribute('cy', endY);
+
+    document.querySelectorAll('.preset-pill').forEach(p => {
+      p.classList.toggle('active', Number(p.dataset.cash) === cash);
+    });
+  }
+  slider.addEventListener('input', e => updateYield(e.target.value));
+  document.querySelectorAll('.preset-pill').forEach(p => p.addEventListener('click', () => {
+    slider.value = p.dataset.cash;
+    updateYield(p.dataset.cash);
+  }));
+  updateYield(6500000);
+
+  // 4. Virtual Card Guardrail Toggles
+  document.querySelectorAll('.guard-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const next = item.getAttribute('aria-pressed') !== 'true';
+      item.setAttribute('aria-pressed', String(next));
+      const count = document.querySelectorAll('.guard-item[aria-pressed="true"]').length;
+      document.getElementById('cardStateBadge').textContent = count === 0 ? 'MONITOR ONLY' : `${count} RULE${count>1?'S':''} ARMED`;
+    });
+  });
+
+  // 5. ERP Webhook Code Switcher
+  const ERP_PAYLOADS = {
+    netsuite: `{
+  <span class="k">"connector"</span>: <span class="s">"netsuite_rest_v2"</span>,
+  <span class="k">"event"</span>: <span class="s">"journal_entry.auto_posted"</span>,
+  <span class="k">"gl_account"</span>: <span class="s">"6210 · Cloud Infrastructure"</span>,
+  <span class="k">"department"</span>: <span class="s">"Platform Engineering"</span>,
+  <span class="k">"policy_status"</span>: <span class="s">"verified_receipt_attached"</span>,
+  <span class="k">"sync_latency_ms"</span>: <span class="n">142</span>
+}`,
+    qbo: `{
+  <span class="k">"connector"</span>: <span class="s">"quickbooks_online"</span>,
+  <span class="k">"event"</span>: <span class="s">"purchase.reconciled"</span>,
+  <span class="k">"category"</span>: <span class="s">"Software &amp; Hosting"</span>,
+  <span class="k">"tax_code"</span>: <span class="s">"NON_TAXABLE_SAAS"</span>,
+  <span class="k">"duplicate_check"</span>: <span class="s">"passed"</span>,
+  <span class="k">"sync_latency_ms"</span>: <span class="n">118</span>
+}`,
+    snowflake: `{
+  <span class="k">"warehouse"</span>: <span class="s">"FINANCE_PROD_WH"</span>,
+  <span class="k">"table"</span>: <span class="s">"LEDGER.LIVE_CASH_FLOW"</span>,
+  <span class="k">"treasury_apy"</span>: <span class="n">4.92</span>,
+  <span class="k">"net_burn_delta_pct"</span>: <span class="n">-14.6</span>,
+  <span class="k">"freshness_sec"</span>: <span class="n">1.2</span>
+}`,
+    slack: `{
+  <span class="k">"channel"</span>: <span class="s">"#finance-approvals"</span>,
+  <span class="k">"trigger"</span>: <span class="s">"renewal_cap_exceeded"</span>,
+  <span class="k">"vendor"</span>: <span class="s">"Datapulse Analytics"</span>,
+  <span class="k">"variance_usd"</span>: <span class="n">11850</span>,
+  <span class="k">"actions"</span>: [<span class="s">"Freeze Card"</span>, <span class="s">"Approve Override"</span>]
+}`
+  };
+  const erpCode = document.getElementById('erpCode');
+  function setErp(k){
+    erpCode.innerHTML = ERP_PAYLOADS[k];
+    document.querySelectorAll('.erp-btn').forEach(b => b.classList.toggle('active', b.dataset.erp === k));
+  }
+  document.querySelectorAll('.erp-btn').forEach(b => b.addEventListener('click', () => setErp(b.dataset.erp)));
+  setErp('netsuite');
+
+  // 6. Pricing Billing Toggle
+  document.querySelectorAll('.bill-btn').forEach(b => b.addEventListener('click', () => {
+    const mode = b.dataset.bill;
+    document.querySelectorAll('.bill-btn').forEach(x => x.classList.toggle('active', x === b));
+    document.querySelectorAll('.p-num').forEach(el => {
+      el.textContent = mode === 'monthly' ? el.dataset.m : el.dataset.a;
+    });
+  }));
+
+  // 7. Lead Form CRM Simulation
+  document.getElementById('leadForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const email = document.getElementById('fEmail').value.trim() || 'cfo@kestrelcloud.io';
+    const erp = document.getElementById('fErp').value;
+    document.getElementById('outEmail').textContent = email;
+    document.getElementById('outErp').textContent = erp;
+    document.getElementById('formSuccess').classList.add('show');
+  });
+
+  // 8. Scroll Reveal
+  if (!instant && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold: 0.12});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+
+  // Expose helper for deterministic studio showcase recording
+  window.VERIDIAN_DEMO = { renderScenario, updateYield, setErp };
+})();
+</script>
+</body>
+</html>
