@@ -84,3 +84,18 @@ jobs:
             fi
           done
           if [ "$MADE" = 1 ]; then gh workflow run deploy.yml --ref main; fi
+      - name: Detail shots (5:4 framed interaction clips)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git pull --rebase -q || true
+          NEED=""
+          for f in videos/*-square.mp4; do [ -e "$f" ] || continue; n=$(basename "$f" -square.mp4); [ -f "videos/$n-detail.mp4" ] || NEED="$NEED $n"; done
+          if [ -n "$NEED" ]; then
+            which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+            python3 -m pip install pillow 2>/dev/null || python3 -m pip install --break-system-packages pillow
+            python3 tools/detail.py videos
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add videos/*-detail.mp4 videos/*-detail.jpg && git commit -m "Add detail shots:$NEED" && git push
+          fi
