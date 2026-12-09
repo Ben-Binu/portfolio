@@ -125,7 +125,8 @@ jobs:
         run: |
           git pull --rebase -q || true
           NEED=""
-          for n in kepler brightside ledgerline tidewater; do [ -f "videos/$n.mp4" ] && [ ! -f "videos/$n-cover.mp4" ] && NEED="$NEED $n"; done
+          EXTRA=$(grep -v '^#' tools/covers.txt 2>/dev/null | awk '{print $1}')
+          for n in kepler brightside ledgerline tidewater $EXTRA; do [ ! -f "videos/$n-cover.mp4" ] && NEED="$NEED $n"; done
           if [ -n "$NEED" ]; then
             if ! (which ffmpeg && which ffprobe); then
               if curl -sL --max-time 240 https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz -o /tmp/ff.tar.xz && tar xJf /tmp/ff.tar.xz -C /tmp; then
