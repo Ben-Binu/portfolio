@@ -121,3 +121,22 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add videos/*-detail.mp4 videos/*-detail.jpg && git commit -m "Add detail shots:$NEED" && git push
           fi
+      - name: Cover clips (4:3 framed site videos for Contra covers)
+        run: |
+          git pull --rebase -q || true
+          NEED=""
+          for n in kepler brightside ledgerline tidewater; do [ -f "videos/$n.mp4" ] && [ ! -f "videos/$n-cover.mp4" ] && NEED="$NEED $n"; done
+          if [ -n "$NEED" ]; then
+            if ! (which ffmpeg && which ffprobe); then
+              if curl -sL --max-time 240 https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz -o /tmp/ff.tar.xz && tar xJf /tmp/ff.tar.xz -C /tmp; then
+                sudo cp /tmp/ffmpeg-*-amd64-static/ffmpeg /tmp/ffmpeg-*-amd64-static/ffprobe /usr/local/bin/
+              else
+                timeout 900 sudo apt-get update && timeout 900 sudo apt-get install -y ffmpeg
+              fi
+            fi
+            python3 -m pip install pillow 2>/dev/null || python3 -m pip install --break-system-packages pillow
+            python3 tools/cover.py videos $NEED
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add videos/*-cover.mp4 && git commit -m "Add cover clips:$NEED" && git push
+          fi
