@@ -95,7 +95,7 @@ jobs:
           for n in $LIST; do
             python tools/video.py http://localhost:8000 videos "$n" || true
             if [ -f "videos/$n.mp4" ]; then
-              git add videos/"$n".mp4 videos/"$n"-square* 2>/dev/null; git add videos/"$n".mp4 && git commit -m "Add video: $n" && git pull --rebase && git push && MADE=1
+              git add videos/"$n".mp4 videos/"$n"-square* 2>/dev/null; git add videos/"$n".mp4 && git commit -m "Add video: $n" && git pull --rebase --autostash && git push && MADE=1
             fi
           done
           if [ "$MADE" = 1 ]; then gh workflow run deploy.yml --ref main; fi
