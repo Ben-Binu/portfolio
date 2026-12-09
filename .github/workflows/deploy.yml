@@ -141,3 +141,28 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add videos/*-cover.mp4 && git commit -m "Add cover clips:$NEED" && git push
           fi
+      - name: Live site recordings (smooth scroll-throughs of sites hosted elsewhere)
+        run: |
+          git pull --rebase -q || true
+          SITES="apex=https://deluxe-bubblegum-3e800d.netlify.app kelpie=https://dainty-kelpie-078fda.netlify.app nexora=https://nexora-hub.netlify.app moxie=https://calm-moxie-7ff9f8.netlify.app"
+          NEED=""
+          for s in $SITES; do n=${s%%=*}; [ -f "videos/ext-$n.mp4" ] || NEED="$NEED $s"; done
+          if [ -n "$NEED" ]; then
+            if ! (which ffmpeg); then
+              if curl -sL --max-time 240 https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz -o /tmp/ff.tar.xz && tar xJf /tmp/ff.tar.xz -C /tmp; then
+                sudo cp /tmp/ffmpeg-*-amd64-static/ffmpeg /tmp/ffmpeg-*-amd64-static/ffprobe /usr/local/bin/
+              else
+                timeout 900 sudo apt-get update && timeout 900 sudo apt-get install -y ffmpeg
+              fi
+            fi
+            python3 -m pip install playwright 2>/dev/null || python3 -m pip install --break-system-packages playwright
+            python3 -m playwright install chromium
+            python3 -c "import asyncio;from playwright.async_api import async_playwright as P
+          async def t():
+            async with P() as p: b=await p.chromium.launch(); await b.close()
+          asyncio.run(t())" || timeout 900 python3 -m playwright install --with-deps chromium
+            python3 tools/ext.py videos $NEED || true
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add videos/ext-* && git commit -m "Add live site recordings" && git push || true
+          fi
