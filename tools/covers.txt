@@ -1,0 +1,6 @@
+# name url — cover clips made from videos hosted elsewhere (see tools/cover.py)
+vela https://media.contra.com/video/upload/so_2,du_16/q_auto:best,w_2000/ioiu0f9pp3osjyzxuy4q.mp4
+fitness https://media.contra.com/video/upload/so_1,du_16/q_auto:best,w_2000/wpazlvnoyxqvzdo6o6sy.mp4
+apex https://media.contra.com/video/upload/so_1,du_16/q_auto:best,w_2000/anmeswqxzqrqlcwihyui.mp4
+shoppers https://media.contra.com/video/upload/so_1,du_16/q_auto:best,w_2000/q4d2wxppshovehl7aagj.mp4
+remodel https://media.contra.com/video/upload/so_1,du_16/q_auto:best,w_2000/wxnjhaizb7l1dqmanaix.mp4
