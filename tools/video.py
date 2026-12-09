@@ -40,7 +40,7 @@ HOLDS = {'kestrel': 2.5, 'ember': 2.5, 'cobble': 2.5, 'nightjar': 3.0, 'noda': 2
 TOPZ = {'brisk'}  # pages whose demo controls sit at the very top
 ZONE = {'kestrel': 0.97, 'ember': 0.97, 'cobble': 0.97, 'nightjar': 0.97, 'noda': 0.97, 'brisk': 0.97, 'halden': 0.97, 'sundial': 0.97, 'ferry': 0.97, 'fold': 0.97, 'nook': 0.97}  # click as soon as the element is this far down the screen
 # timed pages (the showreel): fixed size, frame rate and length, no scrolling
-REELS = {'reel': {'size': (1280, 720), 'fps': 30, 'crf': 21}}
+REELS = {'reel': {'size': (1920, 1080), 'fps': 30, 'crf': 20}}
 os.makedirs(OUT, exist_ok=True)
 
 
@@ -72,6 +72,7 @@ async def record_reel(b, name, conf):
     total = int(length * fps) + 1
     for n in range(total):
         await pg.clock.run_for(round((n + 1) * 1000 / fps) - round(n * 1000 / fps))
+        await pg.evaluate('window.REEL_SYNC ? window.REEL_SYNC() : null')  # step embedded clips to this frame
         await pg.screenshot(path=f'{frames}/{n:05d}.jpg', type='jpeg', quality=92, timeout=180000)
     await ctx.close()
     out = f'{OUT}/{name}.mp4'
@@ -189,6 +190,7 @@ async def record_clip(b, name, variant=''):
     total = int(length * fps)
     for n in range(total):
         await pg.clock.run_for(round((n + 1) * 1000 / fps) - round(n * 1000 / fps))
+        await pg.evaluate('window.REEL_SYNC ? window.REEL_SYNC() : null')  # step embedded clips to this frame
         await pg.screenshot(path=f'{frames}/{n:05d}.jpg', type='jpeg', quality=92, timeout=180000)
     await ctx.close()
     out = f'{OUT}/{tag}.mp4'
