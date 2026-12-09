@@ -5,122 +5,232 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ben Binu — Showreel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Figtree:wght@400;600&display=swap">
 <style>
-:root{--bg:#F2F0FF;--ink:#17122E;--ink2:#5B5578;--violet:#6B4EFF;--line:#DCD7F5}
+:root{--violet:#5B3CF5;--paper:#F4F2FF;--ink:#140F2E;--soft:#BDB2FF}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--ink);overflow:hidden}
 body{font-family:"Figtree",system-ui,sans-serif;-webkit-font-smoothing:antialiased;cursor:pointer}
-#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;margin:-360px 0 0 -640px;background:var(--bg);color:var(--ink);overflow:hidden;transform-origin:50% 50%}
-.disp{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.045em}
-.top{position:absolute;left:64px;right:64px;top:44px;display:flex;justify-content:space-between;align-items:center;z-index:5}
-.top b{font:800 26px "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
-.top span{font-size:18px;color:var(--ink2);font-weight:600}
-.intro{position:absolute;left:64px;top:170px;width:1100px}
-.intro h1{font-size:118px;line-height:.92}
-.line{display:block;overflow:hidden;padding-bottom:.06em}
-.line i{display:block;font-style:normal}
-.intro h1 .v{color:var(--violet)}
-.intro p{font-size:28px;color:var(--ink2);margin-top:30px}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;background:var(--paper);color:var(--ink);overflow:hidden;transform-origin:50% 50%}
+.d{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.05em;line-height:.9}
+.layer{position:absolute;inset:0;visibility:hidden}
+.mask{display:block;overflow:hidden;padding-bottom:.08em}
+.mask>i{display:block;font-style:normal}
 
-.scene{position:absolute;inset:0;visibility:hidden}
-.txt{position:absolute;left:64px;top:190px;width:400px}
-.kind{font-size:22px;font-weight:600;color:var(--violet);margin-bottom:14px}
-.txt h2{font-size:70px;line-height:.95}
-.txt p{font-size:25px;line-height:1.3;color:var(--ink2);margin-top:22px}
-.blob{position:absolute;left:560px;top:190px;width:680px;height:470px;border-radius:40px;transform:rotate(-4deg)}
-.frame{position:absolute;left:500px;top:130px;width:720px;height:480px;border-radius:18px;background:#fff;box-shadow:0 2px 0 var(--line),0 50px 90px -40px rgba(23,18,46,.55);overflow:hidden}
-.bar{height:36px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#F7F6FD;border-bottom:1px solid #ECEAF7}
-.bar s{width:11px;height:11px;border-radius:50%;background:#D9D5EE;text-decoration:none}
-.bar em{margin-left:16px;font-style:normal;font-size:13px;color:#8C86A8;background:#fff;border-radius:6px;padding:3px 12px;border:1px solid #ECEAF7}
-.view{position:absolute;top:36px;left:0;right:0;bottom:0;overflow:hidden}
-.scroll{position:absolute;left:0;top:0;width:100%}
-.scroll img{display:block;width:100%}
+/* 1: single words */
+#s1 .word{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:330px;visibility:hidden}
+#s1 .sentence{position:absolute;left:120px;right:120px;top:300px;font-size:196px;visibility:hidden}
+#s1 .sentence b{color:var(--violet);font-weight:800}
 
-.end{position:absolute;inset:0;background:var(--ink);color:#fff;padding:120px 64px 0;visibility:hidden;z-index:10}
-.end h2{font-size:104px;line-height:.92;max-width:10em}
-.end p{font-size:28px;color:#B9B2E0;margin-top:28px;max-width:30em}
-.cta{display:inline-block;margin-top:44px;background:var(--violet);color:#fff;font:800 34px "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;padding:22px 38px;border-radius:999px}
-.url{font-size:22px;color:#9B93C9;margin-top:22px}
+/* 2: what I make */
+#s2{background:var(--violet);color:#fff}
+#s2 .lead{position:absolute;left:120px;top:270px;font-size:150px}
+#s2 .slot{position:absolute;left:120px;top:520px;height:220px;width:1700px;overflow:hidden}
+#s2 .slot span{position:absolute;left:0;top:0;font-size:190px;color:var(--soft);white-space:nowrap;visibility:hidden}
+#s2 .tick{position:absolute;left:124px;bottom:120px;font:600 30px "Figtree";letter-spacing:.01em;color:#E6E0FF}
+
+/* 3: project beats */
+.beat{background:var(--violet);color:#fff}
+.beat .clip{position:absolute;top:150px;width:780px;height:780px;border-radius:36px;overflow:hidden;background:#3D25C9;box-shadow:0 60px 120px -50px rgba(10,6,40,.75)}
+.beat .clip canvas{width:100%;height:100%;display:block}
+#pool{position:absolute;left:-9999px;top:0;width:10px;height:10px;overflow:hidden}
+.beat .name{position:absolute;font-size:200px;width:880px}
+.beat .kind{position:absolute;font:600 34px "Figtree";color:#E6E0FF}
+.beat .idx{position:absolute;font:600 30px "Figtree";color:var(--soft)}
+.beat.l .clip{left:120px}.beat.l .name,.beat.l .kind,.beat.l .idx{left:1000px}
+.beat.r .clip{right:120px}.beat.r .name,.beat.r .kind,.beat.r .idx{left:120px}
+.beat .idx{top:170px}.beat .name{top:330px}.beat .kind{top:760px;width:760px;line-height:1.3}
+
+/* 4: grid */
+#s4{background:var(--paper)}
+#s4 h2{position:absolute;left:120px;top:90px;font-size:104px;width:1400px}
+#s4 .grid{position:absolute;left:120px;right:120px;top:360px;display:grid;grid-template-columns:repeat(6,1fr);gap:28px}
+#s4 .grid div{aspect-ratio:1;border-radius:22px;overflow:hidden;background:#E3DEFF}
+#s4 .grid canvas{width:100%;height:100%;display:block}
+#s4 .stats{position:absolute;left:120px;right:120px;top:720px;display:flex;gap:120px}
+#s4 .stats p{font:600 30px "Figtree";color:#5A5480;max-width:440px;line-height:1.35}
+#s4 .stats p b{display:block;font:800 110px "Bricolage Grotesque";letter-spacing:-.05em;color:var(--violet);line-height:1;margin-bottom:10px}
+
+/* 5: end */
+#s5{background:var(--ink);color:#fff}
+#s5 h2{position:absolute;left:120px;top:210px;font-size:250px}
+#s5 p{position:absolute;left:124px;top:560px;font-size:44px;color:#C9C1F5;width:1300px;line-height:1.25}
+#s5 .cta{position:absolute;left:120px;top:760px;background:var(--violet);color:#fff;font:800 52px "Bricolage Grotesque";letter-spacing:-.03em;padding:30px 58px;border-radius:999px}
+#s5 .url{position:absolute;left:124px;top:930px;font:600 32px "Figtree";color:#9D93D6}
+#wipe{position:absolute;inset:0;background:var(--violet);visibility:hidden;z-index:20}
 </style>
 </head>
 <body>
 <div id="stage">
-  <div class="top"><b>Ben Binu</b><span>Web designer and developer</span></div>
-  <div class="intro">
-    <h1 class="disp"><span class="line"><i>Websites that make</i></span><span class="line"><i class="v">people stop scrolling.</i></span></h1>
-    <p>Five sites I designed and coded this month.</p>
-  </div>
-  <div id="scenes"></div>
-  <div class="end">
-    <h2 class="disp"><span class="line"><i>Want a website</i></span><span class="line"><i>like these?</i></span></h2>
-    <p>Landing pages, business websites and interactive 3D experiences, designed and hand-coded.</p>
-    <div class="cta">Hire me on Contra</div>
+  <section class="layer" id="s1">
+    <div class="word d">Websites</div>
+    <div class="word d">people</div>
+    <div class="word d">remember.</div>
+    <h1 class="sentence d"><span class="mask"><i>Websites</i></span><span class="mask"><i>people <b>remember.</b></i></span></h1>
+  </section>
+
+  <section class="layer" id="s2">
+    <h2 class="lead d"><span class="mask"><i>Designed and coded</i></span></h2>
+    <div class="slot d"><span>launch pages.</span><span>online shops.</span><span>product builders.</span><span>brand sites.</span><span>3D experiences.</span></div>
+    <div class="tick">By Ben Binu, web designer and developer</div>
+  </section>
+
+  <div id="beats"></div>
+
+  <section class="layer" id="s4">
+    <h2 class="d"><span class="mask"><i>Every site has something to play with.</i></span></h2>
+    <div class="grid"></div>
+    <div class="stats">
+      <p><b>20+</b>sites designed and coded this year</p>
+      <p><b>1</b>idea per page that visitors can touch, drag or build</p>
+      <p><b>0</b>templates. Every layout is made from scratch</p>
+    </div>
+  </section>
+
+  <section class="layer" id="s5">
+    <h2 class="d"><span class="mask"><i>Ben Binu</i></span></h2>
+    <p>Interactive websites for startups and boutique brands. Landing pages, online shops and launch pages, designed and hand-coded.</p>
+    <div class="cta">Message me on Contra</div>
     <div class="url">contra.com/ben_binu_1</div>
-  </div>
+  </section>
+  <div id="wipe"></div>
+  <div id="pool"></div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script>
 (function(){
-  var LIVE='https://ben-binu.github.io/portfolio/shots/';
+  var RAW='https://raw.githubusercontent.com/Ben-Binu/portfolio/main/videos/';
   var P=[
-    {n:'hollis',name:'Hollis',kind:'AI startup landing page',line:'Visitors try the AI support agent right in the page.',c:'#2F4BFF',url:'hollis.ai'},
-    {n:'kepler',name:'Kepler Voyages',kind:'3D WebGL experience',line:'A live 3D planet that turns into the Moon as you scroll.',c:'#070B1F',url:'keplervoyages.com'},
-    {n:'ledgerline',name:'Ledgerline',kind:'SaaS landing page',line:'AI bookkeeping, explained in a single glance.',c:'#D9442B',url:'ledgerline.app'},
-    {n:'brightside',name:'Brightside Dental',kind:'Local business website',line:'Patients book a visit in three taps.',c:'#0F3D33',url:'brightsidedental.com'},
-    {n:'tidewater',name:'Tidewater',kind:'App landing page',line:'A coded phone mockup with live swell charts.',c:'#2BB3A6',url:'tidewater.surf'}];
-  var stage=document.getElementById('stage'),box=document.getElementById('scenes');
-  function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform='scale('+s+')';}
+    {n:'kestrel',name:'Kestrel K1',kind:'A phone launch page that turns the phone as you scroll.'},
+    {n:'ember',name:'Ember Row',kind:'A hot sauce shop where you build the box yourself.'},
+    {n:'nightjar',name:'Nightjar',kind:'A radio brand whose logo you tune like a dial.'},
+    {n:'noda',name:'Noda',kind:'A ramen bar menu where you build your bowl.'},
+    {n:'cobble',name:'Cobble & Chain',kind:'A website makeover with a before and after slider.'},
+    {n:'lull',name:'Lull',kind:'A sleep app page with one dimmer for the whole evening.'}];
+  var stage=document.getElementById('stage');
+  function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+s+')';}
   addEventListener('resize',fit);fit();
 
-  function img(n){var i=new Image();i.src='../shots/'+n;i.onerror=function(){if(i.src.indexOf(LIVE)!==0)i.src=LIVE+n;};return i;}
-  var imgs=[];
-  P.forEach(function(p){
-    var s=document.createElement('div');s.className='scene';
-    s.innerHTML='<div class="blob" style="background:'+p.c+'"></div><div class="frame"><div class="bar"><s></s><s></s><s></s><em>'+p.url+'</em></div><div class="view"><div class="scroll"></div></div></div>'+
-      '<div class="txt"><div class="kind">'+p.kind+'</div><h2 class="disp">'+p.name+'</h2><p>'+p.line+'</p></div>';
-    var sc=s.querySelector('.scroll'),a=img(p.n+'-1-cover.jpg'),b=img(p.n+'-2-page.jpg');sc.appendChild(a);sc.appendChild(b);imgs.push(a,b);
-    box.appendChild(s);p.el=s;
-  });
+  var vids=[];   // {el, start}
+  var pool=document.getElementById('pool');
+  // each clip is a hidden <video> drawn into a visible <canvas>, so every recorded frame shows the right moment
+  function vid(n){var v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.crossOrigin='anonymous';
+    // load as a blob so seeking works on any server, even ones without range requests
+    fetch('../videos/'+n+'-square.mp4').then(function(r){if(!r.ok)throw 0;return r.blob();})
+      .catch(function(){return fetch(RAW+n+'-square.mp4').then(function(r){return r.blob();});})
+      .then(function(b){v.src=URL.createObjectURL(b);});
+    pool.appendChild(v);
+    var c=document.createElement('canvas');c.width=1200;c.height=1200;c._v=v;v._c=c;return c;}
+  function paint(v){try{v._c.getContext('2d').drawImage(v,0,0,1200,1200);}catch(e){}}
 
-  function ready(i){return new Promise(function(r){if(i.complete&&i.naturalWidth)return r();
-    var t=setInterval(function(){if(i.complete&&i.naturalWidth){clearInterval(t);r();}},100);});}
-  Promise.all(imgs.map(ready).concat([document.fonts.ready])).then(build);
+  var box=document.getElementById('beats');
+  P.forEach(function(p,i){
+    var s=document.createElement('section');s.className='layer beat '+(i%2?'r':'l');
+    s.innerHTML='<div class="clip"></div><div class="idx">0'+(i+1)+' / 0'+P.length+'</div>'+
+      '<h3 class="name d"><span class="mask"><i>'+p.name+'</i></span></h3><div class="kind">'+p.kind+'</div>';
+    var c=vid(p.n);s.querySelector('.clip').appendChild(c);p.el=s;p.v=c._v;box.appendChild(s);
+  });
+  var grid=document.querySelector('#s4 .grid'),gv=[];
+  P.forEach(function(p){var d=document.createElement('div'),c=vid(p.n);d.appendChild(c);grid.appendChild(d);gv.push(c._v);});
+
+  function ready(v){return new Promise(function(r){function ok(){paint(v);r();}if(v.readyState>=2)return ok();v.addEventListener('loadeddata',ok,{once:true});});}
+  var all=P.map(function(p){return p.v;}).concat(gv);
+  Promise.all(all.map(ready).concat([document.fonts.ready])).then(build);
+
+  var tl;
+  function show(sel,t){tl.set(sel,{visibility:'visible'},t);}
+  function hide(sel,t){tl.set(sel,{visibility:'hidden'},t);}
+  function wipe(t,color){
+    tl.set('#wipe',{visibility:'visible',background:color,clipPath:'inset(100% 0 0 0)'},t)
+      .to('#wipe',{clipPath:'inset(0% 0 0 0)',duration:.32,ease:'power3.in'},t)
+      .to('#wipe',{clipPath:'inset(0 0 100% 0)',duration:.34,ease:'power3.out'},t+.34)
+      .set('#wipe',{visibility:'hidden'},t+.7);
+  }
 
   function build(){
-    var tl=gsap.timeline({defaults:{ease:'power3.out'}});
-    // intro
-    tl.from('.top',{opacity:0,y:-14,duration:.6},.1)
-      .from('.intro .line i',{yPercent:110,duration:1,stagger:.14,ease:'power4.out'},.25)
-      .from('.intro p',{opacity:0,y:20,duration:.7},.9)
-      .to('.intro',{y:-80,opacity:0,duration:.5,ease:'power2.in'},2.9);
-    var S=3.3,D=3.7;
+    tl=gsap.timeline({defaults:{ease:'power3.out'}});
+    // 1: one word at a time, then the line
+    var w=document.querySelectorAll('#s1 .word');
+    show('#s1',0);
+    [0,.75,1.5].forEach(function(t,i){
+      show(w[i],t+.15);
+      tl.from(w[i],{scale:1.25,opacity:0,duration:.35,ease:'power4.out'},t+.15);
+      hide(w[i],t+.85);
+    });
+    show('#s1 .sentence',2.35);
+    tl.from('#s1 .sentence .mask i',{yPercent:110,duration:.75,stagger:.1,ease:'power4.out'},2.35);
+    wipe(3.9,'#5B3CF5');
+    hide('#s1',4.24);
+
+    // 2: what I make, with a word slot
+    show('#s2',4.24);
+    tl.from('#s2 .lead .mask i',{yPercent:110,duration:.7,ease:'power4.out'},4.3)
+      .from('#s2 .tick',{opacity:0,y:20,duration:.5},4.6);
+    var sl=document.querySelectorAll('#s2 .slot span');
+    sl.forEach(function(s,i){
+      var t=4.7+i*.52;
+      tl.set(s,{visibility:'visible'},t).fromTo(s,{yPercent:100},{yPercent:0,duration:.28,ease:'power3.out'},t);
+      if(i<sl.length-1)tl.to(s,{yPercent:-100,duration:.26,ease:'power3.in'},t+.4).set(s,{visibility:'hidden'},t+.66);
+    });
+
+    // 3: project beats
+    var S=7.6,D=2.9;
+    hide('#s2',S);
     P.forEach(function(p,i){
-      var t=S+i*D,el=p.el,sc=el.querySelector('.scroll'),view=el.querySelector('.view');
-      var travel=Math.min(sc.offsetHeight-view.offsetHeight,700);
-      tl.set(el,{visibility:'visible'},t)
-        .from(el.querySelector('.blob'),{scale:.7,rotate:-14,opacity:0,duration:.9},t)
-        .from(el.querySelector('.frame'),{y:140,opacity:0,duration:.85},t+.05)
-        .from(el.querySelectorAll('.kind,h2,p'),{y:36,opacity:0,duration:.7,stagger:.08},t+.15)
-        .to(sc,{y:-travel,duration:1.9,ease:'power2.inOut'},t+1.55);
+      var t=S+i*D,el=p.el,dir=i%2?1:-1;
+      show(el,t);vids.push({el:p.v,start:t});
+      tl.fromTo(el.querySelector('.clip'),{clipPath:'inset(100% 0 0 0 round 36px)',y:60},{clipPath:'inset(0% 0 0 0 round 36px)',y:0,duration:.6,ease:'power3.out'},t)
+        .from(el.querySelector('.mask i'),{yPercent:110,duration:.6,ease:'power4.out'},t+.12)
+        .from(el.querySelectorAll('.kind,.idx'),{opacity:0,y:24,duration:.5,stagger:.06},t+.25);
       if(i<P.length-1){
-        tl.to(el.querySelectorAll('.frame,.txt'),{y:-70,opacity:0,duration:.4,ease:'power2.in'},t+D-.4)
-          .to(el.querySelector('.blob'),{scale:.8,opacity:0,duration:.4,ease:'power2.in'},t+D-.4)
-          .set(el,{visibility:'hidden'},t+D);
+        tl.to(el.querySelector('.clip'),{x:dir*-120,opacity:0,duration:.3,ease:'power2.in'},t+D-.3)
+          .to(el.querySelectorAll('.name,.kind,.idx'),{y:-50,opacity:0,duration:.3,ease:'power2.in'},t+D-.3);
+        hide(el,t+D);
       }
     });
-    var E=S+P.length*D;
-    tl.set('.end',{visibility:'visible'},E)
-      .fromTo('.end',{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:.7,ease:'power3.inOut'},E)
-      .from('.end .line i',{yPercent:110,duration:.9,stagger:.12,ease:'power4.out'},E+.35)
-      .from('.end p',{opacity:0,y:20,duration:.6},E+.8)
-      .from('.cta',{scale:.6,opacity:0,duration:.7,ease:'back.out(1.8)'},E+1.05)
-      .from('.url',{opacity:0,duration:.5},E+1.4)
-      .to({}, {duration:1.6});
+    var G=S+P.length*D;
+    wipe(G-.36,'#F4F2FF');
+    hide(P[P.length-1].el,G);
+
+    // 4: grid of everything
+    show('#s4',G);
+    tl.from('#s4 h2 .mask i',{yPercent:110,duration:.7,ease:'power4.out'},G+.05)
+      .from('#s4 .grid div',{y:80,opacity:0,duration:.6,stagger:.07},G+.2)
+      .from('#s4 .stats p',{y:40,opacity:0,duration:.55,stagger:.12},G+.9);
+    gv.forEach(function(v){vids.push({el:v,start:G});});
+    var E=G+4.6;
+    wipe(E-.36,'#140F2E');
+    hide('#s4',E);
+
+    // 5: end card
+    show('#s5',E);
+    tl.from('#s5 h2 .mask i',{yPercent:110,duration:.8,ease:'power4.out'},E+.05)
+      .from('#s5 p',{opacity:0,y:30,duration:.6},E+.45)
+      .from('#s5 .cta',{scale:.6,opacity:0,duration:.7,ease:'back.out(1.8)'},E+.8)
+      .from('#s5 .url',{opacity:0,duration:.5},E+1.15)
+      .to({},{duration:2.2});
+
     window.REEL_LENGTH=tl.duration();
+    // keep each clip in step with the timeline, frame by frame
+    window.REEL_SYNC=function(){
+      var now=tl.time(),jobs=[];
+      vids.forEach(function(o){
+        var v=o.el,sec=v._c.closest('section');
+        if(!sec||getComputedStyle(sec).visibility==='hidden'||now<o.start)return;
+        var target=((now-o.start)+0.3)%Math.max(.5,v.duration-.05);
+        if(Math.abs(v.currentTime-target)<0.001){paint(v);return;}
+        jobs.push(new Promise(function(r){v.addEventListener('seeked',function(){paint(v);r();},{once:true});v.currentTime=target;}));
+      });
+      return Promise.all(jobs);
+    };
     window.REEL_READY=true;
-    document.body.addEventListener('click',function(){tl.restart();});
+    var live=!/[?&]video/.test(location.search);
+    if(live){ // playing in a normal browser: just play the clips
+      all.forEach(function(v){v.loop=true;v.play().catch(function(){});});
+      (function loop(){all.forEach(paint);requestAnimationFrame(loop);})();
+      document.body.addEventListener('click',function(){tl.restart();});
+    }
   }
 })();
 </script>
