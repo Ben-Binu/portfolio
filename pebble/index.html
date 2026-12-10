@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pebble · a pet rock that grows moss when you show up</title>
+<meta name="description" content="Pebble is a concept habit app: check in each day and your pet rock grows a tuft of moss. Designed and built by Ben Binu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  warm, a little silly, never naggy
+   IDEA   a pet rock on a windowsill that grows moss when you keep promises
+   PICTURE the pebble creature, large, with real moss tufts that accumulate
+   COLOUR lichen #D4F25C field, moss #2F5A2B, stone #F1EDE4, clay #E2774A for the one alert
+   TYPE   Gabarito for display, Figtree for UI */
+:root{--lichen:#D4F25C;--lichen2:#C2E24A;--moss:#2F5A2B;--moss2:#447A3B;--stone:#F1EDE4;--paper:#FBF9F4;--ink:#1D2219;--ink2:#5D6356;--line:#E2DDD1;--clay:#E2774A;--rock:#A7A398;--rock2:#8C887E}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font:16px/1.45 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--lichen)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--moss);outline-offset:2px;border-radius:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- landing (desktop) ---------- */
+.land{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:48px;padding:48px max(5vw,24px);position:relative;overflow:hidden}
+.land::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .3 0 0 0 0 .1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.stones{position:absolute;inset:0;pointer-events:none}
+.stones span{position:absolute;border-radius:48% 52% 45% 55%/55% 50% 50% 45%;background:#C7E64E;box-shadow:inset -14px -18px 0 rgba(47,90,43,.12)}
+.land::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 50% at 70% 30%,rgba(255,255,255,.35),transparent 70%),
+  radial-gradient(50% 40% at 15% 85%,rgba(47,90,43,.18),transparent 70%);pointer-events:none}
+.land .copy{position:relative;max-width:30ch}
+.land h1{font:900 clamp(56px,7vw,104px)/.92 Gabarito,sans-serif;letter-spacing:-.03em;margin:0;color:var(--moss)}
+.land p{font-size:19px;color:#2d3a22;margin:18px 0 0}
+.land .by{font-size:14px;color:#3f4f2e;margin-top:30px}
+.land .by a{color:var(--moss);font-weight:700}
+.land .note{position:relative;font-size:15px;color:#33402a;max-width:24ch;justify-self:start}
+.land .note b{display:block;font:800 22px Gabarito;color:var(--moss);margin-bottom:6px}
+.devwrap{width:calc(390px*var(--s,1));height:calc(844px*var(--s,1));position:relative}
+.device{position:absolute;left:0;top:0;transform:scale(var(--s,1));transform-origin:top left;width:390px;height:844px;border-radius:58px;background:#151812;padding:12px;box-shadow:0 60px 120px -40px rgba(31,48,12,.55),0 0 0 2px #2a2f24 inset}
+.device iframe{width:100%;height:100%;border:0;border-radius:46px;background:var(--stone);display:block}
+.device .notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:118px;height:32px;border-radius:20px;background:#0b0d09;z-index:2}
+@media (max-width:980px){.land{grid-template-columns:1fr;justify-items:center;text-align:center}.land .note{justify-self:center}.land .copy{max-width:36ch}}
+
+/* ---------- app ---------- */
+.app{max-width:430px;margin:0 auto;min-height:100vh;background:var(--stone);position:relative;padding:54px 20px 110px}
+.top{display:flex;justify-content:space-between;align-items:flex-end}
+.top small{display:block;font-weight:600;color:var(--ink2);font-size:14px}
+.top h2{font:800 30px/1.05 Gabarito;margin:2px 0 0;letter-spacing:-.02em}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--moss);color:var(--lichen);display:grid;place-items:center;font:800 17px Gabarito}
+
+.pet{margin-top:18px;background:var(--lichen);border-radius:30px;padding:18px 18px 16px;position:relative;overflow:hidden}
+.pet::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-30px;height:70px;background:var(--lichen2);border-radius:50%}
+.pet .meta{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+.pet .meta b{font:800 18px Gabarito}
+.pet .meta span{font-size:13px;font-weight:700;background:rgba(255,255,255,.55);padding:5px 10px;border-radius:99px}
+.stage{height:190px;position:relative;z-index:1;display:grid;place-items:end center}
+#rock{width:200px;height:170px;overflow:visible}
+#rock .body{transform-origin:100px 150px;transform-box:view-box}
+.bounce{animation:bounce .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bounce{0%{transform:scale(1,1)}30%{transform:scale(1.08,.9)}60%{transform:scale(.95,1.07)}100%{transform:scale(1,1)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.tuft{transform-box:fill-box;transform-origin:50% 100%}
+.tuft.new{animation:sprout .9s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes sprout{from{transform:scale(0)}to{transform:scale(1)}}
+.pet .say{position:relative;z-index:2;font-weight:600;font-size:15px;margin-top:6px;min-height:22px}
+
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:24px 2px 10px}
+.sec h3{font:800 20px Gabarito;margin:0}
+.sec span{font-size:14px;color:var(--ink2);font-weight:600}
+.habits{display:grid;gap:10px}
+.habit{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:12px 12px 12px 14px;transition:background .3s,border-color .3s}
+.habit .ic{width:44px;height:44px;border-radius:14px;background:var(--stone);display:grid;place-items:center;flex:none}
+.habit .ic svg{width:24px;height:24px}
+.habit .tx{flex:1}
+.habit .tx b{display:block;font-weight:700;font-size:16px}
+.habit .tx small{font-size:13px;color:var(--ink2);font-weight:500}
+.chk{width:48px;height:48px;border-radius:50%;border:2.5px solid var(--line);display:grid;place-items:center;flex:none;transition:all .25s}
+.chk svg{width:22px;height:22px;opacity:0;transform:scale(.4);transition:all .25s}
+.habit.done{background:#EEF6D6;border-color:#D7E9A5}
+.habit.done .chk{background:var(--moss);border-color:var(--moss)}
+.habit.done .chk svg{opacity:1;transform:none}
+
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;width:min(390px,calc(100% - 40px));background:var(--ink);border-radius:26px;display:flex;align-items:center;justify-content:space-around;padding:8px;z-index:5}
+.nav button{color:#B9BDB2;font-weight:600;font-size:13px;display:grid;justify-items:center;gap:2px;padding:8px 14px;border-radius:18px;min-width:64px}
+.nav button svg{width:22px;height:22px}
+.nav button[aria-current=page]{color:var(--ink);background:var(--lichen)}
+.nav .add{background:var(--lichen);color:var(--ink);width:52px;height:52px;min-width:0;padding:0;border-radius:50%;place-items:center}
+
+.toast{position:fixed;left:50%;top:max(56px,env(safe-area-inset-top));transform:translate(-50%,-140%);background:var(--ink);color:#fff;font-weight:700;padding:10px 16px;border-radius:99px;display:flex;gap:8px;align-items:center;z-index:9;transition:transform .45s cubic-bezier(.2,1.3,.4,1);white-space:nowrap;font-size:15px}
+.toast.on{transform:translate(-50%,0)}
+.toast i{width:10px;height:10px;border-radius:50%;background:var(--lichen)}
+
+/* week */
+.view[hidden]{display:none}
+.wk{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:16px;margin-top:18px}
+.wk table{width:100%;border-collapse:collapse}
+.wk th{font-size:12px;color:var(--ink2);font-weight:700;padding:0 0 8px}
+.wk td{padding:7px 0;text-align:center}
+.wk td:first-child{text-align:left;font-weight:600;font-size:14px;white-space:nowrap;padding-right:6px;max-width:108px;overflow:hidden;text-overflow:ellipsis}
+.dot{width:20px;height:20px;border-radius:50%;background:var(--stone);display:inline-block;border:1.5px solid var(--line)}
+.dot.y{background:var(--moss2);border-color:var(--moss2)}
+.dot.t{box-shadow:0 0 0 3px var(--lichen)}
+.big{font:800 44px/1 Gabarito;letter-spacing:-.02em;margin:22px 2px 2px;color:var(--moss)}
+.bigsub{margin:0 2px;color:var(--ink2);font-weight:600}
+.bars{display:flex;gap:8px;align-items:flex-end;height:120px;margin-top:18px;padding:0 4px}
+.bars div{flex:1;background:var(--moss2);border-radius:10px 10px 4px 4px;position:relative}
+.bars div.l{background:var(--lichen)}
+.bars span{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-size:12px;font-weight:700;color:var(--ink2)}
+.alert{margin-top:36px;background:#FBE3D6;color:#7A3417;border-radius:20px;padding:14px 16px;font-weight:600;font-size:15px;display:flex;gap:10px;align-items:center}
+.alert i{width:10px;height:10px;border-radius:50%;background:var(--clay);flex:none}
+
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(20,24,16,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:7}
+.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:min(430px,100%);background:var(--paper);border-radius:30px 30px 0 0;padding:14px 20px 30px;z-index:8;transition:transform .45s cubic-bezier(.2,1,.3,1)}
+.open .scrim{opacity:1;pointer-events:auto}.open .sheet{transform:translate(-50%,0)}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+.sheet h3{font:800 22px Gabarito;margin:0 0 12px}
+.sheet input{width:100%;font:600 17px Figtree;padding:15px 16px;border-radius:16px;border:1.5px solid var(--line);background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.chips button{background:var(--stone);border-radius:99px;padding:9px 14px;font-weight:600;font-size:14px}
+.cta{width:100%;background:var(--moss);color:#fff;font-weight:700;font-size:17px;padding:16px;border-radius:18px}
+.cta:disabled{opacity:.4}
+.concept{font-size:12px;color:var(--ink2);text-align:center;margin-top:22px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<template id="tLand">
+  <main class="land"><div class="stones" aria-hidden="true"><span style="width:220px;height:150px;left:-60px;top:8%"></span><span style="width:140px;height:96px;right:6%;bottom:10%"></span><span style="width:90px;height:62px;left:34%;bottom:-20px"></span><span style="width:120px;height:80px;right:-30px;top:12%"></span></div>
+    <div class="copy">
+      <h1>Pebble</h1>
+      <p>A habit app with a pet rock. Keep a promise to yourself and it grows a tuft of moss. Miss a few days and it just waits for you.</p>
+      <p class="by">Concept app, designed and built by <a href="https://contra.com/ben_binu_1" target="_blank" rel="noopener">Ben Binu</a>. Pebble is not a real company.</p>
+    </div>
+    <div class="devwrap"><div class="device" aria-label="Live Pebble prototype"><span class="notch"></span><iframe title="Pebble app" src="?app"></iframe></div></div>
+    <div class="note"><b>It really works.</b>Tap the circles to check in, open Week to see your moss add up, or add your own habit.</div>
+  </main>
+</template>
+
+<template id="tApp">
+  <div class="app" id="app">
+    <section class="view" id="vToday">
+      <header class="top"><div><small id="today"></small><h2>Morning, Maya</h2></div><div class="avatar" aria-hidden="true">M</div></header>
+      <div class="pet">
+        <div class="meta"><b>Pebble</b><span id="mossCount"></span></div>
+        <div class="stage"><svg id="rock" viewBox="0 0 200 170" role="img" aria-label="Pebble, your pet rock"></svg></div>
+        <div class="say" id="say" aria-live="polite"></div>
+      </div>
+      <div class="sec"><h3>Today</h3><span id="left"></span></div>
+      <div class="habits" id="habits"></div>
+    </section>
+    <section class="view" id="vWeek" hidden>
+      <header class="top"><div><small>This week</small><h2>Pebble's moss</h2></div><div class="avatar" aria-hidden="true">M</div></header>
+      <p class="big" id="wkBig"></p><p class="bigsub" id="wkSub"></p>
+      <div class="bars" id="bars"></div>
+      <div class="alert" id="alert"></div>
+      <div class="wk"><table id="grid"></table></div>
+      <p class="concept">Concept prototype. Your check-ins are saved on this device only.</p>
+    </section>
+    <nav class="nav" aria-label="Pebble">
+      <button data-v="vToday" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Today</button>
+      <button class="add" id="addBtn" aria-label="Add a habit"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button data-v="vWeek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Week</button>
+    </nav>
+    <div class="toast" id="toast" role="status"><i></i><span id="toastT"></span></div>
+    <div class="scrim" id="scrim"></div>
+    <form class="sheet" id="sheet" aria-label="Add a habit">
+      <div class="grab"></div><h3>New habit</h3>
+      <label for="hName" style="position:absolute;left:-9999px">Habit name</label>
+      <input id="hName" placeholder="e.g. Read 10 pages" maxlength="28" autocomplete="off">
+      <div class="chips" id="chips"></div>
+      <button class="cta" id="hAdd" type="submit" disabled>Add habit</button>
+    </form>
+  </div>
+</template>
+
+<script>
+{
+const isApp = new URLSearchParams(location.search).has('app') || (window.innerWidth < 700 && !window.PEBBLE_LANDING);
+const root = document.getElementById('root');
+root.append(document.getElementById(isApp ? 'tApp' : 'tLand').content.cloneNode(true));
+if (!isApp) { const fit = () => document.documentElement.style.setProperty('--s', Math.min(1, (innerHeight - 56) / 844).toFixed(3)); fit(); addEventListener('resize', fit); }
+if (isApp) {
+  document.body.style.background = 'var(--stone)';
+  const ICONS = {
+    water:'<path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/>',
+    walk:'<circle cx="13" cy="4.5" r="2"/><path d="M9 21l2.5-6.5L14 16v5M8 11l3-3 3 2 3 1M11.5 14.5L13 9"/>',
+    read:'<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>',
+    sleep:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
+    leaf:'<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"/>'
+  };
+  const PRESET = [['Drink 2 litres of water','water'],['10 minute walk','walk'],['Read 10 pages','read'],['In bed by 11','sleep']];
+  const KEY = 'pebble.v1';
+  const dayKey = d => d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+  const today = new Date(); const tk = dayKey(today);
+  // seed a believable past week so the prototype opens mid-use
+  function seed() {
+    const s = { habits: PRESET.map(([n,i]) => ({ n, i })), log: {} };
+    const pattern = [[1,0,0,1],[1,0,0,0],[1,1,0,0],[0,0,1,0],[1,0,0,1],[1,0,1,0]];
+    for (let k = 6; k >= 1; k--) { const d = new Date(today); d.setDate(d.getDate() - k); s.log[dayKey(d)] = pattern[6-k].map(Boolean); }
+    s.log[tk] = [true,false,false,false];
+    return s;
+  }
+  let S; try { S = JSON.parse(localStorage.getItem(KEY)) || seed(); } catch (e) { S = seed(); }
+  if (window.PEBBLE_FRESH) S = seed();
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  const logFor = k => { if (!S.log[k]) S.log[k] = S.habits.map(() => false); while (S.log[k].length < S.habits.length) S.log[k].push(false); return S.log[k]; };
+  const total = () => Object.values(S.log).reduce((a, r) => a + r.filter(Boolean).length, 0);
+
+  // ---------- the rock ----------
+  const rock = document.getElementById('rock');
+  const SPOTS = [[70,58],[96,50],[122,56],[58,72],[142,70],[84,46],[110,46],[134,60],[66,64],[100,58],[48,86],[152,86],[80,62],[120,64],[90,40],[112,40],[44,100],[156,100]];
+  function tuftSVG(i, isNew) {
+    const [x, y] = SPOTS[i % SPOTS.length], s = 0.8 + ((i*37)%5)/10, c = ['#447A3B','#5B9343','#3A6B33','#6FA84C'][i%4];
+    return `<g transform="translate(${x} ${y}) scale(${s})"><g class="tuft${isNew?' new':''}"><circle cx="-5" cy="0" r="7" fill="${c}"/><circle cx="5" cy="-1" r="8" fill="${c}"/><circle cx="0" cy="-7" r="7" fill="${c}"/><circle cx="2" cy="-4" r="3" fill="#B6DC6A" opacity=".7"/></g></g>`;
+  }
+  let shown = 0;
+  function drawRock(newOne) {
+    const n = Math.min(total(), SPOTS.length);
+    let moss = ''; for (let i = 0; i < n; i++) moss += tuftSVG(i, newOne && i === n - 1);
+    rock.innerHTML = `<ellipse cx="100" cy="160" rx="78" ry="9" fill="rgba(47,90,43,.22)"/>
+    <g class="body${newOne?' bounce':''}">
+      <path d="M22 118c-4-42 30-76 80-76s80 32 76 74c-3 30-38 40-78 40s-75-8-78-38z" fill="#A7A398"/>
+      <path d="M26 128c10 18 40 26 74 26s66-6 76-26c-4 20-36 30-76 30s-68-10-74-30z" fill="#8C887E"/>
+      <path d="M54 66c12-10 28-15 44-15" stroke="#C4C0B5" stroke-width="7" stroke-linecap="round" fill="none"/>
+      ${moss}
+      <g><ellipse class="eye" cx="78" cy="106" rx="7" ry="9" fill="#1D2219"/><ellipse class="eye" cx="122" cy="106" rx="7" ry="9" fill="#1D2219"/>
+      <circle cx="80.5" cy="102.5" r="2.4" fill="#fff"/><circle cx="124.5" cy="102.5" r="2.4" fill="#fff"/></g>
+      <ellipse cx="64" cy="121" rx="8" ry="4.5" fill="#E2A08B" opacity=".55"/><ellipse cx="136" cy="121" rx="8" ry="4.5" fill="#E2A08B" opacity=".55"/>
+      <path d="M93 120q7 6 14 0" stroke="#1D2219" stroke-width="3" stroke-linecap="round" fill="none"/>
+    </g>`;
+    document.getElementById('mossCount').textContent = n + (n === 1 ? ' tuft of moss' : ' tufts of moss');
+    shown = n;
+  }
+
+  // ---------- today ----------
+  const list = document.getElementById('habits');
+  const LINES = ['Pebble looks a little greener.','A fresh tuft. Pebble approves.','Moss, glorious moss.','Pebble did a tiny wiggle.'];
+  function streak(i) { let c = 0; const d = new Date(today); for (;;) { const r = S.log[dayKey(d)]; if (r && r[i]) { c++; d.setDate(d.getDate()-1); } else break; } return c; }
+  function renderToday() {
+    document.getElementById('today').textContent = today.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+    const r = logFor(tk);
+    list.innerHTML = S.habits.map((h, i) => {
+      const st = streak(i);
+      return `<div class="habit${r[i]?' done':''}"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2F5A2B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS[h.i]||ICONS.leaf}</svg></div>
+      <div class="tx"><b></b><small>${st ? st + (st === 1 ? ' day' : ' days') + ' in a row' : 'Start a streak today'}</small></div>
+      <button class="chk" data-i="${i}" aria-pressed="${r[i]}" aria-label=""><svg viewBox="0 0 24 24" fill="none" stroke="#D4F25C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>`;
+    }).join('');
+    list.querySelectorAll('.habit').forEach((el, i) => { el.querySelector('b').textContent = S.habits[i].n; el.querySelector('.chk').setAttribute('aria-label', 'Check in: ' + S.habits[i].n); });
+    const left = r.filter(x => !x).length;
+    document.getElementById('left').textContent = left ? left + ' to go' : 'All done';
+    document.getElementById('say').textContent = left ? 'Check in and Pebble grows a little moss.' : 'Everything done. Pebble is thriving.';
+  }
+  let tt;
+  function toast(t) { const el = document.getElementById('toast'); document.getElementById('toastT').textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 1800); }
+  list.addEventListener('click', e => {
+    const b = e.target.closest('.chk'); if (!b) return;
+    const i = +b.dataset.i, r = logFor(tk); r[i] = !r[i]; save(); renderToday();
+    if (r[i]) { drawRock(true); toast('+1 tuft of moss'); document.getElementById('say').textContent = LINES[total() % LINES.length]; }
+    else drawRock(false);
+  });
+  window.PEBBLE_CHECK = i => list.querySelectorAll('.chk')[i]?.click();
+
+  // ---------- week ----------
+  function renderWeek() {
+    const days = []; for (let k = 6; k >= 0; k--) { const d = new Date(today); d.setDate(d.getDate()-k); days.push(d); }
+    const counts = days.map(d => (S.log[dayKey(d)] || []).filter(Boolean).length);
+    const sum = counts.reduce((a, b) => a + b, 0);
+    document.getElementById('wkBig').textContent = '+' + sum + ' tufts';
+    document.getElementById('wkSub').textContent = 'Pebble grew ' + sum + ' tufts of moss in the last 7 days.';
+    const max = Math.max(4, ...counts);
+    document.getElementById('bars').innerHTML = days.map((d, k) => `<div class="${k===6?'l':''}" style="height:${Math.max(6, counts[k]/max*100)}%"><span>${d.toLocaleDateString('en-GB',{weekday:'narrow'})}</span></div>`).join('');
+    const weakest = S.habits.map((h, i) => [i, days.filter(d => (S.log[dayKey(d)]||[])[i]).length]).sort((a, b) => a[1] - b[1])[0];
+    document.getElementById('alert').innerHTML = '<i></i><span></span>';
+    document.getElementById('alert').querySelector('span').textContent = S.habits[weakest[0]].n + ' needs some love: ' + weakest[1] + ' of 7 days.';
+    const g = document.getElementById('grid');
+    g.innerHTML = '<tr><th></th>' + days.map(d => `<th>${d.toLocaleDateString('en-GB',{weekday:'narrow'})}</th>`).join('') + '</tr>' +
+      S.habits.map((h, i) => '<tr><td></td>' + days.map((d, k) => `<td><span class="dot${(S.log[dayKey(d)]||[])[i]?' y':''}${k===6?' t':''}"></span></td>`).join('') + '</tr>').join('');
+    g.querySelectorAll('tr').forEach((tr, r) => { if (r) { tr.firstChild.textContent = S.habits[r-1].n; tr.firstChild.title = S.habits[r-1].n; } });
+  }
+
+  // ---------- nav + sheet ----------
+  const app = document.getElementById('app');
+  function show(v) { document.querySelectorAll('.view').forEach(x => x.hidden = x.id !== v); document.querySelectorAll('.nav [data-v]').forEach(b => b.toggleAttribute('aria-current', b.dataset.v === v)); document.querySelectorAll('.nav [data-v]').forEach(b => b.dataset.v === v ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current')); if (v === 'vWeek') renderWeek(); scrollTo(0, 0); }
+  document.querySelectorAll('.nav [data-v]').forEach(b => b.addEventListener('click', () => show(b.dataset.v)));
+  window.PEBBLE_SHOW = show;
+  const sheet = document.getElementById('sheet'), name = document.getElementById('hName'), addB = document.getElementById('hAdd');
+  const chips = ['Stretch for 5 minutes','No phone after 10','Journal one line','Call someone'];
+  document.getElementById('chips').innerHTML = chips.map(c => `<button type="button"></button>`).join('');
+  document.querySelectorAll('#chips button').forEach((b, i) => { b.textContent = chips[i]; b.onclick = () => { name.value = chips[i]; addB.disabled = false; }; });
+  const openSheet = o => { app.classList.toggle('open', o); if (o) setTimeout(() => name.focus(), 300); };
+  document.getElementById('addBtn').onclick = () => openSheet(true);
+  document.getElementById('scrim').onclick = () => openSheet(false);
+  addEventListener('keydown', e => { if (e.key === 'Escape') openSheet(false); });
+  name.addEventListener('input', () => addB.disabled = !name.value.trim());
+  sheet.addEventListener('submit', e => { e.preventDefault(); const n = name.value.trim(); if (!n) return; S.habits.push({ n, i: 'leaf' }); Object.values(S.log).forEach(r => r.push(false)); save(); name.value = ''; addB.disabled = true; openSheet(false); show('vToday'); renderToday(); toast('Added: ' + n); });
+  window.PEBBLE_SHEET = openSheet;
+
+  renderToday(); drawRock(false);
+}
+}
+</script>
+</body>
+</html>
