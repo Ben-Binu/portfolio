@@ -737,8 +737,9 @@ async function useImage(img, preset) {
 async function pickSample(id) {
   if (id === 'custom') { await useImage(S.custom.img, { imgId: 'custom' }); return; }
   const s = SAMPLES.find(x => x.id === id);
-  let img; try { img = await s.load(); } catch (e) { status('That sample couldn\u2019t load. Try your own screenshot.'); return; }
+  let img; try { img = await s.load(); } catch (e) { status('That sample couldn\u2019t load. Try your own screenshot.'); return false; }
   await useImage(img, { imgId: id, frame: s.frame, addr: s.addr, motion: s.motion, scene: s.scene, title: s.title, sub: s.sub, tone: 'light', colour: s.colour });
+  return true;
 }
 async function useFile(file) {
   if (!file || !file.type.startsWith('image/')) { status('That file isn’t an image. Try a PNG, JPG or WebP.'); return; }
@@ -850,7 +851,8 @@ addEventListener('keydown', e => { if (e.code === 'Space' && !/INPUT|TEXTAREA|BU
 (async () => {
   buildControls(); buildSamples(); setPlaying(playing);
   try { await Promise.race([Promise.all([document.fonts.load('700 40px "Funnel Display"'), document.fonts.load('500 20px "Funnel Sans"')]), sleep(2500)]); } catch (e) {}
-  await pickSample('unjumble');
+  for (const s of SAMPLES) { if (await pickSample(s.id)) break; }
+  setChecked($('#samples'), S.imgId); status('');
   requestAnimationFrame(loop);
   window.PLINTH = { S, render, layout: () => L, exportMP4, pickSample, setPlaying, refresh, useImage, loadImage, set: (k, v) => { S[k] = v; } };
 })();
