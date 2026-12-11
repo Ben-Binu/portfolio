@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plinth: animated covers from your screenshots</title>
+<meta name="description" content="Drop in a screenshot, pick a frame, a scene and a motion, and download an animated MP4 cover for Contra, Dribbble or Product Hunt. Free, and your images never leave your browser.">
+<meta property="og:title" content="Plinth: animated covers from your screenshots">
+<meta property="og:description" content="Turn a screenshot into an animated cover. Free, and nothing leaves your browser.">
+<meta property="og:image" content="https://ben-binu.github.io/portfolio/shots/plinth-1-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#E4E6E9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='9' y='5' width='14' height='14' rx='3' fill='%23FF4F1A'/%3E%3Crect x='4' y='21' width='24' height='6' rx='2' fill='%23121316'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700;800&family=Funnel+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#E4E6E9; --panel:#F7F8F9; --line:#D2D5DA; --line-2:#E3E5E8;
+  --ink:#121316; --ink-2:#3A3E46; --muted:#6A707A; --accent:#FF4F1A; --accent-ink:#fff;
+  --r:10px; --rail:372px;
+  --ui:"Funnel Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Funnel Display","Funnel Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--page);color:var(--ink);font:15px/1.45 var(--ui);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:inherit}
+
+/* Header */
+.top{height:64px;display:flex;align-items:center;gap:20px;padding:0 22px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none}
+.brand svg{width:26px;height:26px;display:block}
+.brand span{font:800 25px/1 var(--display);letter-spacing:-.03em}
+.tag{margin:0;color:var(--ink-2);font-size:14.5px}
+.tag b{font-weight:600;color:var(--ink)}
+.by{margin-left:auto;font-size:14px;font-weight:600;text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);white-space:nowrap}
+.by:hover{border-color:var(--ink)}
+
+/* App */
+.app{display:grid;grid-template-columns:minmax(0,1fr) var(--rail);height:calc(100vh - 64px);height:calc(100dvh - 64px)}
+.stage{display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0;min-height:0}
+.stage-inner{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:32px 32px 18px;min-height:0;position:relative}
+#out{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:6px;background:#fff;
+  box-shadow:0 1px 2px rgba(18,19,22,.08),0 18px 50px -12px rgba(18,19,22,.28)}
+.stage-bar{display:flex;align-items:center;gap:14px;padding:0 32px 22px;flex-wrap:wrap}
+.samples{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sample{display:flex;align-items:center;gap:9px;padding:5px 12px 5px 5px;border:1px solid var(--line);border-radius:999px;background:var(--panel);cursor:pointer;font-size:13.5px;font-weight:500}
+.sample img{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:top;display:block;background:#ddd}
+.sample[aria-checked="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.sample.add{padding:5px 14px;gap:6px}
+.sample.add svg{width:16px;height:16px}
+.play{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px 7px 11px;cursor:pointer;font-size:13.5px;font-weight:600}
+.play svg{width:14px;height:14px}
+
+/* Rail */
+.rail{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:6px 22px 28px}
+.group{padding:16px 0;border-bottom:1px solid var(--line-2)}
+.group:last-of-type{border-bottom:0}
+.group h2{font:600 13px/1.2 var(--ui);color:var(--muted);margin:0 0 11px;display:flex;justify-content:space-between;align-items:baseline}
+.group h2 small{font-weight:500;font-size:12.5px;color:var(--muted)}
+.hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+.upload{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border:1.5px dashed #B9BEC6;border-radius:var(--r);background:#fff;font-weight:600;font-size:14px;cursor:pointer}
+.upload:hover{border-color:var(--ink)}
+.upload svg{width:18px;height:18px}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;cursor:pointer;font-size:13.5px;font-weight:500;line-height:1.15;text-align:left}
+.chip small{display:block;color:var(--muted);font-size:11.5px;font-weight:400;margin-top:2px}
+.chip[aria-checked="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip[aria-checked="true"] small{color:#B9BDC4}
+
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.tile{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 4px 7px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12.5px;font-weight:500}
+.tile svg{width:34px;height:26px;color:var(--ink-2)}
+.tile[aria-checked="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.scenes{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.scene{border:0;background:none;padding:0;cursor:pointer;text-align:left;font-size:12px;font-weight:500;color:var(--ink-2)}
+.scene canvas{display:block;width:100%;aspect-ratio:4/3;border-radius:8px;border:1px solid var(--line);margin-bottom:5px}
+.scene[aria-checked="true"] canvas{outline:2px solid var(--ink);outline-offset:1px}
+.scene[aria-checked="true"]{color:var(--ink);font-weight:600}
+
+.row{display:flex;gap:6px;align-items:center;margin-top:9px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:6px 11px;font-size:13px;font-weight:500;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-checked="true"]{background:var(--ink);color:#fff}
+.field{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;font-size:14px}
+.field::placeholder{color:#9AA0A8}
+.fieldlabel{font-size:12.5px;color:var(--muted);margin:10px 0 4px;display:block}
+
+.swatches{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,0,0,.14);cursor:pointer;padding:0}
+.sw[aria-checked="true"]{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--ink)}
+.sw.custom{position:relative;overflow:hidden;background:conic-gradient(#ff5a5a,#ffc84a,#66d17a,#4ab6ff,#8a6cff,#ff5ac8,#ff5a5a)}
+.sw.custom input{position:absolute;inset:-8px;opacity:0;cursor:pointer;width:50px;height:50px}
+.from{font-size:12.5px;color:var(--muted);margin:9px 0 0}
+
+.switch{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;font-weight:500}
+.switch input{appearance:none;width:34px;height:20px;border-radius:999px;background:#C9CDD3;position:relative;margin:0;cursor:pointer;transition:background .15s}
+.switch input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.switch input:checked{background:var(--ink)}
+.switch input:checked::after{transform:translateX(14px)}
+.labelfields[hidden]{display:none}
+
+.export{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:11px 14px;font-weight:600;font-size:14.5px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(.96)}
+.btn:disabled{opacity:.55;cursor:progress}
+.progress{height:6px;border-radius:99px;background:var(--line-2);overflow:hidden;margin-top:12px}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .1s linear}
+.status{font-size:13px;color:var(--muted);margin:8px 0 0;min-height:1.4em}
+.note{font-size:13px;color:var(--muted);margin:18px 0 0;line-height:1.5}
+.note a{color:var(--ink);font-weight:600}
+
+/* Drop overlay */
+.dropzone{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(228,230,233,.86);backdrop-filter:blur(3px)}
+.dropzone[hidden]{display:none}
+.dropzone p{font:700 30px/1.1 var(--display);letter-spacing:-.02em;padding:46px 60px;border:2px dashed var(--ink);border-radius:18px;margin:0}
+
+@media (max-width:980px){
+  :root{--rail:330px}
+  .tag{display:none}
+}
+@media (max-width:760px){
+  .top{padding:0 16px}
+  .app{display:block;height:auto}
+  .stage{position:sticky;top:0;z-index:5;background:var(--page);border-bottom:1px solid var(--line)}
+  .stage-inner{height:min(38vh,330px);padding:12px 16px 8px}
+  .stage-bar{padding:0 16px 10px;gap:8px;flex-wrap:nowrap}
+  .samples{flex-wrap:nowrap;gap:6px}
+  .sample span{display:none}
+  .sample{padding:3px}
+  .sample img{width:28px;height:28px}
+  .sample.add{padding:7px 9px}
+  .play{padding:7px 10px}
+  .play span{display:none}
+  .rail{border-left:0;padding:4px 16px 40px}
+  .tiles{grid-template-columns:repeat(4,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./" aria-label="Plinth">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="5" width="14" height="14" rx="3" fill="#FF4F1A"/><rect x="4" y="21" width="24" height="6" rx="2" fill="#121316"/></svg>
+    <span>plinth</span>
+  </a>
+  <p class="tag"><b>Turn a screenshot into an animated cover.</b> Free, and your images never leave your browser.</p>
+  <a class="by" href="https://contra.com/ben_binu_1" target="_blank" rel="noopener">Made by Ben Binu</a>
+</header>
+
+<main class="app">
+  <section class="stage" aria-label="Preview">
+    <div class="stage-inner"><canvas id="out" width="1600" height="1200" aria-label="Cover preview"></canvas></div>
+    <div class="stage-bar">
+      <div class="samples" role="radiogroup" aria-label="Screenshot" id="samples"></div>
+      <button class="play" id="play" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"/></svg><span>Pause</span></button>
+    </div>
+  </section>
+
+  <aside class="rail" aria-label="Settings">
+    <div class="group">
+      <h2>Screenshot</h2>
+      <label class="upload"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3m0 0L6 7m4-4 4 4M3 13v2.5A1.5 1.5 0 0 0 4.5 17h11a1.5 1.5 0 0 0 1.5-1.5V13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Choose an image<input type="file" id="file" accept="image/*" hidden></label>
+      <p class="hint">Or paste one with Ctrl+V, or drop it anywhere. Long full-page screenshots work best with Scroll.</p>
+    </div>
+
+    <div class="group">
+      <h2>Size</h2>
+      <div class="chips" role="radiogroup" aria-label="Size" id="sizes"></div>
+    </div>
+
+    <div class="group">
+      <h2>Frame</h2>
+      <div class="tiles" role="radiogroup" aria-label="Frame" id="frames"></div>
+      <div class="row">
+        <div class="seg" role="radiogroup" aria-label="Frame colour" id="tones"></div>
+      </div>
+      <div id="addrwrap"><label class="fieldlabel" for="addr">Address bar</label><input class="field" id="addr" placeholder="yourproduct.com" maxlength="48"></div>
+    </div>
+
+    <div class="group">
+      <h2>Scene</h2>
+      <div class="scenes" role="radiogroup" aria-label="Scene" id="scenes"></div>
+    </div>
+
+    <div class="group">
+      <h2>Colour</h2>
+      <div class="swatches" role="radiogroup" aria-label="Colour" id="swatches"></div>
+      <p class="from" id="from">The first colours come from your screenshot.</p>
+    </div>
+
+    <div class="group">
+      <h2>Motion</h2>
+      <div class="chips" role="radiogroup" aria-label="Motion" id="motions"></div>
+    </div>
+
+    <div class="group">
+      <h2>Title</h2>
+      <label class="switch"><input type="checkbox" id="labelOn"> Add a title</label>
+      <div class="labelfields" id="labelFields" hidden>
+        <label class="fieldlabel" for="title">Title</label><input class="field" id="title" maxlength="60" placeholder="Unjumble">
+        <label class="fieldlabel" for="sub">Line under it</label><input class="field" id="sub" maxlength="90" placeholder="A to-do app that sorts your brain dump">
+      </div>
+    </div>
+
+    <div class="group">
+      <h2>Download <small id="dims">1600 × 1200</small></h2>
+      <div class="seg" role="radiogroup" aria-label="Video length" id="durs"></div>
+      <div class="export">
+        <button class="btn primary" id="mp4">Download MP4</button>
+        <button class="btn" id="png">PNG</button>
+      </div>
+      <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+      <p class="status" id="status" role="status"></p>
+      <p class="note">Plinth runs entirely in your browser, so your screenshots never leave your device. It's free, made by Ben Binu, who designs and builds websites and apps. <a href="https://contra.com/ben_binu_1" target="_blank" rel="noopener">Work with me on Contra</a></p>
+    </div>
+  </aside>
+</main>
+
+<div class="dropzone" id="dropzone" hidden><p>Drop to use this image</p></div>
+
+<script type="module">
+/* ---------- small helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const TAU = Math.PI * 2, D = Math.PI / 180;
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const sine = t => .5 - .5 * Math.cos(Math.PI * t);
+const backOut = t => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function el(tag, attrs = {}, html = '') { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (html) e.innerHTML = html; return e; }
+
+/* ---------- colour ---------- */
+function hexRgb(h) { h = h.replace('#', ''); if (h.length === 3) h = [...h].map(c => c + c).join(''); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function rgbHex(r, g, b) { return '#' + [r, g, b].map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join(''); }
+function rgbHsl(r, g, b) { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b); let h = 0, s = 0; const l = (mx + mn) / 2; if (mx !== mn) { const d = mx - mn; s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h /= 6; } return [h, s, l]; }
+function hsl(h, s, l) { h = ((h % 1) + 1) % 1; s = clamp(s, 0, 1); l = clamp(l, 0, 1); const f = n => { const k = (n + h * 12) % 12, a = s * Math.min(l, 1 - l); return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); }; return rgbHex(f(0) * 255, f(8) * 255, f(4) * 255); }
+function rgba(hex, a) { const [r, g, b] = hexRgb(hex); return `rgba(${r},${g},${b},${a})`; }
+function lum(hex) { const [r, g, b] = hexRgb(hex).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; }
+
+function makePalette(base, accentHint) {
+  const [h, s, l] = rgbHsl(...hexRgb(base));
+  const dark = lum(base) < 0.2;
+  const acc = accentHint && accentHint.toLowerCase() !== base.toLowerCase() ? accentHint : hsl(h + .5, Math.max(.55, s), dark ? .62 : .52);
+  return {
+    base, dark, h, s, l,
+    light: dark ? hsl(h, s * .9, l + .1) : hsl(h, s * .95, Math.min(.975, l + .07)),
+    shade: dark ? hsl(h, s, Math.max(.02, l - .04)) : hsl(h, s * 1.02, l - .07),
+    deep: dark ? hsl(h, s * .9, Math.max(.02, l - .08)) : hsl(h, Math.min(1, s * 1.05 + .06), Math.max(.12, l - .3)),
+    accent: acc,
+    ink: dark ? '#F3F4F5' : hsl(h, Math.min(.45, s), .12),
+    night: hsl(h, Math.min(.5, s * .7), .075),
+  };
+}
+
+/* ---------- image palette (k-means on a tiny copy) ---------- */
+function extractColours(img) {
+  const c = document.createElement('canvas'), n = 56;
+  const ar = img.width / img.height;
+  c.width = n; c.height = clamp(Math.round(n / ar), 8, 220);
+  const x = c.getContext('2d', { willReadFrequently: true });
+  x.drawImage(img, 0, 0, c.width, c.height);
+  const d = x.getImageData(0, 0, c.width, c.height).data, px = [];
+  for (let i = 0; i < d.length; i += 4) px.push([d[i], d[i + 1], d[i + 2]]);
+  const R = rng(11); let cents = [];
+  for (let k = 0; k < 7; k++) cents.push(px[Math.floor(R() * px.length)].slice());
+  for (let it = 0; it < 12; it++) {
+    const sums = cents.map(() => [0, 0, 0, 0]);
+    for (const p of px) { let bi = 0, bd = 1e12; for (let k = 0; k < cents.length; k++) { const c2 = cents[k]; const dd = (p[0] - c2[0]) ** 2 + (p[1] - c2[1]) ** 2 + (p[2] - c2[2]) ** 2; if (dd < bd) { bd = dd; bi = k; } } const s = sums[bi]; s[0] += p[0]; s[1] += p[1]; s[2] += p[2]; s[3]++; }
+    cents = sums.map((s, k) => s[3] ? [s[0] / s[3], s[1] / s[3], s[2] / s[3], s[3]] : [...cents[k].slice(0, 3), 0]);
+  }
+  return cents.map(c2 => { const [h, s, l] = rgbHsl(c2[0], c2[1], c2[2]); return { hex: rgbHex(c2[0], c2[1], c2[2]), h, s, l, w: c2[3] / px.length }; })
+    .filter(c2 => c2.w > 0.004)
+    .sort((a, b) => (b.s * .8 + Math.min(b.w, .25)) - (a.s * .8 + Math.min(a.w, .25)));
+}
+function swatchesFrom(cols) {
+  const out = [], seen = [];
+  const add = hex => { const [r, g, b] = hexRgb(hex); if (seen.some(([r2, g2, b2]) => Math.abs(r - r2) + Math.abs(g - g2) + Math.abs(b - b2) < 60)) return; seen.push([r, g, b]); out.push(hex); };
+  const vivid = cols.filter(c => c.s > .2 && c.l > .12 && c.l < .9);
+  for (const c of vivid.slice(0, 3)) { add(hsl(c.h, Math.min(.7, c.s * .85), .85)); add(hsl(c.h, Math.min(.9, c.s * 1.05), clamp(c.l, .46, .62))); }
+  const accent = vivid[0] ? hsl(vivid[0].h, Math.min(.9, vivid[0].s), clamp(vivid[0].l, .45, .6)) : null;
+  return { picks: out.slice(0, 6), accent };
+}
+const PRESETS = ['#E9E7E2', '#D7E2EA', '#F2D7C9', '#17191E'];
+
+/* ---------- options ---------- */
+const SIZES = {
+  contra: [1600, 1200, 'Contra, Dribbble', '1600 × 1200'],
+  ph: [1270, 760, 'Product Hunt', '1270 × 760'],
+  og: [1200, 630, 'Link preview', '1200 × 630'],
+  square: [1080, 1080, 'Square post', '1080 × 1080'],
+  story: [1080, 1920, 'Story, reel', '1080 × 1920'],
+  wide: [1920, 1080, 'Video 16:9', '1920 × 1080'],
+};
+const FRAMES = {
+  browser: ['Browser', '<svg viewBox="0 0 34 26"><rect x="1.5" y="2" width="31" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.5 8h31" stroke="currentColor" stroke-width="1.6"/><circle cx="5.5" cy="5" r="1" fill="currentColor"/><circle cx="8.5" cy="5" r="1" fill="currentColor"/></svg>'],
+  phone: ['Phone', '<svg viewBox="0 0 34 26"><rect x="11" y="1.5" width="12" height="23" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'],
+  card: ['Card', '<svg viewBox="0 0 34 26"><rect x="3" y="4" width="28" height="18" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'],
+  none: ['None', '<svg viewBox="0 0 34 26"><rect x="3" y="4" width="28" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.5 2.5"/></svg>'],
+};
+const SCENES = {
+  studio: 'Studio', stack: 'Stack', terrazzo: 'Terrazzo',
+  riso: 'Riso', blueprint: 'Blueprint', glow: 'Glow',
+  flat: 'Flat',
+};
+const MOTIONS = {
+  drift: ['Drift', 'Slow push in'], tilt: ['Tilt', 'Turns side to side'], orbit: ['Float', 'Gentle 3D sway'],
+  angle: ['Angle', 'Tilted back in 3D'], scroll: ['Scroll', 'Scrolls the page'], rise: ['Rise', 'Slides up into place'], still: ['Still', 'No movement'],
+};
+const DURS = [5, 8, 12];
+
+/* samples reuse the screenshots the portfolio build already makes in ../shots */
+const SHOTS = '../shots/';
+async function stitchPage(n) { // rebuild a full page from the build's top shot (1600px viewport) and the rest of the page
+  const [top, rest] = await Promise.all([loadImage(SHOTS + n + '-1-cover.jpg'), loadImage(SHOTS + n + '-2-page.jpg')]);
+  const W = rest.width, k = W / top.width, y0 = Math.round(1100 * W / 1600);
+  const c = document.createElement('canvas'); c.width = W; c.height = y0 + rest.height;
+  const x = c.getContext('2d'); x.drawImage(rest, 0, y0); x.drawImage(top, 0, 0, W, top.height * k); return c;
+}
+async function phoneScreen(n) { // the build draws the phone shot at 1.15x, centred on 1440 x 1080
+  const im = await loadImage(SHOTS + n + '-3-mobile.jpg'), w = 448, h = 970, x0 = (1440 - w) / 2, y0 = (1080 - h) / 2;
+  const c = document.createElement('canvas'); c.width = w - 4; c.height = h - 4;
+  c.getContext('2d').drawImage(im, x0 + 2, y0 + 2, w - 4, h - 4, 0, 0, w - 4, h - 4); return c;
+}
+const SAMPLES = [
+  { id: 'unjumble', name: 'Unjumble', src: SHOTS + 'unjumble-1-cover.jpg', load: () => stitchPage('unjumble'), frame: 'browser', addr: 'unjumble.app', motion: 'scroll', scene: 'stack', colour: '#576FC2', title: 'Unjumble', sub: 'A to-do app that sorts your brain dump' },
+  { id: 'ember', name: 'Ember Row', src: SHOTS + 'ember-1-cover.jpg', load: () => loadImage(SHOTS + 'ember-1-cover.jpg'), frame: 'browser', addr: 'emberrow.shop', motion: 'angle', scene: 'riso', colour: '#F2D7C9', title: 'Ember Row', sub: 'A shop where you build the box' },
+  { id: 'pebble', name: 'Pebble', src: SHOTS + 'pebble-3-mobile.jpg', load: () => phoneScreen('pebble'), frame: 'phone', addr: '', motion: 'orbit', scene: 'terrazzo', colour: '#D9EC9A', title: 'Pebble', sub: 'Your pet rock grows moss when you keep a habit' },
+];
+
+/* ---------- state ---------- */
+const S = {
+  img: null, imgId: 'unjumble', size: 'contra', frame: 'browser', tone: 'light', addr: 'unjumble.app',
+  scene: 'stack', colour: null, accent: null, motion: 'scroll', label: false, title: '', sub: '', dur: 8,
+  picks: [],
+};
+let P = makePalette('#D7E2EA');
+
+/* ---------- canvases ---------- */
+const out = $('#out'), ctx = out.getContext('2d');
+const bg = document.createElement('canvas'), bgx = bg.getContext('2d');
+const dev = document.createElement('canvas'), devx = dev.getContext('2d');
+const PAD = 6;
+
+/* ---------- WebGL: draws the device as a textured quad in perspective ---------- */
+const glc = document.createElement('canvas');
+const gl = glc.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: true, preserveDrawingBuffer: true });
+let glProg, glBuf, glTex, glLoc = {};
+function glInit() {
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  glProg = gl.createProgram();
+  gl.attachShader(glProg, sh(gl.VERTEX_SHADER, 'attribute vec4 p;attribute vec2 u;varying vec2 v;void main(){gl_Position=p;v=u;}'));
+  gl.attachShader(glProg, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec2 v;uniform sampler2D t;uniform float a;void main(){gl_FragColor=texture2D(t,v)*a;}'));
+  gl.linkProgram(glProg); gl.useProgram(glProg);
+  glLoc.p = gl.getAttribLocation(glProg, 'p'); glLoc.u = gl.getAttribLocation(glProg, 'u'); glLoc.a = gl.getUniformLocation(glProg, 'a');
+  glBuf = gl.createBuffer();
+  glTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, glTex);
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+}
+if (gl) glInit();
+function uploadDevice() { if (!gl) return; gl.bindTexture(gl.TEXTURE_2D, glTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, dev); }
+
+/* project a point on the device plane (device-centred px) to the output */
+function proj(x, y, m) {
+  const s = m.s, cy = Math.cos(m.ry), sy = Math.sin(m.ry), cx = Math.cos(m.rx), sx = Math.sin(m.rx), cz = Math.cos(m.rz || 0), sz = Math.sin(m.rz || 0);
+  let X = (x * cz - y * sz) * s, Y = (x * sz + y * cz) * s;
+  const x1 = X * cy, z1 = X * sy;
+  const y2 = Y * cx - z1 * sx, z2 = Y * sx + z1 * cx;
+  const w = (L.f + z2) / L.f;
+  return { x: L.cx + m.tx + x1 / w, y: L.cy + m.ty + y2 / w, w, x1, y2, z: z2 };
+}
+
+/* ---------- layout ---------- */
+let L = {};
+function contentAspect() {
+  const ar = S.img.width / S.img.height;
+  if (S.frame === 'browser') return ar > 1.6 ? Math.min(ar, 2.4) : 1.6;
+  if (S.frame === 'phone') return ar >= .42 && ar <= .62 ? ar : 390 / 844;
+  return ar < .5 ? .5 : Math.min(ar, 2.4);
+}
+function frameDims(cw, ch) {
+  if (S.frame === 'browser') { const bar = Math.max(18, Math.round(cw * .04)); return { w: cw, h: ch + bar, bar, r: cw * .013, ox: 0, oy: bar }; }
+  if (S.frame === 'phone') { const b = Math.round(cw * .042); return { w: cw + 2 * b, h: ch + 2 * b, b, r: cw * .165, ri: cw * .125, ox: b, oy: b }; }
+  if (S.frame === 'card') return { w: cw, h: ch, r: cw * .022, ox: 0, oy: 0 };
+  return { w: cw, h: ch, r: 0, ox: 0, oy: 0 };
+}
+/* title block: sizes, wrapped lines and total height for a given width */
+const measurer = document.createElement('canvas').getContext('2d');
+function wrap(text, font, maxW, maxLines) {
+  measurer.font = font; const words = text.split(/\s+/).filter(Boolean), lines = []; let cur = '';
+  for (const w of words) { const t = cur ? cur + ' ' + w : w; if (measurer.measureText(t).width <= maxW || !cur) cur = t; else { lines.push(cur); cur = w; } }
+  if (cur) lines.push(cur);
+  if (lines.length > maxLines) { lines.length = maxLines; lines[maxLines - 1] += '…'; }
+  return lines;
+}
+function titleBlock(W, H, side) {
+  const u = Math.min(W, H), m = Math.round(Math.max(W, H) * .055);
+  const maxW = side ? W * .36 - m * .4 : W - m * 2;
+  const t = Math.round(side ? u * .085 : u * .056), s = Math.round(side ? u * .034 : u * .026);
+  const tf = `700 ${t}px "Funnel Display", system-ui, sans-serif`, sf = `500 ${s}px "Funnel Sans", system-ui, sans-serif`;
+  const tl = S.title ? wrap(S.title, tf, maxW, side ? 3 : 2) : [], sl = S.sub ? wrap(S.sub, sf, maxW, side ? 4 : 2) : [];
+  const gap = tl.length && sl.length ? s * .9 : 0;
+  const h = tl.length * t * 1.05 + gap + sl.length * s * 1.4;
+  return { m, t, s, tf, sf, tl, sl, gap, h, maxW };
+}
+function layout() {
+  const [W, H] = SIZES[S.size];
+  out.width = bg.width = glc.width = W; out.height = bg.height = glc.height = H;
+  if (gl) gl.viewport(0, 0, W, H);
+  const ar = contentAspect();
+  const unit = frameDims(1000, 1000 / ar);
+  const hasTitle = S.label && (S.title || S.sub);
+  const side = hasTitle && W / H >= 1.25;
+  const tb = hasTitle ? titleBlock(W, H, side) : null;
+  const phone = S.frame === 'phone';
+  let ax0 = 0, ay0 = 0, aW = W, aH = H;
+  if (side) { ax0 = W * .4; aW = W * .6 - tb.m * .5; }
+  else if (hasTitle) { ay0 = tb.m + tb.h + Math.min(W, H) * .045; aH = H - ay0; }
+  let aw = aW * (phone ? .86 : side ? .9 : .74), ah = aH * (hasTitle ? (side ? (phone ? .76 : .8) : .86) : phone ? .84 : .76);
+  if (S.motion === 'angle') { aw *= .84; ah *= .9; }
+  if (S.motion === 'tilt' || S.motion === 'orbit') { aw *= .94; ah *= .94; }
+  const k = Math.min(aw / unit.w, ah / unit.h);
+  const cw = Math.round(1000 * k), ch = Math.round(1000 / ar * k);
+  const fd = frameDims(cw, ch);
+  const cx = ax0 + aW / 2, cy = ay0 + aH / 2 - (hasTitle && !side ? H * .012 : 0);
+  // visible part of the screenshot
+  const sw = S.img.width, sh = Math.min(S.img.height, sw * ch / cw);
+  L = { W, H, cw, ch, fd, cx, cy, sw, sh, maxOff: Math.max(0, S.img.height - sh), f: Math.max(W, H) * 1.3, tb, side,
+        rest: { x: cx - fd.w / 2, y: cy - fd.h / 2, w: fd.w, h: fd.h, r: fd.r } };
+  dev.width = fd.w + PAD * 2; dev.height = fd.h + PAD * 2;
+  L.devOff = -1;
+  $('#dims').textContent = SIZES[S.size][3];
+}
+
+/* ---------- device drawing ---------- */
+function rr(x, X, Y, w, h, r) { x.beginPath(); x.roundRect ? x.roundRect(X, Y, w, h, r) : (x.moveTo(X + r, Y), x.arcTo(X + w, Y, X + w, Y + h, r), x.arcTo(X + w, Y + h, X, Y + h, r), x.arcTo(X, Y + h, X, Y, r), x.arcTo(X, Y, X + w, Y, r), x.closePath()); }
+function drawDevice(off) {
+  const x = devx, { fd, cw, ch, sw, sh } = L, dark = S.tone === 'dark';
+  x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, dev.width, dev.height); x.translate(PAD, PAD);
+  x.imageSmoothingQuality = 'high';
+  const shot = () => x.drawImage(S.img, 0, off, sw, sh, fd.ox, fd.oy, cw, ch);
+  if (S.frame === 'browser') {
+    x.save(); rr(x, 0, 0, fd.w, fd.h, fd.r); x.clip();
+    x.fillStyle = dark ? '#24262B' : '#F0F1F3'; x.fillRect(0, 0, fd.w, fd.bar);
+    shot();
+    const b = fd.bar, dr = b * .13;
+    for (let i = 0; i < 3; i++) { x.beginPath(); x.arc(b * .62 + i * b * .44, b / 2, dr, 0, TAU); x.fillStyle = dark ? '#4A4D55' : '#CDD0D5'; x.fill(); }
+    const pw = Math.min(fd.w * .42, b * 14), ph = b * .58;
+    rr(x, (fd.w - pw) / 2, (b - ph) / 2, pw, ph, ph / 2); x.fillStyle = dark ? '#18191D' : '#FFFFFF'; x.fill();
+    if (S.addr) { x.fillStyle = dark ? '#A7ABB3' : '#5D626B'; x.font = `500 ${Math.round(b * .33)}px "Funnel Sans", system-ui, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(S.addr, fd.w / 2, b / 2 + b * .02); }
+    x.fillStyle = dark ? 'rgba(255,255,255,.06)' : 'rgba(0,0,0,.07)'; x.fillRect(0, b - 1, fd.w, 1);
+    x.restore();
+    rr(x, .5, .5, fd.w - 1, fd.h - 1, fd.r); x.strokeStyle = dark ? 'rgba(255,255,255,.12)' : 'rgba(0,0,0,.10)'; x.lineWidth = 1; x.stroke();
+  } else if (S.frame === 'phone') {
+    rr(x, 0, 0, fd.w, fd.h, fd.r);
+    const g = x.createLinearGradient(0, 0, fd.w, fd.h);
+    if (dark) { g.addColorStop(0, '#2A2C31'); g.addColorStop(.5, '#111215'); g.addColorStop(1, '#25272B'); }
+    else { g.addColorStop(0, '#F4F5F7'); g.addColorStop(.5, '#D9DBE0'); g.addColorStop(1, '#EEEFF2'); }
+    x.fillStyle = g; x.fill();
+    rr(x, 1.2, 1.2, fd.w - 2.4, fd.h - 2.4, fd.r - 1); x.strokeStyle = dark ? 'rgba(255,255,255,.22)' : 'rgba(255,255,255,.9)'; x.lineWidth = 1.6; x.stroke();
+    rr(x, fd.b * .55, fd.b * .55, fd.w - fd.b * 1.1, fd.h - fd.b * 1.1, fd.ri + fd.b * .4); x.fillStyle = '#060607'; x.fill();
+    x.save(); rr(x, fd.b, fd.b, cw, ch, fd.ri); x.clip(); shot(); x.restore();
+  } else if (S.frame === 'card') {
+    x.save(); rr(x, 0, 0, fd.w, fd.h, fd.r); x.clip(); shot(); x.restore();
+    rr(x, .5, .5, fd.w - 1, fd.h - 1, fd.r); x.strokeStyle = 'rgba(0,0,0,.10)'; x.lineWidth = 1; x.stroke();
+  } else { shot(); }
+}
+
+/* ---------- textures ---------- */
+let noise;
+function grain(x, W, H, a) {
+  if (!noise) { noise = document.createElement('canvas'); noise.width = noise.height = 220; const c = noise.getContext('2d'); const id = c.createImageData(220, 220); const R = rng(99); for (let i = 0; i < id.data.length; i += 4) { const v = 128 + (R() - .5) * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } c.putImageData(id, 0, 0); }
+  x.save(); x.globalAlpha = a; x.globalCompositeOperation = 'overlay'; x.fillStyle = x.createPattern(noise, 'repeat'); x.fillRect(0, 0, W, H); x.restore();
+}
+
+/* ---------- scenes (drawn once into the background layer) ---------- */
+function sceneInk(scene, p) { return scene === 'glow' ? '#F3F4F6' : p.ink; }
+function drawScene(x, W, H, scene, p, R0, thumb) {
+  const u = Math.min(W, H), R = rng(1234), cxr = R0.x + R0.w / 2, cyr = R0.y + R0.h / 2;
+  x.save();
+  if (scene === 'flat') {
+    x.fillStyle = p.base; x.fillRect(0, 0, W, H); grain(x, W, H, .05);
+  } else if (scene === 'studio') {
+    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, p.shade); g.addColorStop(.62, p.base); g.addColorStop(1, p.light);
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const k = x.createRadialGradient(cxr, cyr - R0.h * .1, 0, cxr, cyr, Math.max(R0.w, R0.h) * .95);
+    k.addColorStop(0, rgba(p.light, .9)); k.addColorStop(1, rgba(p.light, 0)); x.fillStyle = k; x.fillRect(0, 0, W, H);
+    const v = x.createRadialGradient(W / 2, H * .48, u * .3, W / 2, H * .5, Math.hypot(W, H) * .62);
+    v.addColorStop(0, rgba(p.deep, 0)); v.addColorStop(1, rgba(p.deep, p.dark ? .5 : .26)); x.fillStyle = v; x.fillRect(0, 0, W, H);
+    grain(x, W, H, .07);
+  } else if (scene === 'terrazzo') {
+    x.fillStyle = p.base; x.fillRect(0, 0, W, H);
+    const cols = [p.light, p.light, p.deep, p.accent, p.shade, '#ffffff'];
+    const n = Math.round(W * H / (thumb ? 260 : 2600));
+    for (let i = 0; i < n; i++) {
+      const cx = R() * W, cy = R() * H, r = u * (.003 + Math.pow(R(), 2.4) * .024), m = 5 + Math.floor(R() * 4), rot = R() * TAU;
+      x.beginPath();
+      for (let j = 0; j < m; j++) { const a = rot + j / m * TAU, rr2 = r * (.55 + R() * .6); x[j ? 'lineTo' : 'moveTo'](cx + Math.cos(a) * rr2, cy + Math.sin(a) * rr2); }
+      x.closePath(); x.fillStyle = cols[Math.floor(R() * cols.length)]; x.globalAlpha = .55 + R() * .45; x.fill();
+    }
+    x.globalAlpha = 1; grain(x, W, H, .06);
+  } else if (scene === 'blueprint') {
+    x.fillStyle = p.base; x.fillRect(0, 0, W, H);
+    const st = u / 22, ink = p.ink;
+    x.lineWidth = Math.max(1, u / 1100);
+    for (let gx = (W / 2) % st, i = 0; gx < W; gx += st, i++) { x.strokeStyle = rgba(ink, Math.round((gx - W / 2) / st) % 4 === 0 ? .14 : .065); x.beginPath(); x.moveTo(Math.round(gx) + .5, 0); x.lineTo(Math.round(gx) + .5, H); x.stroke(); }
+    for (let gy = (H / 2) % st; gy < H; gy += st) { x.strokeStyle = rgba(ink, Math.round((gy - H / 2) / st) % 4 === 0 ? .14 : .065); x.beginPath(); x.moveTo(0, Math.round(gy) + .5); x.lineTo(W, Math.round(gy) + .5); x.stroke(); }
+    if (!thumb) {
+      const gap = u * .035, tk = u * .012, fs = Math.max(11, Math.round(u * .016));
+      x.strokeStyle = rgba(ink, .55); x.fillStyle = rgba(ink, .7); x.lineWidth = Math.max(1, u / 900);
+      const yT = R0.y - gap, xL = R0.x - gap;
+      x.beginPath(); x.moveTo(R0.x, yT); x.lineTo(R0.x + R0.w, yT); x.moveTo(R0.x, yT - tk); x.lineTo(R0.x, yT + tk); x.moveTo(R0.x + R0.w, yT - tk); x.lineTo(R0.x + R0.w, yT + tk);
+      x.moveTo(xL, R0.y); x.lineTo(xL, R0.y + R0.h); x.moveTo(xL - tk, R0.y); x.lineTo(xL + tk, R0.y); x.moveTo(xL - tk, R0.y + R0.h); x.lineTo(xL + tk, R0.y + R0.h); x.stroke();
+      x.font = `500 ${fs}px "Funnel Sans", system-ui, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+      const lab = (t, X, Y, rot) => { x.save(); x.translate(X, Y); x.rotate(rot); const w = x.measureText(t).width + fs; x.fillStyle = p.base; x.fillRect(-w / 2, -fs * .8, w, fs * 1.6); x.fillStyle = rgba(ink, .75); x.fillText(t, 0, 0); x.restore(); };
+      lab(`${S.img ? S.img.width : 1440} px`, R0.x + R0.w / 2, yT, 0);
+      lab(`${S.img ? Math.round(L.sh) : 900} px`, xL, R0.y + R0.h / 2, -Math.PI / 2);
+      const cm = u * .03, cg = u * .014;
+      x.beginPath();
+      for (const [X, Y, sx, sy] of [[R0.x + R0.w, R0.y + R0.h, 1, 1], [R0.x + R0.w, R0.y, 1, -1], [R0.x, R0.y + R0.h, -1, 1]]) { x.moveTo(X + sx * cg, Y); x.lineTo(X + sx * (cg + cm), Y); x.moveTo(X, Y + sy * cg); x.lineTo(X, Y + sy * (cg + cm)); }
+      x.stroke();
+    }
+    grain(x, W, H, .035);
+  } else if (scene === 'riso') {
+    x.fillStyle = p.dark ? p.light : hsl(p.h, p.s * .5, .95); x.fillRect(0, 0, W, H);
+    x.globalCompositeOperation = 'multiply';
+    const layer = (col, ang, ox, oy, fx, fy, spread) => {
+      const sp = thumb ? u / 22 : u / 64, c = Math.cos(ang), s = Math.sin(ang), ext = Math.hypot(W, H);
+      x.fillStyle = col;
+      for (let i = -ext / sp; i < ext / sp; i++) for (let j = -ext / sp; j < ext / sp; j++) {
+        const X = W / 2 + (i * c - j * s) * sp + ox, Y = H / 2 + (i * s + j * c) * sp + oy;
+        if (X < -sp || Y < -sp || X > W + sp || Y > H + sp) continue;
+        const d = Math.hypot((X - fx) / W, (Y - fy) / H) / spread, v = clamp(1 - d, 0, 1), r = sp * .56 * Math.sqrt(v);
+        if (r < .35) continue; x.beginPath(); x.arc(X, Y, r, 0, TAU); x.fill();
+      }
+    };
+    layer(rgba(p.accent, .9), 15 * D, 0, 0, W * .02, H * .0, .78);
+    layer(rgba(p.dark ? p.base : hsl(p.h, Math.max(.45, p.s), .55), .85), 75 * D, u * .004, u * .003, W * 1, H * 1, .72);
+    x.globalCompositeOperation = 'source-over';
+    grain(x, W, H, .12);
+  } else if (scene === 'stack') {
+    x.fillStyle = p.base; x.fillRect(0, 0, W, H); grain(x, W, H, .05);
+    const cards = [[p.accent, -7.5, -.045, .035], [p.deep, 5.5, .05, .03], [p.light, -2.5, -.012, -.02]];
+    for (const [col, deg, ox, oy] of cards) {
+      x.save(); x.translate(cxr + ox * u, cyr + oy * u); x.rotate(deg * D);
+      x.shadowColor = rgba(p.deep, p.dark ? .5 : .22); x.shadowBlur = u * .03; x.shadowOffsetY = u * .01;
+      rr(x, -R0.w / 2 * .97, -R0.h / 2 * .97, R0.w * .97, R0.h * .97, Math.max(R0.r, u * .012)); x.fillStyle = col; x.fill(); x.restore();
+    }
+  } else if (scene === 'glow') {
+    x.fillStyle = p.night; x.fillRect(0, 0, W, H);
+    const blob = (X, Y, r, col, a) => { const g = x.createRadialGradient(X, Y, 0, X, Y, r); g.addColorStop(0, rgba(col, a)); g.addColorStop(1, rgba(col, 0)); x.fillStyle = g; x.fillRect(0, 0, W, H); };
+    const vivid = hsl(p.h, Math.max(.55, p.s), .55);
+    blob(cxr - R0.w * .35, cyr - R0.h * .25, u * .62, vivid, .55);
+    blob(cxr + R0.w * .4, cyr + R0.h * .3, u * .55, p.accent, .45);
+    x.fillStyle = 'rgba(255,255,255,.07)'; const st = u / 34, dr = Math.max(.8, u / 1000);
+    for (let X = st / 2; X < W; X += st) for (let Y = st / 2; Y < H; Y += st) { x.beginPath(); x.arc(X, Y, dr, 0, TAU); x.fill(); }
+    grain(x, W, H, .07);
+  }
+  x.restore();
+}
+function drawTitle(x, W, H, scene) {
+  const tb = L.tb; if (!tb) return;
+  const ink = sceneInk(scene, P);
+  let y = L.side ? (H - tb.h) / 2 : tb.m;
+  x.save(); x.textBaseline = 'alphabetic'; x.textAlign = 'left'; x.fillStyle = ink;
+  x.font = tb.tf;
+  if ('letterSpacing' in x) x.letterSpacing = '-0.02em';
+  for (const line of tb.tl) { y += tb.t * 1.05; x.fillText(line, tb.m, y - tb.t * .1); }
+  if ('letterSpacing' in x) x.letterSpacing = '0px';
+  y += tb.gap; x.font = tb.sf; x.globalAlpha = .78;
+  for (const line of tb.sl) { y += tb.s * 1.4; x.fillText(line, tb.m, y - tb.s * .3); }
+  x.restore();
+}
+function buildBg() {
+  const { W, H } = L;
+  bgx.setTransform(1, 0, 0, 1, 0, 0); bgx.clearRect(0, 0, W, H);
+  drawScene(bgx, W, H, S.scene, P, L.rest, false);
+  drawTitle(bgx, W, H, S.scene);
+}
+
+/* ---------- motion ---------- */
+function scrollCurve(t) { if (t < .1) return 0; if (t < .56) return ease((t - .1) / .46); if (t < .68) return 1; if (t < .92) return 1 - ease((t - .68) / .24); return 0; }
+function motionAt(t) {
+  const { H } = L, m = { rx: 0, ry: 0, rz: 0, s: 1, tx: 0, ty: 0, off: 0, a: 1 };
+  switch (S.motion) {
+    case 'drift': { const k = sine(t < .5 ? t * 2 : 2 - t * 2); m.s = 1 + .045 * k; m.ty = -H * .008 * Math.sin(TAU * t); break; }
+    case 'tilt': m.ry = 15 * D * Math.sin(TAU * t); m.rx = -3 * D; m.ty = -H * .005 * Math.cos(TAU * t * 2); break;
+    case 'orbit': m.ry = 10 * D * Math.sin(TAU * t); m.rx = 7 * D * Math.cos(TAU * t); m.rz = -1.2 * D * Math.sin(TAU * t); m.ty = H * .008 * Math.sin(TAU * t * 2); break;
+    case 'angle': m.ry = (-28 + 4 * Math.sin(TAU * t)) * D; m.rx = -18 * D; m.rz = 3 * D; m.s = 1.02 + .02 * sine(t < .5 ? t * 2 : 2 - t * 2); m.tx = L.W * .015; break;
+    case 'scroll': m.off = L.maxOff * scrollCurve(t); if (!L.maxOff) { m.s = 1 + .03 * sine(t < .5 ? t * 2 : 2 - t * 2); } break;
+    case 'rise': {
+      if (t < .3) { const e = backOut(t / .3); m.ty = (1 - e) * H * .75; m.rx = (1 - e) * 22 * D; m.a = clamp(t / .1, 0, 1); }
+      else if (t < .9) { m.ty = -H * .006 * Math.sin(TAU * (t - .3) / .6); }
+      else { const e = ease((t - .9) / .1); m.ty = e * H * .05; m.a = 1 - e; }
+      break;
+    }
+  }
+  m.off = Math.round(m.off);
+  return m;
+}
+
+/* ---------- render one frame ---------- */
+function shadowPath(x, pts) { x.beginPath(); pts.forEach((q, i) => x[i ? 'lineTo' : 'moveTo'](q.x, q.y)); x.closePath(); }
+function render(t) {
+  const { W, H, fd } = L, m = motionAt(t), u = Math.min(W, H);
+  if (m.off !== L.devOff) { drawDevice(m.off); uploadDevice(); L.devOff = m.off; }
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  ctx.drawImage(bg, 0, 0);
+  // corners of the device and of the padded texture
+  const hw = fd.w / 2, hh = fd.h / 2, pw = hw + PAD, ph = hh + PAD;
+  const c = [proj(-hw, -hh, m), proj(hw, -hh, m), proj(hw, hh, m), proj(-hw, hh, m)];
+  // shadow, drawn far off-canvas so only the blurred shadow lands
+  const glow = S.scene === 'glow', OFF = H * 3;
+  ctx.save(); ctx.globalAlpha = m.a;
+  const layers = glow ? [[u * .09, 0, rgba(P.accent, .55)], [u * .02, u * .01, 'rgba(0,0,0,.55)']]
+    : [[u * .075, u * .045, rgba(P.dark ? '#000000' : P.deep, P.dark ? .55 : .30)], [u * .016, u * .008, rgba(P.dark ? '#000000' : P.deep, P.dark ? .5 : .22)]];
+  for (const [blur, oy, col] of layers) {
+    ctx.shadowColor = col; ctx.shadowBlur = blur; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = OFF + oy;
+    const inset = S.frame === 'phone' ? fd.r * .35 : fd.r * .2;
+    shadowPath(ctx, c.map((q, i) => ({ x: q.x + (i === 0 || i === 3 ? inset * .3 : -inset * .3), y: q.y - OFF + (i < 2 ? inset * .4 : -inset * .4) })));
+    ctx.fillStyle = '#000'; ctx.fill();
+  }
+  ctx.restore();
+  // device
+  if (gl) {
+    const q = [proj(-pw, -ph, m), proj(-pw, ph, m), proj(pw, -ph, m), proj(pw, ph, m)];
+    const uv = [0, 0, 0, 1, 1, 0, 1, 1], data = new Float32Array(24);
+    q.forEach((p, i) => { const w = p.w; data[i * 6] = (2 * (p.x * w) / W) - w; data[i * 6 + 1] = w - (2 * (p.y * w) / H); data[i * 6 + 2] = 0; data[i * 6 + 3] = w; data[i * 6 + 4] = uv[i * 2]; data[i * 6 + 5] = uv[i * 2 + 1]; });
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.bindBuffer(gl.ARRAY_BUFFER, glBuf); gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(glLoc.p); gl.vertexAttribPointer(glLoc.p, 4, gl.FLOAT, false, 24, 0);
+    gl.enableVertexAttribArray(glLoc.u); gl.vertexAttribPointer(glLoc.u, 2, gl.FLOAT, false, 24, 16);
+    gl.uniform1f(glLoc.a, m.a);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    ctx.drawImage(glc, 0, 0);
+  } else {
+    ctx.save(); ctx.globalAlpha = m.a; ctx.translate(L.cx + m.tx, L.cy + m.ty); ctx.scale(m.s, m.s); ctx.drawImage(dev, -pw, -ph); ctx.restore();
+  }
+}
+
+/* ---------- preview loop ---------- */
+let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, t0 = performance.now(), tPaused = .18, busy = false;
+function phase(now) { return playing ? ((now - t0) / 1000 / S.dur) % 1 : tPaused; }
+function loop(now) { if (!busy && S.img) render(phase(now)); requestAnimationFrame(loop); }
+
+/* ---------- UI building ---------- */
+function radios(root, items, current, onPick, make) {
+  root.innerHTML = '';
+  for (const [key, val] of items) {
+    const b = make(key, val); b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(key === current)); b.dataset.key = key;
+    b.addEventListener('click', () => { [...root.children].forEach(c => c.setAttribute('aria-checked', String(c.dataset.key === key))); onPick(key); });
+    root.appendChild(b);
+  }
+  if (root.dataset.keys) return; root.dataset.keys = '1';
+  root.addEventListener('keydown', e => {
+    const kids = [...root.children].filter(k => k.getAttribute('role') === 'radio'), i = kids.indexOf(document.activeElement); if (i < 0) return;
+    const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+    if (d) { e.preventDefault(); const n = kids[(i + d + kids.length) % kids.length]; n.focus(); n.click(); }
+  });
+}
+function setChecked(root, key) { [...root.children].forEach(c => c.setAttribute('aria-checked', String(c.dataset.key === key))); }
+
+function buildSamples() {
+  const root = $('#samples'); root.innerHTML = '';
+  const list = SAMPLES.map(s => [s.id, s]);
+  if (S.custom) list.push(['custom', { name: 'Your image', src: S.custom.url }]);
+  radios(root, list, S.imgId, id => pickSample(id), (k, s) => { const b = el('button', { class: 'sample', type: 'button', 'aria-label': s.name }); b.innerHTML = `<img alt="" src="${s.src}"><span>${s.name}</span>`; return b; });
+  const add = el('label', { class: 'sample add' }, '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Your image</span>');
+  add.addEventListener('click', () => $('#file').click());
+  if (!S.custom) root.appendChild(add);
+}
+function buildControls() {
+  radios($('#sizes'), Object.entries(SIZES), S.size, k => { S.size = k; refresh('layout'); }, (k, v) => el('button', { class: 'chip', type: 'button' }, `${v[2]}<small>${v[3]}</small>`));
+  radios($('#frames'), Object.entries(FRAMES), S.frame, k => { S.frame = k; syncFrameExtras(); refresh('layout'); }, (k, v) => el('button', { class: 'tile', type: 'button' }, v[1] + v[0]));
+  radios($('#tones'), [['light', 'Light'], ['dark', 'Dark']], S.tone, k => { S.tone = k; refresh('device'); }, (k, v) => el('button', { type: 'button' }, v));
+  radios($('#scenes'), Object.entries(SCENES), S.scene, k => { S.scene = k; refresh('bg'); }, (k, v) => { const b = el('button', { class: 'scene', type: 'button' }); const c = el('canvas', { width: 180, height: 135 }); c.dataset.scene = k; b.append(c, v); return b; });
+  radios($('#motions'), Object.entries(MOTIONS), S.motion, k => { S.motion = k; t0 = performance.now(); refresh('layout'); }, (k, v) => el('button', { class: 'chip', type: 'button', title: v[1] }, `${v[0]}<small>${v[1]}</small>`));
+  radios($('#durs'), DURS.map(d => [String(d), d + ' sec']), String(S.dur), k => { S.dur = +k; t0 = performance.now(); }, (k, v) => el('button', { type: 'button' }, v));
+  syncFrameExtras();
+}
+function syncFrameExtras() { $('#addrwrap').hidden = S.frame !== 'browser'; $('#tones').parentElement.hidden = S.frame === 'none' || S.frame === 'card'; }
+function buildSwatches() {
+  const root = $('#swatches'); const list = [...S.picks, ...PRESETS].map(h => [h, h]);
+  const cur = S.colour;
+  radios(root, list, cur, k => { S.colour = k; customIn.value = k; applyColour(); }, (k) => { const b = el('button', { class: 'sw', type: 'button', 'aria-label': 'Colour ' + k }); b.style.background = k; return b; });
+  const c = el('label', { class: 'sw custom', title: 'Pick any colour' }); c.append(customIn); root.appendChild(c);
+}
+const customIn = el('input', { type: 'color', 'aria-label': 'Pick any colour' });
+customIn.addEventListener('input', () => { S.colour = customIn.value; setChecked($('#swatches'), '__none'); applyColour(); });
+
+function drawThumbs() {
+  for (const c of document.querySelectorAll('#scenes canvas')) {
+    const x = c.getContext('2d'), W = c.width, H = c.height, s = c.dataset.scene;
+    const r = { x: W * .2, y: H * .18, w: W * .6, h: H * .62, r: 5 };
+    x.clearRect(0, 0, W, H); drawScene(x, W, H, s, P, r, true);
+    x.save(); x.shadowColor = s === 'glow' ? rgba(P.accent, .6) : 'rgba(0,0,0,.25)'; x.shadowBlur = 10; x.shadowOffsetY = s === 'glow' ? 0 : 4;
+    rr(x, r.x, r.y, r.w, r.h, 4); x.fillStyle = '#fff'; x.fill(); x.restore();
+    if (S.img) { x.save(); rr(x, r.x, r.y, r.w, r.h, 4); x.clip(); const sh = Math.min(S.img.height, S.img.width * r.h / r.w); x.drawImage(S.img, 0, 0, S.img.width, sh, r.x, r.y, r.w, r.h); x.restore(); }
+  }
+}
+
+function applyColour() { P = makePalette(S.colour, S.accent); refresh('bg'); }
+function refresh(level) {
+  if (!S.img) return;
+  if (level === 'layout') { layout(); buildBg(); drawThumbs(); }
+  else if (level === 'bg') { buildBg(); drawThumbs(); }
+  else if (level === 'device') { L.devOff = -1; }
+  if (!playing) render(tPaused);
+}
+
+/* ---------- images ---------- */
+async function loadImage(src) { const img = new Image(); img.decoding = 'async'; img.src = src; await img.decode(); return img; }
+async function useImage(img, preset) {
+  S.img = img;
+  const cols = extractColours(img), { picks, accent } = swatchesFrom(cols);
+  S.picks = picks; S.accent = accent;
+  if (preset) Object.assign(S, preset);
+  if (!S.picks.length) S.picks = [PRESETS[1]];
+  S.colour = (preset && preset.colour) || S.picks[0];
+  if (!S.picks.some(c => c.toLowerCase() === S.colour.toLowerCase())) S.picks = [S.colour, ...S.picks].slice(0, 6);
+  customIn.value = S.colour;
+  P = makePalette(S.colour, S.accent);
+  for (const [id, key] of [['#frames', S.frame], ['#scenes', S.scene], ['#motions', S.motion], ['#tones', S.tone]]) setChecked($(id), key);
+  $('#addr').value = S.addr || ''; $('#title').value = S.title || ''; $('#sub').value = S.sub || '';
+  syncFrameExtras(); buildSwatches(); t0 = performance.now(); refresh('layout');
+  $('#from').textContent = S.imgId === 'custom' ? 'The first colours come from your screenshot.' : 'The first colours come from the screenshot.';
+}
+async function pickSample(id) {
+  if (id === 'custom') { await useImage(S.custom.img, { imgId: 'custom' }); return; }
+  const s = SAMPLES.find(x => x.id === id);
+  let img; try { img = await s.load(); } catch (e) { status('That sample couldn\u2019t load. Try your own screenshot.'); return; }
+  await useImage(img, { imgId: id, frame: s.frame, addr: s.addr, motion: s.motion, scene: s.scene, title: s.title, sub: s.sub, tone: 'light', colour: s.colour });
+}
+async function useFile(file) {
+  if (!file || !file.type.startsWith('image/')) { status('That file isn’t an image. Try a PNG, JPG or WebP.'); return; }
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await loadImage(url);
+    S.custom = { img, url };
+    const ar = img.width / img.height;
+    const frame = ar < .75 ? 'phone' : 'browser';
+    const base = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').slice(0, 40);
+    S.imgId = 'custom';
+    await useImage(img, { imgId: 'custom', frame, addr: '', title: base ? base[0].toUpperCase() + base.slice(1) : '', sub: '', motion: ar < .5 && frame !== 'phone' ? 'scroll' : (frame === 'phone' ? 'orbit' : 'drift') });
+    buildSamples(); setChecked($('#samples'), 'custom'); status('');
+  } catch (e) { status('That image couldn’t be opened. Try saving it as PNG or JPG.'); }
+}
+
+/* ---------- export ---------- */
+const status = t => { $('#status').textContent = t; };
+const setBar = v => { $('#bar').style.width = (v * 100).toFixed(1) + '%'; };
+function fileName(ext) { const n = (S.imgId === 'custom' ? (S.title || 'cover') : S.imgId).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'cover'; return `plinth-${n}-${S.scene}-${L.W}x${L.H}.${ext}`; }
+function download(blob, name) { const a = el('a', { href: URL.createObjectURL(blob), download: name }); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+function lockUI(on) { busy = on; $('#mp4').disabled = $('#png').disabled = on; }
+
+async function exportPNG() {
+  render(phase(performance.now()));
+  out.toBlob(b => { download(b, fileName('png')); status('Saved the PNG.'); }, 'image/png');
+}
+async function pickCodec(W, H) {
+  if (!('VideoEncoder' in window)) return null;
+  for (const codec of ['avc1.640028', 'avc1.4d0028', 'avc1.42e028', 'avc1.640032', 'avc1.42e032']) {
+    const cfg = { codec, width: W, height: H, bitrate: 9_000_000, framerate: 30, avc: { format: 'avc' } };
+    try { const r = await VideoEncoder.isConfigSupported(cfg); if (r.supported) return cfg; } catch (e) {}
+  }
+  return null;
+}
+async function exportMP4() {
+  if (busy) return;
+  lockUI(true); setBar(0); status('Getting ready…');
+  const fps = 30, n = Math.round(S.dur * fps), { W, H } = L;
+  try {
+    const cfg = await pickCodec(W, H);
+    let mod = null; if (cfg) { try { mod = await import('https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.mjs'); } catch (e) {} }
+    if (!cfg || !mod) { await exportRecorder(); return; }
+    const muxer = new mod.Muxer({ target: new mod.ArrayBufferTarget(), video: { codec: 'avc', width: W, height: H, frameRate: fps }, fastStart: 'in-memory' });
+    let err = null;
+    const enc = new VideoEncoder({ output: (chunk, meta) => muxer.addVideoChunk(chunk, meta), error: e => { err = e; } });
+    enc.configure(cfg);
+    for (let i = 0; i < n; i++) {
+      if (err) throw err;
+      render(i / n);
+      const f = new VideoFrame(out, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) });
+      enc.encode(f, { keyFrame: i % (fps * 2) === 0 }); f.close();
+      while (enc.encodeQueueSize > 4) await sleep(2);
+      if (i % 3 === 0) { setBar(i / n); status(`Rendering ${Math.round(i / n * 100)}%`); await sleep(0); }
+    }
+    await enc.flush(); if (err) throw err;
+    muxer.finalize();
+    const blob = new Blob([muxer.target.buffer], { type: 'video/mp4' });
+    setBar(1); download(blob, fileName('mp4'));
+    status(`Saved ${fileName('mp4')} (${(blob.size / 1048576).toFixed(1)} MB).`);
+  } catch (e) {
+    console.error(e); status('The video couldn’t be made in this browser. Try Chrome or Edge, or download a PNG.');
+  } finally { lockUI(false); t0 = performance.now(); }
+}
+/* fallback: record the canvas in real time where WebCodecs isn't available */
+async function exportRecorder() {
+  const types = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'];
+  const type = types.find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
+  if (!type) { status('This browser can’t make videos. Try Chrome or Edge, or download a PNG.'); lockUI(false); return; }
+  status('Recording in real time…');
+  const stream = out.captureStream(30), rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 9_000_000 }), parts = [];
+  rec.ondataavailable = e => e.data.size && parts.push(e.data);
+  const done = new Promise(r => rec.onstop = r);
+  rec.start();
+  const start = performance.now(), ms = S.dur * 1000;
+  await new Promise(res => { const step = now => { const k = (now - start) / ms; if (k >= 1) return res(); render(k); setBar(k); requestAnimationFrame(step); }; requestAnimationFrame(step); });
+  rec.stop(); await done;
+  const ext = type.includes('mp4') ? 'mp4' : 'webm';
+  download(new Blob(parts, { type: type.split(';')[0] }), fileName(ext));
+  setBar(1); status(`Saved ${fileName(ext)}.`); lockUI(false);
+}
+
+/* ---------- events ---------- */
+$('#file').addEventListener('change', e => { useFile(e.target.files[0]); e.target.value = ''; });
+document.addEventListener('paste', e => { const f = [...(e.clipboardData?.files || [])].find(f => f.type.startsWith('image/')); if (f) { e.preventDefault(); useFile(f); } });
+let dragDepth = 0; const dz = $('#dropzone');
+addEventListener('dragenter', e => { if ([...e.dataTransfer.types].includes('Files')) { dragDepth++; dz.hidden = false; } });
+addEventListener('dragleave', () => { dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) dz.hidden = true; });
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', e => { e.preventDefault(); dragDepth = 0; dz.hidden = true; const f = e.dataTransfer.files[0]; if (f) useFile(f); });
+$('#addr').addEventListener('input', e => { S.addr = e.target.value.trim(); refresh('device'); });
+$('#labelOn').addEventListener('change', e => { S.label = e.target.checked; $('#labelFields').hidden = !S.label; refresh('layout'); });
+$('#title').addEventListener('input', e => { S.title = e.target.value; refresh('layout'); });
+$('#sub').addEventListener('input', e => { S.sub = e.target.value; refresh('layout'); });
+$('#mp4').addEventListener('click', exportMP4);
+$('#png').addEventListener('click', exportPNG);
+function setPlaying(on) {
+  if (on && !playing) t0 = performance.now() - tPaused * S.dur * 1000;
+  if (!on && playing) tPaused = phase(performance.now());
+  playing = on;
+  const b = $('#play'); b.setAttribute('aria-pressed', String(on));
+  b.querySelector('span').textContent = on ? 'Pause' : 'Play';
+  b.querySelector('svg').innerHTML = on ? '<rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"/>' : '<path d="M4 2.5v11l9-5.5z" fill="currentColor"/>';
+}
+$('#play').addEventListener('click', () => setPlaying(!playing));
+addEventListener('keydown', e => { if (e.code === 'Space' && !/INPUT|TEXTAREA|BUTTON|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); setPlaying(!playing); } });
+
+/* ---------- start ---------- */
+(async () => {
+  buildControls(); buildSamples(); setPlaying(playing);
+  try { await Promise.race([Promise.all([document.fonts.load('700 40px "Funnel Display"'), document.fonts.load('500 20px "Funnel Sans"')]), sleep(2500)]); } catch (e) {}
+  await pickSample('unjumble');
+  requestAnimationFrame(loop);
+  window.PLINTH = { S, render, layout: () => L, exportMP4, pickSample, setPlaying, refresh, useImage, loadImage, set: (k, v) => { S[k] = v; } };
+})();
+</script>
+</body>
+</html>
