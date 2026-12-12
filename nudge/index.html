@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nudge: find the 2px mistakes in any screenshot</title>
+<meta name="claude:search" content="A free browser tool that checks a design screenshot for near-miss alignment. Drop or paste an image and it marks edges that are 1 to 4px off a shared line, uneven gaps, mismatched sizes and off-centre labels with yellow measuring-tape tags. Includes two sample layouts, a score out of 100 and a fix list. Similar to a redline or design QA checker.">
+<meta name="description" content="Drop a screenshot. Nudge finds edges that almost line up, gaps that almost match and labels that are almost centred. Free, runs in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Rethink+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --steel:#D5D8DB; --plate:#ECEDEF; --plate2:#E2E4E7; --ink:#121417; --mute:#5B6168; --line:#C3C7CC;
+  --flag:#F0285A; --tape:#FFCE3A; --pass:#2E7D5B;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--steel);color:var(--ink);font:15px/1.45 "Rethink Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+.app{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto minmax(0,1fr);height:100vh;gap:0}
+header{grid-column:1/-1;display:flex;align-items:center;gap:18px;padding:14px 22px;border-bottom:1px solid var(--line)}
+.mark{font:800 26px/1 Gabarito,sans-serif;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.mark svg{display:block}
+.tag{color:var(--mute);font-size:15px}
+header .sp{flex:1}
+header a.by{font-size:14px;color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+header a.by:hover{color:var(--ink);border-color:var(--ink)}
+
+main{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0;min-height:0}
+.stage{position:relative;overflow:hidden;min-height:0;cursor:default}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.drop{position:absolute;inset:22px;border:1.5px dashed #9AA0A7;border-radius:var(--r);display:grid;place-items:center;text-align:center;padding:24px}
+.drop h1{font:700 clamp(30px,4.2vw,56px)/1.02 Gabarito,sans-serif;letter-spacing:-.025em;max-width:13ch;margin:0 auto 14px}
+.drop p{color:var(--mute);max-width:46ch;margin:0 auto 22px}
+.drop .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--ink);color:#fff;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn:hover{filter:brightness(1.15)}
+.btn.ghost:hover{background:rgba(18,20,23,.06);filter:none}
+.drop.hot{border-color:var(--ink);background:rgba(255,255,255,.35)}
+.hidden{display:none!important}
+
+.bar{display:flex;align-items:center;gap:8px;padding:10px 22px;border-top:1px solid var(--line);flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.bar .sp{flex:1}
+.bar label{font-size:13.5px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:5px 11px;font-size:13px;font-weight:600;cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+
+aside{border-left:1px solid var(--line);background:var(--plate);display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0}
+.score{padding:22px 22px 16px;border-bottom:1px solid var(--line)}
+.score .n{font:800 84px/.9 Gabarito,sans-serif;letter-spacing:-.04em}
+.score .n small{font:700 22px/1 Gabarito,sans-serif;color:var(--mute);letter-spacing:0;margin-left:4px}
+.score .s{margin-top:8px;color:var(--mute)}
+.score .s b{color:var(--ink)}
+.list{overflow:auto;padding:8px 10px 14px}
+.list h2{font:700 13.5px/1.2 "Rethink Sans",sans-serif;color:var(--mute);margin:14px 12px 6px}
+.item{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:11px 12px;border-radius:12px;cursor:pointer;border:0;background:transparent;text-align:left;width:100%}
+.item:hover{background:var(--plate2)}
+.item[aria-current=true]{background:#fff;box-shadow:0 0 0 1.5px var(--ink)}
+.item .t{font-weight:600}
+.item .d{color:var(--mute);font-size:13.5px;margin-top:2px}
+.tape{position:relative;display:inline-block;background:var(--tape);color:var(--ink);font:700 13px/1 "Rethink Sans",sans-serif;padding:7px 8px 9px;border-radius:3px;min-width:48px;text-align:center;
+  background-image:repeating-linear-gradient(90deg,rgba(18,20,23,.55) 0 1px,transparent 1px 6px);background-size:100% 4px;background-repeat:no-repeat;background-position:0 100%}
+.tape.low{background-color:#E9E2C4}
+.empty{padding:22px;color:var(--mute)}
+.empty b{color:var(--ink)}
+.foot{padding:14px 22px 18px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+.foot .btn{flex:1;white-space:nowrap}
+.note{font-size:12.5px;color:var(--mute);padding:0 22px 14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.zoomhint{position:absolute;right:16px;top:14px;display:flex;gap:6px}
+.zoomhint .chip{background:rgba(236,237,239,.92)}
+
+@media (max-width:900px){
+  .app{grid-template-columns:1fr;grid-template-rows:auto 62vh auto;height:auto}
+  aside{border-left:0;border-top:1px solid var(--line)}
+  .list{max-height:none}
+  header .tag{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="mark" aria-label="Nudge">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="3" width="10" height="20" rx="2" fill="#121417"/><rect x="14" y="5" width="10" height="20" rx="2" fill="none" stroke="#121417" stroke-width="2"/><path d="M12 3h2" stroke="#F0285A" stroke-width="2"/></svg>
+      Nudge
+    </div>
+    <span class="tag">Finds the 2px mistakes in any screenshot.</span>
+    <span class="sp"></span>
+    <a class="by" href="https://contra.com/ben_binu_1" target="_blank" rel="noopener">Made by Ben Binu</a>
+  </header>
+
+  <main>
+    <div class="stage" id="stage">
+      <canvas id="view" aria-label="Screenshot with marked alignment problems"></canvas>
+      <div class="drop" id="drop">
+        <div>
+          <h1>Find the 2px mistakes before your client does.</h1>
+          <p>Drop in a screenshot of any design. Nudge marks every edge that almost lines up, every gap that almost matches and every label that is almost centred. Nothing is uploaded; it all runs in your browser.</p>
+          <div class="acts">
+            <button class="btn" id="pick">Choose a screenshot</button>
+            <button class="btn ghost" data-sample="0">Try a landing page</button>
+            <button class="btn ghost" data-sample="1">Try a pricing page</button>
+          </div>
+          <p style="margin:16px auto 0;font-size:13.5px">You can also paste with Ctrl+V or drag a file anywhere on this page.</p>
+        </div>
+      </div>
+      <div class="zoomhint hidden" id="zoombar">
+        <button class="chip" id="fit">Show whole screen</button>
+      </div>
+      <input type="file" id="file" accept="image/*" class="hidden">
+    </div>
+    <div class="bar" id="bar">
+      <button class="chip" id="again">New screenshot</button>
+      <button class="chip" data-sample="0">Landing page sample</button>
+      <button class="chip" data-sample="1">Pricing page sample</button>
+      <span class="sp"></span>
+      <label>Sensitivity <span class="seg" id="sens"><button aria-pressed="true" data-v="normal">Normal</button><button aria-pressed="false" data-v="strict">Strict</button></span></label>
+      <label>Screen <span class="seg" id="dens"><button aria-pressed="true" data-v="0">Auto</button><button aria-pressed="false" data-v="1">1x</button><button aria-pressed="false" data-v="2">2x</button></span></label>
+      <button class="chip" id="showblocks" aria-pressed="false">Show what it read</button>
+    </div>
+  </main>
+
+  <aside>
+    <div class="score" id="score">
+      <div class="n">–</div>
+      <div class="s">Drop a screenshot to get a score.</div>
+    </div>
+    <div class="list" id="list">
+      <div class="empty"><b>What it checks</b><br>Edges that are 1 to 4px off a line other elements share. Rows and columns where one gap or size doesn't match the rest. Labels and icons that sit slightly off-centre in buttons and chips.</div>
+    </div>
+    <div>
+      <div class="foot">
+        <button class="btn" id="card" disabled>Download report card</button>
+        <button class="btn ghost" id="copy" disabled>Copy fix list</button>
+      </div>
+      <div class="note" id="note">Tip: screenshots at 2x (retina) give the most precise results.</div>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script id="engine-src">/* Nudge engine: finds near-miss alignment, spacing and centring errors in a screenshot.
+   Pure function over ImageData. No DOM access, so it runs in a page or a worker.
+   Coordinates: pixel-edge space. The boundary between pixel x and x+1 is x+1.
+   Everything reported back is in CSS px (device px / dpr). */
+(function (root) {
+  'use strict';
+
+  function analyze(img, opts) {
+    opts = opts || {};
+    const W = img.width, H = img.height, D = img.data;
+    const dpr = opts.dpr || (W >= 2200 ? 2 : 1);
+    const strict = !!opts.strict;
+    const T = opts.threshold || 12;
+    const minOff = strict ? 0.75 : (dpr >= 2 ? 0.75 : 1.5);   // css px
+    const maxOff = opts.maxOff || 4.6;                          // css px
+    const t0 = performance.now();
+
+    // ---- 1. gradient maps (max channel abs diff) + signed luminance diff ----
+    const N = W * H;
+    const gx = new Uint8Array(N), gy = new Uint8Array(N);
+    const sx = new Int8Array(N), sy = new Int8Array(N);
+    for (let y = 0; y < H; y++) {
+      const row = y * W;
+      for (let x = 0; x < W; x++) {
+        const i = row + x, p = i * 4;
+        if (x < W - 1) {
+          const q = p + 4;
+          const dr = D[q] - D[p], dg = D[q + 1] - D[p + 1], db = D[q + 2] - D[p + 2];
+          const m = Math.max(dr < 0 ? -dr : dr, dg < 0 ? -dg : dg, db < 0 ? -db : db);
+          gx[i] = m;
+          sx[i] = (dr * 3 + dg * 6 + db) > 0 ? 1 : -1;
+        }
+        if (y < H - 1) {
+          const q = p + W * 4;
+          const dr = D[q] - D[p], dg = D[q + 1] - D[p + 1], db = D[q + 2] - D[p + 2];
+          const m = Math.max(dr < 0 ? -dr : dr, dg < 0 ? -dg : dg, db < 0 ? -db : db);
+          gy[i] = m;
+          sy[i] = (dr * 3 + dg * 6 + db) > 0 ? 1 : -1;
+        }
+      }
+    }
+
+    // ---- 2. long straight edges ("rules") ----
+    const Lmin = Math.round(18 * dpr);
+    function runs(vertical) {
+      const out = [];
+      const A = vertical ? W - 1 : H - 1;   // boundary index count
+      const B = vertical ? H : W;           // length axis
+      for (let a = 0; a < A; a++) {
+        let start = -1, gap = 0, sum = 0, sgn = 0;
+        for (let b = 0; b <= B; b++) {
+          let on = false, g = 0, s = 0;
+          if (b < B) {
+            const i = vertical ? b * W + a : a * W + b;
+            g = vertical ? gx[i] : gy[i];
+            s = vertical ? sx[i] : sy[i];
+            on = g >= T;
+          }
+          if (on) {
+            if (start < 0) { start = b; sum = 0; sgn = 0; }
+            gap = 0; sum += g; sgn += s;
+          } else if (start >= 0) {
+            gap++;
+            if (gap > 1 || b === B) {
+              const end = b - gap + 1;
+              if (end - start >= Lmin) out.push({ a: a + 1, s: start, e: end, w: sum, sign: sgn >= 0 ? 1 : -1 });
+              start = -1; gap = 0;
+            }
+          }
+        }
+      }
+      // merge runs on adjacent boundaries that overlap (anti-aliasing), same sign
+      out.sort((p, q) => p.a - q.a || p.s - q.s);
+      const used = new Uint8Array(out.length), merged = [];
+      for (let i = 0; i < out.length; i++) {
+        if (used[i]) continue;
+        const grp = [out[i]]; used[i] = 1;
+        for (let j = i + 1; j < out.length && out[j].a <= grp[grp.length - 1].a + 1; j++) {
+          if (used[j]) continue;
+          const r = out[j];
+          const last = grp[grp.length - 1];
+          if (r.a - last.a <= 1 && r.sign === out[i].sign) {
+            const ov = Math.min(r.e, out[i].e) - Math.max(r.s, out[i].s);
+            if (ov > 0.5 * Math.min(r.e - r.s, out[i].e - out[i].s)) { grp.push(r); used[j] = 1; }
+          }
+        }
+        let ws = 0, wp = 0, s = 1e9, e = -1;
+        for (const r of grp) { ws += r.w; wp += r.w * r.a; s = Math.min(s, r.s); e = Math.max(e, r.e); }
+        merged.push({ pos: wp / ws, ipos: grp[0].a, s, e, len: e - s, sign: out[i].sign, w: ws });
+      }
+      return merged;
+    }
+    const vRules = runs(true), hRules = runs(false);
+
+    // ---- 3. blocks: dilate edge map, connected components ----
+    const E = new Uint8Array(N);
+    for (let i = 0; i < N; i++) if (gx[i] >= T || gy[i] >= T) E[i] = 1;
+    const rx = Math.max(2, Math.round(4 * dpr)), ry = Math.max(1, Math.round(1.5 * dpr));
+    // horizontal dilation via prefix sums per row
+    const Dh = new Uint8Array(N);
+    const pre = new Int32Array(W + 1);
+    for (let y = 0; y < H; y++) {
+      const row = y * W;
+      pre[0] = 0;
+      for (let x = 0; x < W; x++) pre[x + 1] = pre[x] + E[row + x];
+      for (let x = 0; x < W; x++) {
+        const lo = Math.max(0, x - rx), hi = Math.min(W, x + rx + 1);
+        if (pre[hi] - pre[lo] > 0) Dh[row + x] = 1;
+      }
+    }
+    const M = new Uint8Array(N);
+    const colpre = new Int32Array(H + 1);
+    for (let x = 0; x < W; x++) {
+      colpre[0] = 0;
+      for (let y = 0; y < H; y++) colpre[y + 1] = colpre[y] + Dh[y * W + x];
+      for (let y = 0; y < H; y++) {
+        const lo = Math.max(0, y - ry), hi = Math.min(H, y + ry + 1);
+        if (colpre[hi] - colpre[lo] > 0) M[y * W + x] = 1;
+      }
+    }
+    // union-find labelling
+    const lab = new Int32Array(N);
+    const parent = [0];
+    const find = a => { while (parent[a] !== a) { parent[a] = parent[parent[a]]; a = parent[a]; } return a; };
+    let next = 1;
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        const i = y * W + x;
+        if (!M[i]) continue;
+        const l = x > 0 ? lab[i - 1] : 0, u = y > 0 ? lab[i - W] : 0;
+        if (l && u) {
+          const a = find(l), b = find(u);
+          lab[i] = Math.min(a, b);
+          if (a !== b) parent[Math.max(a, b)] = Math.min(a, b);
+        } else if (l || u) lab[i] = l || u;
+        else { lab[i] = next; parent.push(next); next++; }
+      }
+    }
+    // tight boxes from real edge pixels (not dilated)
+    const comp = new Map();
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        const i = y * W + x;
+        if (!E[i]) continue;
+        const r = find(lab[i]);
+        let c = comp.get(r);
+        if (!c) { c = { l: 1e9, r: -1, t: 1e9, b: -1, n: 0 }; comp.set(r, c); }
+        // gx at x is the boundary x+1; gy at y is boundary y+1
+        if (gx[i] >= T) { if (x + 1 < c.l) c.l = x + 1; if (x + 1 > c.r) c.r = x + 1; }
+        if (gy[i] >= T) { if (y + 1 < c.t) c.t = y + 1; if (y + 1 > c.b) c.b = y + 1; }
+        c.n++;
+      }
+    }
+    let blocks = [];
+    for (const c of comp.values()) {
+      if (c.r < 0 || c.b < 0) continue;
+      const w = c.r - c.l, h = c.b - c.t;
+      if (w < 3 * dpr || h < 3 * dpr) continue;
+      if (w * h > 0.7 * W * H) continue;
+      blocks.push({ l: c.l, r: c.r, t: c.t, b: c.b, n: c.n });
+    }
+
+    // straightness of each side: share of the side length covered by a strong edge on that boundary
+    function sideCover(boundary, s0, e0, vertical) {
+      let hit = 0;
+      const q = Math.floor((e0 - s0) * 0.25), s = s0 + q, e = e0 - q;
+      for (let b = s; b < e; b++) {
+        let on = false;
+        for (let d = -1; d <= 0 && !on; d++) {
+          const a = boundary - 1 + d;   // gx index column for boundary is boundary-1
+          if (vertical) { if (a >= 0 && a < W - 1 && gx[b * W + a] >= T) on = true; }
+          else { if (a >= 0 && a < H - 1 && gy[a * W + b] >= T) on = true; }
+        }
+        if (on) hit++;
+      }
+      return hit / Math.max(1, e - s);
+    }
+    for (const k of blocks) {
+      k.sl = sideCover(k.l, k.t, k.b, true);
+      k.sr = sideCover(k.r, k.t, k.b, true);
+      k.st = sideCover(k.t, k.l, k.r, false);
+      k.sb = sideCover(k.b, k.l, k.r, false);
+      const hcss = (k.b - k.t) / dpr, wcss = (k.r - k.l) / dpr;
+      k.box = k.sl > 0.72 && k.sr > 0.72 && k.st > 0.72 && k.sb > 0.72 && hcss >= 10 && wcss >= 10;
+      k.textish = !k.box && hcss <= 120 && wcss / Math.max(1, hcss) >= 1.6;
+    }
+
+    // merge words on the same line (big type has wide word gaps)
+    {
+      let changed = true;
+      while (changed) {
+        changed = false;
+        blocks.sort((p, q) => p.l - q.l);
+        outer: for (let i = 0; i < blocks.length; i++) {
+          const a = blocks[i];
+          if (a.box) continue;
+          for (let j = 0; j < blocks.length; j++) {
+            if (i === j) continue;
+            const b = blocks[j];
+            if (b.box || b.l < a.l) continue;
+            const ha = a.b - a.t, hb = b.b - b.t;
+            const ov = Math.min(a.b, b.b) - Math.max(a.t, b.t);
+            if (ov < 0.55 * Math.min(ha, hb)) continue;
+            if (Math.max(ha, hb) / Math.max(1, Math.min(ha, hb)) > 1.5) continue;
+            const gap = b.l - a.r;
+            if (gap < 0 || gap > 0.6 * Math.max(ha, hb)) continue;
+            if ((ha / dpr) > 140) continue;
+            a.r = Math.max(a.r, b.r); a.t = Math.min(a.t, b.t); a.b = Math.max(a.b, b.b); a.n += b.n;
+            a.sr = b.sr; a.textish = true;
+            blocks.splice(j, 1);
+            changed = true;
+            break outer;
+          }
+        }
+      }
+    }
+    // merge text lines into paragraphs (keeps alignment checks meaningful)
+    blocks.sort((p, q) => p.t - q.t || p.l - q.l);
+    const merged = [], gone = new Uint8Array(blocks.length);
+    for (let i = 0; i < blocks.length; i++) {
+      if (gone[i]) continue;
+      let k = blocks[i];
+      if (!k.textish) { merged.push(k); continue; }
+      k = Object.assign({}, k, { lines: 1 });
+      let changed = true;
+      while (changed) {
+        changed = false;
+        for (let j = i + 1; j < blocks.length; j++) {
+          if (gone[j]) continue;
+          const o = blocks[j];
+          if (!o.textish) continue;
+          const lh = Math.min(k.b - k.t, o.b - o.t) / Math.max(1, k.lines);
+          const gap = o.t - k.b;
+          if (gap < -2 || gap > 0.9 * Math.min((k.b - k.t) / k.lines, o.b - o.t)) continue;
+          const ov = Math.min(k.r, o.r) - Math.max(k.l, o.l);
+          if (ov < 0.3 * Math.min(k.r - k.l, o.r - o.l)) continue;
+          if (Math.abs(k.l - o.l) > 10 * dpr && Math.abs(k.r - o.r) > 10 * dpr && Math.abs((k.l + k.r) - (o.l + o.r)) > 20 * dpr) continue;
+          const hr = ((k.b - k.t) / k.lines) / (o.b - o.t);
+          if (hr > 1.7 || hr < 0.59) continue;
+          k.l = Math.min(k.l, o.l); k.r = Math.max(k.r, o.r); k.b = Math.max(k.b, o.b); k.n += o.n; k.lines++;
+          gone[j] = 1; changed = true;
+          void lh;
+        }
+      }
+      merged.push(k);
+    }
+    blocks = merged.filter(k => !(k.l <= 1 && k.r >= W - 1));
+    blocks.forEach((k, i) => { k.id = i; });
+
+    const css = v => v / dpr;
+    const gridScore = v => { const c = Math.round(v / dpr * 2) / 2; return (c % 8 === 0 ? 3 : c % 4 === 0 ? 2 : c % 2 === 0 ? 1 : 0); };
+    const rect = k => ({ x: css(k.l), y: css(k.t), w: css(k.r - k.l), h: css(k.b - k.t) });
+    const contains = (a, b) => a.l <= b.l + 1 && a.r >= b.r - 1 && a.t <= b.t + 1 && a.b >= b.b - 1 && (a.r - a.l) * (a.b - a.t) > (b.r - b.l) * (b.b - b.t) * 1.1;
+    const issues = [];
+    const maxDist = 520 * dpr;
+
+    // ---- 4. alignment clusters ----
+    function edgeItems(axis) {
+      const it = [];
+      for (const k of blocks) {
+        if ((k.r - k.l) < 8 * dpr || (k.b - k.t) < 8 * dpr) continue;
+        if (axis === 'x') {
+          if (k.l > 1) it.push({ v: k.l, k, side: 'left', straight: k.sl > 0.72 });
+          if (k.r < W - 1 && (k.box || k.sr > 0.72)) it.push({ v: k.r, k, side: 'right', straight: true });
+        } else {
+          if (k.t > 1 && (k.box || k.st > 0.72)) it.push({ v: k.t, k, side: 'top', straight: true });
+          if (k.b < H - 1 && (k.box || k.sb > 0.72)) it.push({ v: k.b, k, side: 'bottom', straight: true });
+        }
+      }
+      return it;
+    }
+    // parent = smallest box that strictly contains the block
+    for (const k of blocks) {
+      let best = null, ba = Infinity;
+      for (const p of blocks) {
+        if (p === k || !p.box || !contains(p, k)) continue;
+        const ar = (p.r - p.l) * (p.b - p.t);
+        if (ar < ba) { ba = ar; best = p; }
+      }
+      k.parent = best ? best.id : -1;
+    }
+    function related(a, b, axis) {
+      if (a.k === b.k) return false;
+      if (a.k.parent !== b.k.parent) return false;
+      if (contains(a.k, b.k) || contains(b.k, a.k)) return false;
+      const lim = 360 * dpr;
+      if (axis === 'x') {
+        const gap = Math.max(a.k.t, b.k.t) - Math.min(a.k.b, b.k.b);
+        return gap >= -1 && gap <= lim;              // stacked, not side by side
+      }
+      const gap = Math.max(a.k.l, b.k.l) - Math.min(a.k.r, b.k.r);
+      return gap >= -1 && gap <= lim;
+    }
+    function alignPass(axis) {
+      const items = edgeItems(axis);
+      const tolS = 0.5 * dpr, slopT = 1.25 * dpr;
+      for (const it of items) {
+        const small = Math.min(it.k.r - it.k.l, it.k.b - it.k.t) < 16 * dpr;
+        const text = !it.k.box && (!it.straight || it.k.textish || small);   // ink edge, not a drawn edge
+        it.text = text;
+        // ink of the first glyph sits 0-1.25px inside the text origin (side bearing)
+        if (text && (it.side === 'left' || it.side === 'top')) { it.lo = it.v - slopT; it.hi = it.v + tolS; }
+        else if (text) { it.lo = it.v - tolS; it.hi = it.v + slopT; }
+        else { it.lo = it.v - tolS; it.hi = it.v + tolS; }
+      }
+      const lo = minOff * dpr, hi = maxOff * dpr;
+      for (const side of new Set(items.map(i => i.side))) {
+        const its = items.filter(i => i.side === side).sort((p, q) => p.v - q.v);
+        // fuzzy groups: chain items whose intervals overlap
+        const groups = [];
+        for (const it of its) {
+          const g = groups[groups.length - 1];
+          if (g && it.lo <= g.hi) { g.m.push(it); g.hi = Math.max(g.hi, it.hi); }
+          else groups.push({ m: [it], hi: it.hi });
+        }
+        for (const g of groups) {
+          const hard = g.m.filter(i => !i.text);
+          const src = hard.length ? hard : g.m;
+          const vs = src.map(i => i.v).sort((p, q) => p - q);
+          g.rep = hard.length ? vs[Math.floor(vs.length / 2)] : (side === 'left' || side === 'top' ? vs[0] : vs[vs.length - 1]);
+          g.hard = hard.length;
+        }
+        for (let gi = 0; gi + 1 < groups.length; gi++) {
+          const A = groups[gi], B = groups[gi + 1];
+          const d = B.rep - A.rep;
+          if (d < lo || d > hi) continue;
+          const pairs = [];
+          for (const a of A.m) for (const b of B.m) if (related(a, b, axis)) pairs.push([a, b]);
+          if (!pairs.length) continue;
+          const supA = new Set(pairs.map(p => p[0].k.id)).size, supB = new Set(pairs.map(p => p[1].k.id)).size;
+          const totA = A.m.length, totB = B.m.length;
+          let offIsB;
+          if (totA !== totB) offIsB = totA > totB;
+          else if (A.hard !== B.hard) offIsB = A.hard > B.hard;
+          else if (gridScore(A.rep) !== gridScore(B.rep)) offIsB = gridScore(A.rep) > gridScore(B.rep);
+          else offIsB = supA >= supB;
+          const offG = offIsB ? B : A, refG = offIsB ? A : B;
+          const done = new Set();
+          for (const [a, b] of pairs) {
+            const off = offIsB ? b : a, ref = offIsB ? a : b;
+            if (done.has(off.k.id)) continue;
+            done.add(off.k.id);
+            const bothHard = !off.text && !ref.text;
+            let sev = bothHard ? 'high' : (off.text && ref.text ? 'low' : 'medium');
+            if (refG.m.length === 1 && offG.m.length === 1) sev = sev === 'high' ? 'medium' : 'low';   // one-on-one is weaker evidence
+            const dcss = Math.abs(css(off.v - refG.rep));
+            if (sev === 'low' && dcss < 2) continue;
+            if (dcss < minOff) continue;
+            issues.push({
+              kind: 'align', axis, side, sev, off: +dcss.toFixed(1), dir: off.v > refG.rep ? 1 : -1,
+              target: rect(off.k), refs: refG.m.filter(r => related(r, off, axis)).map(r => rect(r.k)).slice(0, 6),
+              line: css(refG.rep), support: refG.m.length
+            });
+          }
+          void offG;
+        }
+      }
+    }
+    alignPass('x');
+    alignPass('y');
+    {
+      const keep = [];
+      const byKey = new Map();
+      for (const i of issues) {
+        if (i.kind !== 'align') { keep.push(i); continue; }
+        const k = i.axis + '|' + i.target.x + '|' + i.target.y + '|' + i.target.w + '|' + i.target.h;
+        const prev = byKey.get(k);
+        if (prev && prev.dir === i.dir && Math.abs(prev.off - i.off) <= 0.6) { prev.side = i.axis === 'x' ? 'shifted-x' : 'shifted-y'; prev.refs = prev.refs.concat(i.refs).slice(0, 8); continue; }
+        byKey.set(k, i); keep.push(i);
+      }
+      issues.length = 0; keep.forEach(i => issues.push(i));
+    }
+
+    // ---- 5. rhythm: rows/columns of similar siblings ----
+    function rhythm(dir) {
+      const cand = blocks.filter(k => (k.box || !k.textish) && (k.r - k.l) >= 16 * dpr && (k.b - k.t) >= 16 * dpr);
+      const usedSet = new Set();
+      for (const a of cand) {
+        if (usedSet.has(a)) continue;
+        const grp = cand.filter(b => {
+          if (dir === 'row') {
+            return Math.abs(b.t - a.t) <= 6 * dpr && Math.abs((b.b - b.t) - (a.b - a.t)) <= 0.15 * (a.b - a.t) + 2;
+          }
+          return Math.abs(b.l - a.l) <= 6 * dpr && Math.abs((b.r - b.l) - (a.r - a.l)) <= 0.15 * (a.r - a.l) + 2;
+        }).filter(b => !cand.some(c => c !== b && contains(c, b) && grpParentOk(c, a)));
+        if (grp.length < 3) continue;
+        grp.sort((p, q) => dir === 'row' ? p.l - q.l : p.t - q.t);
+        // chain only neighbours that are reasonably close
+        let chain = [], run = [grp[0]];
+        for (let i = 1; i < grp.length; i++) {
+          const prev = run[run.length - 1], cur = grp[i];
+          const gap = dir === 'row' ? cur.l - prev.r : cur.t - prev.b;
+          if (gap >= 2 * dpr && gap <= 160 * dpr) run.push(cur);
+          else { if (run.length > chain.length) chain = run; run = [cur]; }
+        }
+        if (run.length > chain.length) chain = run;
+        if (chain.length < 3) continue;
+        chain.forEach(c => usedSet.add(c));
+        const gaps = [];
+        for (let i = 1; i < chain.length; i++) gaps.push(dir === 'row' ? chain[i].l - chain[i - 1].r : chain[i].t - chain[i - 1].b);
+        const med = pickRef(gaps);
+        const skip = new Set();
+        // +d then -d around one item means the item moved, not the gaps
+        for (let i = 0; i + 1 < gaps.length; i++) {
+          const d1 = gaps[i] - med, d2 = gaps[i + 1] - med;
+          if (Math.abs(d1) >= minOff * dpr && Math.abs(d1) <= 8 * dpr && Math.abs(d1 + d2) <= 0.6 * dpr) {
+            skip.add(i); skip.add(i + 1);
+            const it = chain[i + 1];
+            issues.push({
+              kind: 'align', axis: dir === 'row' ? 'x' : 'y', side: dir === 'row' ? 'shifted-x' : 'shifted-y', sev: 'high',
+              off: +css(Math.abs(d1)).toFixed(1), dir: d1 > 0 ? 1 : -1, target: rect(it),
+              refs: [rect(chain[i]), rect(chain[i + 2])], line: css(dir === 'row' ? chain[i].r + med : chain[i].b + med), support: chain.length - 1, rhythm: true
+            });
+          }
+        }
+        gaps.forEach((g, i) => {
+          const d = g - med;
+          if (skip.has(i)) return;
+          if (Math.abs(d) >= minOff * dpr && Math.abs(d) <= 8 * dpr) {
+            issues.push({
+              kind: 'gap', axis: dir === 'row' ? 'x' : 'y', sev: 'high', off: +css(Math.abs(d)).toFixed(1),
+              gap: +css(g).toFixed(1), expected: +css(med).toFixed(1),
+              target: rect(chain[i]), target2: rect(chain[i + 1]), refs: chain.map(rect)
+            });
+          }
+        });
+        // sizes
+        const sizes = chain.map(c => dir === 'row' ? c.r - c.l : c.b - c.t);
+        const sm = pickRef(sizes);
+        sizes.forEach((s, i) => {
+          const d = s - sm;
+          if (Math.abs(d) >= minOff * dpr && Math.abs(d) <= 6 * dpr) {
+            issues.push({
+              kind: 'size', axis: dir === 'row' ? 'x' : 'y', sev: 'medium', off: +css(Math.abs(d)).toFixed(1),
+              size: +css(s).toFixed(1), expected: +css(sm).toFixed(1), target: rect(chain[i]), refs: chain.map(rect)
+            });
+          }
+        });
+      }
+    }
+    function grpParentOk() { return false; }
+    function pickRef(vals) {
+      // the value most others agree with; ties go to the one on a 4/8px grid
+      let best = vals[0], bs = -1;
+      for (const v of vals) {
+        const sup = vals.filter(x => Math.abs(x - v) <= 0.5 * dpr).length;
+        const sc = sup * 10 + gridScore(v);
+        if (sc > bs) { bs = sc; best = v; }
+      }
+      return best;
+    }
+    rhythm('row');
+    rhythm('col');
+
+    // ---- 6. centring inside small boxes (buttons, chips, tags) ----
+    for (const p of blocks) {
+      if (!p.box) continue;
+      const pw = css(p.r - p.l), ph = css(p.b - p.t);
+      if (pw > 420 || ph > 120) continue;
+      const kids = blocks.filter(c => c !== p && contains(p, c) && !blocks.some(m => m !== p && m !== c && contains(p, m) && contains(m, c)));
+      if (!kids.length || kids.length > 3) continue;
+      if (kids.some(c => (c.r - c.l) < 6 * dpr || (c.b - c.t) < 6 * dpr)) continue;
+      const l = Math.min(...kids.map(c => c.l)), r = Math.max(...kids.map(c => c.r));
+      const t = Math.min(...kids.map(c => c.t)), b = Math.max(...kids.map(c => c.b));
+      const pl = l - p.l, pr = p.r - r, pt = t - p.t, pb = p.b - b;
+      const dx = pl - pr, dy = pt - pb;
+      if (pl > 3 * dpr && pr > 3 * dpr && Math.abs(dx) >= Math.max(minOff, kids.every(c => c.textish) ? 2 : 1) * dpr && Math.abs(dx) <= 8 * dpr && Math.abs(dx) < 0.25 * Math.min(pl, pr) + 3 * dpr) {
+        issues.push({ kind: 'center', axis: 'x', sev: 'medium', off: +css(Math.abs(dx) / 2).toFixed(1), pads: [+css(pl).toFixed(1), +css(pr).toFixed(1)], target: { x: css(l), y: css(t), w: css(r - l), h: css(b - t) }, box: rect(p) });
+      }
+      const allText = kids.every(c => c.textish);
+      if (!allText && pt > 2 * dpr && pb > 2 * dpr && Math.abs(dy) >= Math.max(minOff, 1) * dpr * (allText ? 2 : 1) && Math.abs(dy) <= 8 * dpr && Math.abs(dy) < 0.35 * Math.min(pt, pb) + 3 * dpr) {
+        issues.push({ kind: 'center', axis: 'y', sev: allText ? 'low' : 'medium', off: +css(Math.abs(dy) / 2).toFixed(1), pads: [+css(pt).toFixed(1), +css(pb).toFixed(1)], target: { x: css(l), y: css(t), w: css(r - l), h: css(b - t) }, box: rect(p) });
+      }
+    }
+
+    // ---- 7. score ----
+    {
+      const seenK = new Set(), keep = [];
+      for (const i of issues) {
+        const t = i.target, k = i.kind + i.axis + Math.round(t.x) + ',' + Math.round(t.y) + ',' + Math.round(t.w);
+        if (seenK.has(k)) continue; seenK.add(k); keep.push(i);
+      }
+      issues.length = 0; keep.forEach(i => issues.push(i));
+    }
+    const wt = { high: 7, medium: 4, low: 0.75 };
+    let pen = 0;
+    for (const i of issues) pen += wt[i.sev];
+    const checked = blocks.length;
+    const score = Math.max(0, Math.round(100 - pen * Math.min(1, 40 / Math.max(20, checked)) ));
+    issues.sort((a, b) => (wt[b.sev] - wt[a.sev]) || (b.off - a.off));
+
+    return {
+      dpr, width: css(W), height: css(H), score, issues,
+      blocks: blocks.map(k => Object.assign(rect(k), { box: k.box, text: k.textish })),
+      rules: { v: vRules.length, h: hRules.length },
+      ms: Math.round(performance.now() - t0)
+    };
+  }
+
+  root.NUDGE = { analyze };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const view = $('#view'), stage = $('#stage'), drop = $('#drop');
+const ctx = view.getContext('2d');
+let G = ctx;
+const C = { flag:'#F0285A', tape:'#FFCE3A', pass:'#2E7D5B', ink:'#121417', mute:'#5B6168' };
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let img = null;          // HTMLCanvasElement holding the screenshot at full res
+let res = null;          // analysis result (css px)
+let sel = -1;            // selected issue
+let showBlocks = false;
+let opts = { strict:false, dpr:0 };
+let cam = { x:0, y:0, s:1 }, camTo = null;
+let scan = 1;            // 0..1 reveal progress
+let srcName = 'screenshot';
+
+/* ---------- worker ---------- */
+let worker = null;
+try {
+  const src = document.getElementById('engine-src').textContent +
+    '\nself.onmessage=e=>{const r=NUDGE.analyze(e.data.img,e.data.opts);self.postMessage(r)};';
+  worker = new Worker(URL.createObjectURL(new Blob([src], { type:'text/javascript' })));
+} catch (e) { worker = null; }
+function runEngine(imageData, o) {
+  return new Promise(resolve => {
+    if (!worker) { resolve(window.NUDGE.analyze(imageData, o)); return; }
+    worker.onmessage = e => resolve(e.data);
+    worker.onerror = () => { worker = null; resolve(window.NUDGE.analyze(imageData, o)); };
+    worker.postMessage({ img: imageData, opts: o });
+  });
+}
+if (!worker) { const s = document.createElement('script'); s.textContent = document.getElementById('engine-src').textContent; document.head.appendChild(s); }
+
+/* ---------- loading ---------- */
+const MAXPX = 16e6;
+async function loadBitmap(bmp, name) {
+  srcName = name || 'screenshot';
+  let w = bmp.width, h = bmp.height, k = 1;
+  if (w * h > MAXPX) k = Math.sqrt(MAXPX / (w * h));
+  const c = document.createElement('canvas');
+  c.width = Math.round(w * k); c.height = Math.round(h * k);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  img = c; img.k = k; img.origW = w;
+  drop.classList.add('hidden');
+  await analyze();
+}
+async function analyze() {
+  if (!img) return;
+  setScore(null, 'Reading edges…');
+  const id = img.getContext('2d').getImageData(0, 0, img.width, img.height);
+  let dpr = opts.dpr || (img.origW >= 2200 ? 2 : 1);
+  dpr = dpr * img.k;
+  const t = performance.now();
+  res = await runEngine(id, { dpr, strict: opts.strict });
+  res.k = 1 / dpr; // css->image px is res.dpr
+  sel = -1;
+  fit(true);
+  renderList();
+  $('#card').disabled = false; $('#copy').disabled = false;
+  $('#zoombar').classList.remove('hidden');
+  $('#note').textContent = img.k < 1 ? 'Very large image: it was checked at reduced precision. Crop to the part you care about for exact results.' :
+    `Read ${res.blocks.length} elements in ${Math.round(performance.now() - t)} ms at ${res.dpr >= 2 ? '2x' : '1x'} density.`;
+  startScan();
+}
+$('#pick').onclick = () => $('#file').click();
+$('#again').onclick = () => $('#file').click();
+$('#file').onchange = async e => { const f = e.target.files[0]; if (f) await loadFile(f); e.target.value = ''; };
+async function loadFile(f) {
+  if (!f.type.startsWith('image/')) { toast('That file isn’t an image. Try a PNG or JPG screenshot.'); return; }
+  const bmp = await createImageBitmap(f);
+  await loadBitmap(bmp, f.name.replace(/\.[^.]+$/, ''));
+}
+['dragenter','dragover'].forEach(t => addEventListener(t, e => { e.preventDefault(); drop.classList.add('hot'); }));
+['dragleave','drop'].forEach(t => addEventListener(t, e => { e.preventDefault(); drop.classList.remove('hot'); }));
+addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) loadFile(f); });
+addEventListener('paste', e => {
+  for (const it of e.clipboardData.items) if (it.type.startsWith('image/')) { loadFile(it.getAsFile()); return; }
+});
+document.querySelectorAll('[data-sample]').forEach(b => b.onclick = async () => {
+  await Promise.all(['400 16px "Rethink Sans"','500 16px "Rethink Sans"','600 16px "Rethink Sans"','700 16px "Rethink Sans"','700 40px Gabarito','800 40px Gabarito'].map(f => document.fonts.load(f)));
+  const c = SAMPLES[+b.dataset.sample]();
+  await loadBitmap(c, b.dataset.sample === '0' ? 'landing-sample' : 'pricing-sample');
+});
+function segs(id, cb) {
+  const el = $(id);
+  el.querySelectorAll('button').forEach(b => b.onclick = () => {
+    el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    cb(b.dataset.v);
+  });
+}
+segs('#sens', v => { opts.strict = v === 'strict'; analyze(); });
+segs('#dens', v => { opts.dpr = +v; analyze(); });
+$('#showblocks').onclick = e => { showBlocks = !showBlocks; e.target.setAttribute('aria-pressed', showBlocks); draw(); };
+$('#fit').onclick = () => { sel = -1; renderList(); fit(); };
+
+/* ---------- view / camera ---------- */
+function size() {
+  const r = stage.getBoundingClientRect(), d = devicePixelRatio || 1;
+  view.width = Math.round(r.width * d); view.height = Math.round(r.height * d);
+  view.style.width = r.width + 'px'; view.style.height = r.height + 'px';
+  draw();
+}
+addEventListener('resize', () => { size(); if (res && sel < 0) fit(true); });
+function vp() { const d = devicePixelRatio || 1; return { w: view.width / d, h: view.height / d, d }; }
+function fit(instant) {
+  if (!res) return;
+  const { w, h } = vp(), pad = 28;
+  const s = Math.min((w - pad * 2) / res.width, (h - pad * 2) / res.height);
+  go({ s, x: (w - res.width * s) / 2, y: Math.max(pad, (h - res.height * s) / 2) }, instant);
+}
+function focusRect(r) {
+  const { w, h } = vp();
+  const cx = r.x + r.w / 2, cy = r.y + r.h / 2;
+  const s = Math.min(4, Math.max(1, Math.min((w * 0.55) / Math.max(r.w, 40), (h * 0.55) / Math.max(r.h, 40))));
+  go({ s, x: w / 2 - cx * s, y: h / 2 - cy * s });
+}
+function go(c, instant) {
+  if (instant || reduce) { cam = c; camTo = null; draw(); return; }
+  camTo = { from: { ...cam }, to: c, t0: performance.now() };
+  requestAnimationFrame(tick);
+}
+function tick(now) {
+  if (!camTo) return;
+  const p = Math.min(1, (now - camTo.t0) / 420), e = 1 - Math.pow(1 - p, 3);
+  for (const k of ['x', 'y', 's']) cam[k] = camTo.from[k] + (camTo.to[k] - camTo.from[k]) * e;
+  draw();
+  if (p < 1) requestAnimationFrame(tick); else camTo = null;
+}
+function startScan() {
+  if (reduce) { scan = 1; draw(); return; }
+  scan = 0; const t0 = performance.now();
+  const step = now => { scan = Math.min(1, (now - t0) / 1400); draw(); if (scan < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+/* ---------- drawing ---------- */
+function draw() {
+  const { w, h, d } = vp();
+  ctx.setTransform(d, 0, 0, d, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  if (!img || !res) return;
+  ctx.save();
+  ctx.translate(cam.x, cam.y); ctx.scale(cam.s, cam.s);
+  // the screenshot
+  ctx.shadowColor = 'rgba(18,20,23,.18)'; ctx.shadowBlur = 24 / cam.s; ctx.shadowOffsetY = 8 / cam.s;
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, res.width, res.height);
+  ctx.shadowColor = 'transparent';
+  ctx.imageSmoothingEnabled = cam.s < 2;
+  ctx.drawImage(img, 0, 0, res.width, res.height);
+  ctx.fillStyle = 'rgba(213,216,219,.38)'; ctx.fillRect(0, 0, res.width, res.height);
+  const px = 1 / cam.s;
+  if (showBlocks) {
+    ctx.lineWidth = px; ctx.strokeStyle = 'rgba(18,20,23,.45)';
+    for (const b of res.blocks) ctx.strokeRect(b.x, b.y, b.w, b.h);
+  }
+  const yScan = scan * res.height;
+  res.issues.forEach((iss, i) => {
+    if (iss.target.y > yScan) return;
+    const dim = sel >= 0 && sel !== i;
+    ctx.globalAlpha = dim ? 0.22 : 1;
+    drawIssue(iss, px, sel === i);
+  });
+  ctx.globalAlpha = 1;
+  if (scan < 1) {
+    ctx.fillStyle = 'rgba(240,40,90,.9)'; ctx.fillRect(0, yScan - px, res.width, 2 * px);
+    const g = ctx.createLinearGradient(0, yScan - 60, 0, yScan);
+    g.addColorStop(0, 'rgba(240,40,90,0)'); g.addColorStop(1, 'rgba(240,40,90,.12)');
+    ctx.fillStyle = g; ctx.fillRect(0, yScan - 60, res.width, 60);
+  }
+  ctx.restore();
+}
+function tapeTag(x, y, text, px, low) {
+  G.save();
+  G.font = `700 ${12 * px}px "Rethink Sans",sans-serif`;
+  const tw = G.measureText(text).width, w = tw + 12 * px, h = 20 * px;
+  x = x - w / 2; y = y - h / 2;
+  G.fillStyle = low ? '#E9E2C4' : C.tape;
+  G.shadowColor = 'rgba(18,20,23,.25)'; G.shadowBlur = 4 * px; G.shadowOffsetY = 1 * px;
+  G.fillRect(x, y, w, h);
+  G.shadowColor = 'transparent';
+  G.fillStyle = 'rgba(18,20,23,.6)';
+  for (let t = x + 3 * px; t < x + w - px; t += 5 * px) G.fillRect(t, y + h - 4 * px, px, 4 * px);
+  G.fillStyle = C.ink; G.textBaseline = 'middle'; G.textAlign = 'center';
+  G.fillText(text, x + w / 2, y + h / 2 - 1.5 * px);
+  G.restore();
+}
+function dash(x1, y1, x2, y2, px, color) {
+  G.save(); G.strokeStyle = color; G.lineWidth = 1.25 * px; G.setLineDash([5 * px, 4 * px]);
+  G.beginPath(); G.moveTo(x1, y1); G.lineTo(x2, y2); G.stroke(); G.restore();
+}
+function line(x1, y1, x2, y2, px, color, wdt) {
+  G.save(); G.strokeStyle = color; G.lineWidth = (wdt || 1.5) * px;
+  G.beginPath(); G.moveTo(x1, y1); G.lineTo(x2, y2); G.stroke(); G.restore();
+}
+function box(r, px, color, wdt) { G.save(); G.strokeStyle = color; G.lineWidth = (wdt || 1.5) * px; G.strokeRect(r.x, r.y, r.w, r.h); G.restore(); }
+function drawIssue(iss, px, on) {
+  const t = iss.target, low = iss.sev === 'low';
+  const red = low ? '#B98A00' : C.flag;
+  const txt = fmtOff(iss.off);
+  if (iss.kind === 'align') {
+    const refs = iss.refs.length ? iss.refs : [t];
+    if (iss.axis === 'x') {
+      const ys = refs.map(r => [r.y, r.y + r.h]).flat().concat([t.y, t.y + t.h]);
+      const y1 = Math.min(...ys) - 12, y2 = Math.max(...ys) + 12, L = iss.line;
+      dash(L, y1, L, y2, px, C.pass);
+      const tx = iss.side === 'right' ? t.x + t.w : t.x;
+      const ex = (iss.side === 'shifted-x') ? t.x : tx;
+      line(ex, t.y - 6, ex, t.y + t.h + 6, px, red, 2);
+      box(t, px, red, on ? 2 : 1.25);
+      tapeTag((L + ex) / 2, t.y - 16 * px - 4, txt, px, low);
+    } else {
+      const xs = refs.map(r => [r.x, r.x + r.w]).flat().concat([t.x, t.x + t.w]);
+      const x1 = Math.min(...xs) - 12, x2 = Math.max(...xs) + 12, L = iss.line;
+      dash(x1, L, x2, L, px, C.pass);
+      const ey = iss.side === 'bottom' ? t.y + t.h : t.y;
+      line(t.x - 6, ey, t.x + t.w + 6, ey, px, red, 2);
+      box(t, px, red, on ? 2 : 1.25);
+      tapeTag(t.x + t.w / 2, Math.min(L, ey) - 16 * px - 4, txt, px, low);
+    }
+  } else if (iss.kind === 'gap' || iss.kind === 'size') {
+    for (const r of iss.refs) box(r, px, 'rgba(46,125,91,.8)', 1);
+    box(t, px, red, on ? 2 : 1.5);
+    if (iss.kind === 'gap' && iss.target2) {
+      const a = t, b = iss.target2;
+      if (iss.axis === 'x') {
+        const y = Math.max(a.y, b.y) + Math.min(a.h, b.h) / 2, x1 = a.x + a.w, x2 = b.x;
+        G.save(); G.fillStyle = 'rgba(240,40,90,.16)'; G.fillRect(x1, Math.max(a.y, b.y), x2 - x1, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y)); G.restore();
+        line(x1, y, x2, y, px, red, 2); line(x1, y - 6, x1, y + 6, px, red); line(x2, y - 6, x2, y + 6, px, red);
+        tapeTag((x1 + x2) / 2, y - 18 * px, `${iss.gap} / ${iss.expected}`, px, low);
+      } else {
+        const x = Math.max(a.x, b.x) + Math.min(a.w, b.w) / 2, y1 = a.y + a.h, y2 = b.y;
+        G.save(); G.fillStyle = 'rgba(240,40,90,.16)'; G.fillRect(Math.max(a.x, b.x), y1, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), y2 - y1); G.restore();
+        line(x, y1, x, y2, px, red, 2); line(x - 6, y1, x + 6, y1, px, red); line(x - 6, y2, x + 6, y2, px, red);
+        tapeTag(x + 40 * px, (y1 + y2) / 2, `${iss.gap} / ${iss.expected}`, px, low);
+      }
+    } else if (iss.kind === 'size') {
+      tapeTag(t.x + t.w / 2, t.y - 14 * px - 4, `${iss.size} / ${iss.expected}`, px, low);
+    }
+  } else if (iss.kind === 'center') {
+    const b = iss.box;
+    box(b, px, 'rgba(46,125,91,.9)', 1.25);
+    box(t, px, red, on ? 2 : 1.5);
+    if (iss.axis === 'x') {
+      const y = t.y + t.h / 2;
+      line(b.x, y, t.x, y, px, red, 1.25); line(t.x + t.w, y, b.x + b.w, y, px, red, 1.25);
+      dash(b.x + b.w / 2, b.y - 8, b.x + b.w / 2, b.y + b.h + 8, px, C.pass);
+      tapeTag(b.x + b.w / 2, b.y - 16 * px - 4, txt, px, low);
+    } else {
+      const x = t.x + t.w / 2;
+      line(x, b.y, x, t.y, px, red, 1.25); line(x, t.y + t.h, x, b.y + b.h, px, red, 1.25);
+      dash(b.x - 8, b.y + b.h / 2, b.x + b.w + 8, b.y + b.h / 2, px, C.pass);
+      tapeTag(b.x + b.w + 30 * px, b.y + b.h / 2, txt, px, low);
+    }
+  }
+}
+const fmtOff = v => (Math.round(v * 2) / 2).toString().replace(/\.0$/, '') + 'px';
+
+/* ---------- words ---------- */
+function noun(r) { return r.w > 260 && r.h > 120 ? 'This block' : (r.h <= 64 && r.w / r.h > 2.2 ? 'This element' : 'This box'); }
+function describe(iss) {
+  const o = fmtOff(iss.off);
+  if (iss.kind === 'align') {
+    const n = iss.support, others = n === 1 ? 'the element' : `the ${n} elements`;
+    const where = iss.axis === 'x' ? 'above and below' : 'beside it';
+    if (iss.side === 'shifted-x') return [`Sits ${o} ${iss.dir > 0 ? 'right' : 'left'} of the column`, `Both edges are off the line shared by ${others} ${where}.`];
+    if (iss.rhythm) return [`Sits ${o} ${iss.axis === 'y' ? (iss.dir > 0 ? 'lower' : 'higher') : (iss.dir > 0 ? 'right' : 'left')} than the rhythm`, `The spacing before and after it is uneven, while the rest of the ${iss.axis === 'y' ? 'column' : 'row'} is even.`];
+    if (iss.side === 'shifted-y') return [`Sits ${o} ${iss.dir > 0 ? 'lower' : 'higher'} than its row`, `Top and bottom are both off the line shared by ${others} ${where}.`];
+    const sideWord = { left: 'Left edge', right: 'Right edge', top: 'Top edge', bottom: 'Bottom edge' }[iss.side];
+    const dirWord = iss.axis === 'x' ? (iss.dir > 0 ? 'right of' : 'left of') : (iss.dir > 0 ? 'below' : 'above');
+    return [`${sideWord} is ${o} ${dirWord} the line`, `${others[0].toUpperCase() + others.slice(1)} ${where} ${n === 1 ? 'sits' : 'share'} an edge at ${Math.round(iss.line)}px.`];
+  }
+  if (iss.kind === 'gap') return [`One gap is ${o} ${iss.gap > iss.expected ? 'wider' : 'narrower'}`, `This gap is ${iss.gap}px; the others in the ${iss.axis === 'x' ? 'row' : 'column'} are ${iss.expected}px.`];
+  if (iss.kind === 'size') return [`${iss.axis === 'x' ? 'Width' : 'Height'} is ${o} off its siblings`, `It measures ${iss.size}px; the rest of the ${iss.axis === 'x' ? 'row' : 'column'} measure ${iss.expected}px.`];
+  if (iss.kind === 'center') {
+    const [a, b] = iss.pads;
+    return iss.axis === 'x'
+      ? [`Content is ${o} off-centre`, `Padding is ${a}px on the left and ${b}px on the right.`]
+      : [`Content is ${o} off-centre vertically`, `Padding is ${a}px above and ${b}px below.`];
+  }
+  return ['Check this', ''];
+}
+function setScore(n, line) {
+  $('#score').innerHTML = `<div class="n">${n == null ? '–' : n}<small>${n == null ? '' : '/100'}</small></div><div class="s">${line}</div>`;
+}
+function renderList() {
+  const L = $('#list');
+  const main = res.issues.map((x, i) => [x, i]).filter(([x]) => x.sev !== 'low');
+  const low = res.issues.map((x, i) => [x, i]).filter(([x]) => x.sev === 'low');
+  const n = main.length;
+  setScore(res.score, n === 0 ? `<b>No slips found</b> in ${res.blocks.length} elements.${low.length ? ` ${low.length} worth a second look.` : ''}` :
+    `<b>${n} slip${n === 1 ? '' : 's'}</b> found in ${res.blocks.length} elements.`);
+  const row = ([x, i]) => {
+    const [t, d] = describe(x);
+    return `<button class="item" data-i="${i}" ${sel === i ? 'aria-current="true"' : ''}><span class="tape${x.sev === 'low' ? ' low' : ''}">${x.kind === 'gap' || x.kind === 'size' ? fmtOff(x.off) : fmtOff(x.off)}</span><span><div class="t">${t}</div><div class="d">${d}</div></span></button>`;
+  };
+  let h = '';
+  if (n) h += main.map(row).join('');
+  else h += `<div class="empty"><b>Clean.</b> Nothing here is 1 to 4px off. That doesn't prove the layout is right, only that it is consistent.</div>`;
+  if (low.length) h += `<h2>Worth a second look</h2>` + low.map(row).join('') +
+    `<div class="empty" style="padding:6px 12px 0;font-size:13px">These involve text on both sides. Letters like A, T and W start slightly inside their box, so some designers shift them on purpose.</div>`;
+  L.innerHTML = h;
+  L.querySelectorAll('.item').forEach(b => b.onclick = () => {
+    const i = +b.dataset.i;
+    if (sel === i) { sel = -1; renderList(); fit(); return; }
+    sel = i; renderList();
+    const x = res.issues[i];
+    const rs = [x.target].concat(x.refs || []).concat(x.box ? [x.box] : []).concat(x.target2 ? [x.target2] : []);
+    const x1 = Math.min(...rs.map(r => r.x)), y1 = Math.min(...rs.map(r => r.y)), x2 = Math.max(...rs.map(r => r.x + r.w)), y2 = Math.max(...rs.map(r => r.y + r.h));
+    focusRect({ x: x1, y: y1, w: x2 - x1, h: y2 - y1 });
+  });
+}
+
+/* ---------- export ---------- */
+$('#copy').onclick = async () => {
+  const lines = res.issues.filter(x => x.sev !== 'low').map((x, i) => { const [t, d] = describe(x); const r = x.target; return `${i + 1}. ${t} (at ${Math.round(r.x)}, ${Math.round(r.y)}). ${d}`; });
+  const txt = `Nudge report for ${srcName}: score ${res.score}/100\n` + (lines.length ? lines.join('\n') : 'No slips found.');
+  try { await navigator.clipboard.writeText(txt); toast('Fix list copied'); } catch (e) { toast('Couldn’t reach the clipboard'); }
+};
+$('#card').onclick = () => {
+  const W = 1600, H = 1200, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  g.fillStyle = '#D5D8DB'; g.fillRect(0, 0, W, H);
+  // screenshot panel
+  const pw = 1040, ph = 1040, s = Math.min(pw / res.width, ph / res.height);
+  const ox = 60 + (pw - res.width * s) / 2, oy = 80 + (ph - res.height * s) / 2;
+  const saved = { cam: { ...cam }, sel, scan }; const vc = ctx;
+  g.save(); g.translate(ox, oy); g.scale(s, s);
+  g.shadowColor = 'rgba(18,20,23,.2)'; g.shadowBlur = 30 / s; g.shadowOffsetY = 10 / s; g.fillStyle = '#fff'; g.fillRect(0, 0, res.width, res.height); g.shadowColor = 'transparent';
+  g.drawImage(img, 0, 0, res.width, res.height);
+  g.fillStyle = 'rgba(213,216,219,.32)'; g.fillRect(0, 0, res.width, res.height);
+  // reuse the issue painter on this context
+  swapCtx(g, () => res.issues.forEach(x => drawIssue(x, 1 / s * 1.1, false)));
+  g.restore();
+  void saved; void vc;
+  // right column
+  const x0 = 1150;
+  g.fillStyle = '#121417'; g.font = '800 34px Gabarito, sans-serif'; g.fillText('Nudge', x0, 120);
+  g.fillStyle = '#5B6168'; g.font = '500 17px "Rethink Sans", sans-serif'; g.fillText('Alignment report', x0, 150);
+  g.fillStyle = '#121417'; g.font = '800 168px Gabarito, sans-serif'; g.fillText(String(res.score), x0 - 6, 330);
+  g.fillStyle = '#5B6168'; g.font = '700 28px Gabarito, sans-serif'; g.fillText('/ 100', x0 + 6, 372);
+  const main = res.issues.filter(x => x.sev !== 'low');
+  g.fillStyle = '#121417'; g.font = '600 20px "Rethink Sans", sans-serif';
+  g.fillText(main.length ? `${main.length} slip${main.length === 1 ? '' : 's'} found` : 'No slips found', x0, 430);
+  let y = 480;
+  main.slice(0, 6).forEach(x => {
+    const [t] = describe(x);
+    g.fillStyle = '#FFCE3A'; g.fillRect(x0, y - 18, 58, 26);
+    g.fillStyle = 'rgba(18,20,23,.6)'; for (let tx = x0 + 3; tx < x0 + 57; tx += 5) g.fillRect(tx, y + 4, 1, 4);
+    g.fillStyle = '#121417'; g.font = '700 14px "Rethink Sans", sans-serif'; g.textAlign = 'center'; g.fillText(fmtOff(x.off), x0 + 29, y);
+    g.textAlign = 'left'; g.font = '500 16px "Rethink Sans", sans-serif';
+    wrap(g, t, x0 + 72, y, 310, 20); y += 62;
+  });
+  g.fillStyle = '#5B6168'; g.font = '500 15px "Rethink Sans", sans-serif';
+  g.fillText('Checked with Nudge, a free tool by Ben Binu', x0, 1110);
+  g.fillText('ben-binu.github.io/portfolio/nudge', x0, 1134);
+  c.toBlob(async b => {
+    const name = `nudge-${srcName}.png`;
+    if (dlCap) {
+      try { await dlCap.save({ filename: name, data: b }); toast('Report card saved'); }
+      catch (e) { toast(e && e.code === 'declined' ? 'Save cancelled' : 'Couldn\u2019t save the file here'); }
+      return;
+    }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; a.click(); toast('Report card downloaded');
+  });
+};
+function wrap(g, text, x, y, mw, lh) {
+  const words = text.split(' '); let l = '';
+  for (const w of words) { const tt = l ? l + ' ' + w : w; if (g.measureText(tt).width > mw && l) { g.fillText(l, x, y); l = w; y += lh; } else l = tt; }
+  g.fillText(l, x, y);
+}
+function swapCtx(g, fn) { const keep = G; G = g; try { fn(); } finally { G = keep; } }
+let toastT;
+let dlCap = null;
+if (window.claude && typeof window.claude.use === 'function') { window.claude.use('downloads').then(d => { dlCap = d; }).catch(() => {}); }
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2200); }
+
+/* ---------- samples (drawn in code, with planted slips) ---------- */
+function canvas2x(w, h) { const c = document.createElement('canvas'); c.width = w * 2; c.height = h * 2; const g = c.getContext('2d'); g.scale(2, 2); return [c, g]; }
+function rr(g, x, y, w, h, r, fill, stroke) { if (stroke) { x = Math.round(x) + .5; y = Math.round(y) + .5; w -= 1; h -= 1; } g.beginPath(); g.roundRect(x, y, w, h, r); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.strokeStyle = stroke; g.lineWidth = 1; g.stroke(); } }
+function tx(g, s, x, y, size, weight, color, fam) { g.font = `${weight} ${size}px ${fam || '"Rethink Sans"'}`; g.fillStyle = color; g.textBaseline = 'alphabetic'; g.fillText(s, x, y); return g.measureText(s).width; }
+const SAMPLES = [
+  function landing() {
+    const W = 1440, H = 1080, [c, g] = canvas2x(W, H);
+    g.fillStyle = '#F6F4EF'; g.fillRect(0, 0, W, H);
+    tx(g, 'Arbor', 120, 58, 18, 700, '#1D1C1A', 'Gabarito');
+    ['Work', 'About', 'Contact'].forEach((s, i) => tx(g, s, 1040 + i * 90, 58, 15, 600, '#1D1C1A'));
+    tx(g, 'Furniture that grows', 120, 170, 58, 700, '#1D1C1A', 'Gabarito');
+    tx(g, 'old with you.', 120, 232, 58, 700, '#1D1C1A', 'Gabarito');
+    tx(g, 'Solid oak pieces made to order in our workshop, finished', 120, 290, 18, 400, '#55524C');
+    tx(g, 'by hand and delivered in six weeks.', 120, 317, 18, 400, '#55524C');
+    rr(g, 123, 352, 180, 52, 10, '#1D1C1A');                                 // slip: 3px right of column
+    let w = g.measureText('Browse the range'); g.font = '600 16px "Rethink Sans"'; w = g.measureText('Browse the range').width;
+    tx(g, 'Browse the range', 123 + (180 - w) / 2, 383, 16, 600, '#FFFFFF');
+    rr(g, 323, 352, 150, 52, 10, null, '#1D1C1A');
+    g.font = '600 16px "Rethink Sans"'; w = g.measureText('Our story').width;
+    tx(g, 'Our story', 323 + (150 - w) / 2 + 3, 383, 16, 600, '#1D1C1A');      // slip: label 3px right
+    const grd = g.createLinearGradient(820, 120, 1320, 420); grd.addColorStop(0, '#C8B79A'); grd.addColorStop(1, '#8C7A5B');
+    rr(g, 820, 120, 500, 300, 14, grd);
+    rr(g, 900, 330, 120, 60, 8, 'rgba(255,255,255,.85)'); rr(g, 1040, 250, 200, 140, 8, 'rgba(255,255,255,.35)');
+    const cards = [[120, 'Made to order', ['Every piece starts when you', 'order it, so nothing sits', 'in a warehouse.']],
+                   [480, 'Finished by hand', ['Oiled and waxed in our', 'workshop, not sprayed on', 'a production line.']],
+                   [843, 'Ten-year promise', ['If a joint loosens, we fix it.', 'Free, for ten years, wherever', 'you live.']]];   // slip: gap 43 vs 40
+    for (const [x, h, ls] of cards) {
+      rr(g, x, 480, 320, 220, 16, '#FFFFFF', '#E3E0D8');
+      tx(g, h, x + 24, 524, 20, 700, '#1D1C1A', 'Gabarito');
+      ls.forEach((l, i) => tx(g, l, x + 24, 562 + i * 23, 15, 400, '#55524C'));
+    }
+    [0, 1, 2, 3].forEach(i => rr(g, 120 + i * 80, i === 2 ? 763 : 760, 56, 56, 14, ['#E7E0FF', '#FFE3D3', '#D9F0E6', '#FFF1C2'][i]));   // slip: third tile 3px low
+    tx(g, 'Visit the workshop on Saturdays. Bring measurements', 120, 880, 18, 400, '#55524C');
+    tx(g, 'and we’ll sketch it with you.', 120, 907, 18, 400, '#55524C');
+    [760, 828, 896, 968].forEach((y, i) => {                                 // slip: last gap 16 vs 12
+      rr(g, 820, y, 560, 56, 12, '#FFFFFF', '#E3E0D8');
+      tx(g, ['Dining tables', 'Chairs and benches', 'Shelving', 'Beds'][i], 844, y + 34, 16, 600, '#1D1C1A');
+      tx(g, ['from £1,450', 'from £380', 'from £720', 'from £1,900'][i], 1250, y + 34, 15, 400, '#55524C');
+    });
+    return c;
+  },
+  function pricing() {
+    const W = 1440, H = 1000, [c, g] = canvas2x(W, H);
+    g.fillStyle = '#10131A'; g.fillRect(0, 0, W, H);
+    tx(g, 'Ledgerly', 140, 64, 20, 700, '#F3F4F6', 'Gabarito');
+    ['Product', 'Pricing', 'Sign in'].forEach((s, i) => tx(g, s, 1000 + i * 100, 64, 15, 500, '#AEB4C0'));
+    g.font = '700 52px Gabarito'; let w = g.measureText('Simple pricing for small teams').width;
+    tx(g, 'Simple pricing for small teams', (W - w) / 2, 200, 52, 700, '#F3F4F6', 'Gabarito');
+    g.font = '400 18px "Rethink Sans"'; w = g.measureText('Every plan includes unlimited invoices and bank sync.').width;
+    tx(g, 'Every plan includes unlimited invoices and bank sync.', (W - w) / 2, 244, 18, 400, '#AEB4C0');
+    const plans = [[140, 'Starter', '£9', 0], [520, 'Team', '£24', 1], [900, 'Business', '£59', 0]];
+    plans.forEach(([x, name, price, hi], k) => {
+      const hgt = k === 2 ? 498 : 500;                                       // slip: last card 2px shorter
+      rr(g, x, 300, 360, hgt, 18, hi ? '#1B2130' : '#151A24', hi ? '#5B7CFA' : '#2A3142');
+      tx(g, name, x + 32, 352, 20, 700, '#F3F4F6', 'Gabarito');
+      tx(g, price, x + 32, 424, 56, 700, '#F3F4F6', 'Gabarito');
+      g.font = '700 56px Gabarito'; const pw = g.measureText(price).width;
+      tx(g, '/month', x + 36 + pw, 424, 16, 400, '#AEB4C0');
+      ['Unlimited invoices', 'Bank sync', k ? 'Shared ledgers' : '1 user', k === 2 ? 'Audit log' : 'Email support'].forEach((f, i) => {
+        const yy = 476 + i * 44 + (k === 1 && i === 2 ? 3 : 0);              // slip: one tick 3px low
+        rr(g, x + 32, yy, 22, 22, 11, hi ? '#5B7CFA' : '#2A3142');
+        g.strokeStyle = '#F3F4F6'; g.lineWidth = 2; g.beginPath(); g.moveTo(x + 38, yy + 11); g.lineTo(x + 42, yy + 15); g.lineTo(x + 49, yy + 7); g.stroke();
+        tx(g, f, x + 66, yy + 16, 15, 400, '#D3D7DE');
+      });
+      const by = 700, bw = 296;
+      rr(g, x + 32, by, bw, 52, 12, hi ? '#5B7CFA' : 'transparent', hi ? null : '#5B7CFA');
+      const lab = hi ? 'Start free trial' : 'Get started';
+      g.font = '600 16px "Rethink Sans"'; w = g.measureText(lab).width;
+      tx(g, lab, x + 32 + (bw - w) / 2 + (k === 0 ? 4 : 0), by + 32, 16, 600, hi ? '#FFFFFF' : '#C9D3FF');   // slip: label 4px right
+    });
+    tx(g, 'Prices exclude VAT. Cancel any time.', 140, 880, 14, 400, '#7D8596');
+    return c;
+  }
+];
+
+size();
+})();
+</script>
+</body>
+</html>
