@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Squint: see what people notice first on your page</title>
+<meta name="claude:search" content="A free browser tool that predicts where eyes land first on a design. Drop a screenshot and it ranks the five spots that pull attention, shows a heat map and a blur slider that mimics squinting, and tells you how far down the list your main button sits. Similar to a visual hierarchy or attention heat-map checker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FFFFFF;--ink:#0E0E10;--mute:#62636B;--line:#E4E4E7;--well:#F3F3F5;--hot:#D7263D;--warm:#FFB627;--ok:#1E6F5C}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font:15px/1.45 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto minmax(0,1fr);height:100vh}
+header{grid-column:1/-1;display:flex;align-items:center;gap:18px;padding:14px 22px;border-bottom:1px solid var(--line)}
+.mark{font:900 26px/1 Archivo,sans-serif;letter-spacing:-.02em;display:flex;gap:9px;align-items:center}
+.tag{color:var(--mute)}
+header .sp{flex:1}
+header a{font-size:14px;color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line)}
+header a:hover{color:var(--ink);border-color:var(--ink)}
+main{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+.stage{position:relative;overflow:hidden;background:var(--well)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage.aim canvas{cursor:crosshair}
+.drop{position:absolute;inset:22px;border:1.5px dashed #B4B5BC;border-radius:16px;display:grid;place-items:center;text-align:center;padding:24px;background:var(--paper)}
+.drop.hot{border-color:var(--ink)}
+.chart{font:900 clamp(38px,6vw,84px)/1 Archivo,sans-serif;letter-spacing:.12em;margin-bottom:10px}
+.chart span{display:block}
+.chart span:nth-child(2){font-size:.62em;letter-spacing:.2em}
+.chart span:nth-child(3){font-size:.4em;letter-spacing:.28em;filter:blur(.6px)}
+.chart span:nth-child(4){font-size:.26em;letter-spacing:.34em;filter:blur(1.4px)}
+.drop h1{font:800 clamp(22px,2.6vw,32px)/1.1 Archivo,sans-serif;margin:18px auto 10px;max-width:22ch}
+.drop p{color:var(--mute);max-width:48ch;margin:0 auto 20px}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--ink);color:#fff;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn:hover{opacity:.88}
+.hidden{display:none!important}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 22px;border-top:1px solid var(--line);flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.bar .sp{flex:1}
+.bar label{font-size:13.5px;color:var(--mute);display:flex;align-items:center;gap:8px}
+input[type=range]{accent-color:var(--ink);width:140px}
+aside{border-left:1px solid var(--line);display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0}
+.verdict{padding:22px;border-bottom:1px solid var(--line)}
+.verdict .k{font-size:13.5px;color:var(--mute);font-weight:600}
+.verdict .v{font:800 26px/1.15 Archivo,sans-serif;margin-top:6px}
+.verdict .s{color:var(--mute);margin-top:8px}
+.list{overflow:auto;padding:10px}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;width:100%;border:0;background:transparent;text-align:left;cursor:pointer}
+.row:hover{background:var(--well)}
+.row[aria-current=true]{box-shadow:0 0 0 1.5px var(--ink)}
+.n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:900 16px/1 Archivo,sans-serif;color:#fff;background:var(--ink)}
+.n.first{background:var(--hot)}
+.row .t{font-weight:600}
+.row .d{font-size:13px;color:var(--mute)}
+.pct{font-weight:800}
+.empty{padding:14px 12px;color:var(--mute)}
+.empty b{color:var(--ink)}
+.foot{padding:14px 22px 18px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+.foot .btn{flex:1}
+.note{font-size:12.5px;color:var(--mute);padding:0 22px 14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media (max-width:900px){.app{grid-template-columns:1fr;grid-template-rows:auto 62vh auto;height:auto}aside{border-left:0;border-top:1px solid var(--line)}header .tag{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="mark"><svg width="28" height="20" viewBox="0 0 28 20" aria-hidden="true"><path d="M1 10C5 3 9.5 1 14 1s9 2 13 9c-4 7-8.5 9-13 9S5 17 1 10Z" fill="none" stroke="#0E0E10" stroke-width="2"/><circle cx="14" cy="10" r="4.5" fill="#D7263D"/></svg>Squint</div>
+  <span class="tag">See what people notice first on your page.</span>
+  <span class="sp"></span>
+  <a href="https://contra.com/ben_binu_1" target="_blank" rel="noopener">Made by Ben Binu</a>
+</header>
+<main>
+  <div class="stage" id="stage">
+    <canvas id="view" aria-label="Screenshot with attention heat map and ranked spots"></canvas>
+    <div class="drop" id="drop"><div>
+      <div class="chart" aria-hidden="true"><span>E</span><span>F P</span><span>T O Z</span><span>L P E D</span></div>
+      <h1>Find out what people see first, before they decide to leave.</h1>
+      <p>Drop in a screenshot. Squint ranks the five spots that pull the eye, shows the heat map, and tells you how far down the list your main button sits. It all runs in your browser.</p>
+      <div class="acts">
+        <button class="btn" id="pick">Choose a screenshot</button>
+        <button class="btn ghost" data-sample="0">Try a landing page</button>
+        <button class="btn ghost" data-sample="1">Try a pricing page</button>
+      </div>
+      <p style="margin:14px auto 0;font-size:13.5px">You can also paste with Ctrl+V or drag a file anywhere on this page.</p>
+    </div></div>
+    <input type="file" id="file" accept="image/*" class="hidden">
+  </div>
+  <div class="bar">
+    <button class="chip" id="again">New screenshot</button>
+    <button class="chip" id="aim" aria-pressed="false">Mark my main button</button>
+    <span class="sp"></span>
+    <label for="sq">Squint <input type="range" id="sq" min="0" max="24" value="0"></label>
+    <button class="chip" id="heat" aria-pressed="true">Heat map</button>
+  </div>
+</main>
+<aside>
+  <div class="verdict" id="verdict"><div class="k">First look</div><div class="v">Drop a screenshot</div><div class="s">Squint estimates attention from contrast, colour, size and position.</div></div>
+  <div class="list" id="list"><div class="empty"><b>How it works.</b> Your eye is pulled by what stands out from its surroundings: big contrast, strong colour, large shapes and things near the top. Squint measures those across the page and ranks the strongest spots.</div></div>
+  <div><div class="foot"><button class="btn" id="copy" disabled>Copy findings</button></div>
+  <div class="note" id="note">This is an estimate from the pixels, not eye tracking. Use it to compare versions.</div></div>
+</aside>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+function canvas2x(w, h) { const c = document.createElement('canvas'); c.width = w * 2; c.height = h * 2; const g = c.getContext('2d'); g.scale(2, 2); return [c, g]; }
+function rr(g, x, y, w, h, r, fill, stroke) { g.beginPath(); g.roundRect(x, y, w, h, r); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.strokeStyle = stroke; g.lineWidth = 1; g.stroke(); } }
+function tx(g, s, x, y, size, weight, color, fam) { g.font = `${weight} ${size}px ${fam || '"Archivo"'}`; g.fillStyle = color; g.textBaseline = 'alphabetic'; g.fillText(s, x, y); return g.measureText(s).width; }
+const SAMPLES = [
+  function landing() {
+    const W = 1440, H = 1080, [c, g] = canvas2x(W, H);
+    g.fillStyle = '#F6F4EF'; g.fillRect(0, 0, W, H);
+    tx(g, 'Arbor', 120, 58, 18, 700, '#1D1C1A', '"Archivo"');
+    ['Work', 'About', 'Contact'].forEach((s, i) => tx(g, s, 1040 + i * 90, 58, 15, 600, '#1D1C1A'));
+    tx(g, 'Furniture that grows', 120, 170, 58, 700, '#1D1C1A', '"Archivo"');
+    tx(g, 'old with you.', 120, 232, 58, 700, '#1D1C1A', '"Archivo"');
+    tx(g, 'Solid oak pieces made to order in our workshop, finished', 120, 290, 18, 400, '#55524C');
+    tx(g, 'by hand and delivered in six weeks.', 120, 317, 18, 400, '#55524C');
+    rr(g, 123, 352, 180, 52, 10, '#1D1C1A');                                 // slip: 3px right of column
+    let w = g.measureText('Browse the range'); g.font = '600 16px "Archivo"'; w = g.measureText('Browse the range').width;
+    tx(g, 'Browse the range', 123 + (180 - w) / 2, 383, 16, 600, '#FFFFFF');
+    rr(g, 323, 352.5, 150, 51, 10, null, '#1D1C1A');
+    g.font = '600 16px "Archivo"'; w = g.measureText('Our story').width;
+    tx(g, 'Our story', 323 + (150 - w) / 2 + 3, 383, 16, 600, '#1D1C1A');      // slip: label 3px right
+    const grd = g.createLinearGradient(820, 120, 1320, 420); grd.addColorStop(0, '#C8B79A'); grd.addColorStop(1, '#8C7A5B');
+    rr(g, 820, 120, 500, 300, 14, grd);
+    rr(g, 900, 330, 120, 60, 8, 'rgba(255,255,255,.85)'); rr(g, 1040, 250, 200, 140, 8, 'rgba(255,255,255,.35)');
+    const cards = [[120, 'Made to order', ['Every piece starts when you', 'order it, so nothing sits', 'in a warehouse.']],
+                   [480, 'Finished by hand', ['Oiled and waxed in our', 'workshop, not sprayed on', 'a production line.']],
+                   [843, 'Ten-year promise', ['If a joint loosens, we fix it.', 'Free, for ten years, wherever', 'you live.']]];   // slip: gap 43 vs 40
+    for (const [x, h, ls] of cards) {
+      rr(g, x + .5, 480.5, 320, 220, 16, '#FFFFFF', '#E3E0D8');
+      tx(g, h, x + 24, 524, 20, 700, '#1D1C1A', '"Archivo"');
+      ls.forEach((l, i) => tx(g, l, x + 24, 562 + i * 23, 15, 400, '#55524C'));
+    }
+    [0, 1, 2, 3].forEach(i => rr(g, 120 + i * 80, i === 2 ? 763 : 760, 56, 56, 14, ['#E7E0FF', '#FFE3D3', '#D9F0E6', '#FFF1C2'][i]));   // slip: third tile 3px low
+    tx(g, 'Visit the workshop on Saturdays. Bring measurements', 120, 880, 18, 400, '#55524C');
+    tx(g, 'and we’ll sketch it with you.', 120, 907, 18, 400, '#55524C');
+    [760, 828, 896, 968].forEach((y, i) => {                                 // slip: last gap 16 vs 12
+      rr(g, 820.5, y + .5, 560, 56, 12, '#FFFFFF', '#E3E0D8');
+      tx(g, ['Dining tables', 'Chairs and benches', 'Shelving', 'Beds'][i], 844, y + 34, 16, 600, '#1D1C1A');
+      tx(g, ['from £1,450', 'from £380', 'from £720', 'from £1,900'][i], 1250, y + 34, 15, 400, '#55524C');
+    });
+    return c;
+  },
+  function pricing() {
+    const W = 1440, H = 1000, [c, g] = canvas2x(W, H);
+    g.fillStyle = '#10131A'; g.fillRect(0, 0, W, H);
+    tx(g, 'Ledgerly', 140, 64, 20, 700, '#F3F4F6', '"Archivo"');
+    ['Product', 'Pricing', 'Sign in'].forEach((s, i) => tx(g, s, 1000 + i * 100, 64, 15, 500, '#AEB4C0'));
+    g.font = '700 52px "Archivo"'; let w = g.measureText('Simple pricing for small teams').width;
+    tx(g, 'Simple pricing for small teams', (W - w) / 2, 200, 52, 700, '#F3F4F6', '"Archivo"');
+    g.font = '400 18px "Archivo"'; w = g.measureText('Every plan includes unlimited invoices and bank sync.').width;
+    tx(g, 'Every plan includes unlimited invoices and bank sync.', (W - w) / 2, 244, 18, 400, '#AEB4C0');
+    const plans = [[140, 'Starter', '£9', 0], [520, 'Team', '£24', 1], [900, 'Business', '£59', 0]];
+    plans.forEach(([x, name, price, hi], k) => {
+      const hgt = k === 2 ? 498 : 500;                                       // slip: last card 2px shorter
+      rr(g, x + .5, 300.5, 360, hgt, 18, hi ? '#1B2130' : '#151A24', hi ? '#5B7CFA' : '#2A3142');
+      tx(g, name, x + 32, 352, 20, 700, '#F3F4F6', '"Archivo"');
+      tx(g, price, x + 32, 424, 56, 700, '#F3F4F6', '"Archivo"');
+      g.font = '700 56px "Archivo"'; const pw = g.measureText(price).width;
+      tx(g, '/month', x + 36 + pw, 424, 16, 400, '#AEB4C0');
+      ['Unlimited invoices', 'Bank sync', k ? 'Shared ledgers' : '1 user', k === 2 ? 'Audit log' : 'Email support'].forEach((f, i) => {
+        const yy = 476 + i * 44 + (k === 1 && i === 2 ? 3 : 0);              // slip: one tick 3px low
+        rr(g, x + 32, yy, 22, 22, 11, hi ? '#5B7CFA' : '#2A3142');
+        g.strokeStyle = '#F3F4F6'; g.lineWidth = 2; g.beginPath(); g.moveTo(x + 38, yy + 11); g.lineTo(x + 42, yy + 15); g.lineTo(x + 49, yy + 7); g.stroke();
+        tx(g, f, x + 66, yy + 16, 15, 400, '#D3D7DE');
+      });
+      const by = 700, bw = 296;
+      rr(g, x + 32, by, bw, 52, 12, hi ? '#5B7CFA' : 'transparent', hi ? null : '#5B7CFA');
+      const lab = hi ? 'Start free trial' : 'Get started';
+      g.font = '600 16px "Archivo"'; w = g.measureText(lab).width;
+      tx(g, lab, x + 32 + (bw - w) / 2 + (k === 0 ? 4 : 0), by + 32, 16, 600, hi ? '#FFFFFF' : '#C9D3FF');   // slip: label 4px right
+    });
+    tx(g, 'Prices exclude VAT. Cancel any time.', 140, 880, 14, 400, '#7D8596');
+    return c;
+  }
+];
+
+
+</script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const view = $('#view'), stage = $('#stage'), drop = $('#drop'), ctx = view.getContext('2d');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let img = null, res = null, sel = -1, heat = true, blurPx = 0, aim = false, target = null, reveal = 1, name = 'screenshot';
+
+/* ---------- attention model ---------- */
+function analyze(src) {
+  const MAXW = 480, k = Math.min(1, MAXW / src.width);
+  const W = Math.max(1, Math.round(src.width * k)), H = Math.max(1, Math.round(src.height * k));
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'); g.drawImage(src, 0, 0, W, H);
+  const d = g.getImageData(0, 0, W, H).data, N = W * H;
+  const L = new Float32Array(N), RG = new Float32Array(N), BY = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    const r = d[i * 4], gg = d[i * 4 + 1], b = d[i * 4 + 2];
+    L[i] = 0.299 * r + 0.587 * gg + 0.114 * b; RG[i] = r - gg; BY[i] = (r + gg) / 2 - b;
+  }
+  const blur = (A, r) => {            // separable box blur, run twice ~ gaussian
+    let a = A;
+    for (let pass = 0; pass < 2; pass++) {
+      const t = new Float32Array(N), o = new Float32Array(N);
+      for (let y = 0; y < H; y++) { let s = 0; const row = y * W;
+        for (let x = -r; x <= r; x++) s += a[row + Math.min(W - 1, Math.max(0, x))];
+        for (let x = 0; x < W; x++) { t[row + x] = s / (2 * r + 1); s += a[row + Math.min(W - 1, x + r + 1)] - a[row + Math.max(0, x - r)]; } }
+      for (let x = 0; x < W; x++) { let s = 0;
+        for (let y = -r; y <= r; y++) s += t[Math.min(H - 1, Math.max(0, y)) * W + x];
+        for (let y = 0; y < H; y++) { o[y * W + x] = s / (2 * r + 1); s += t[Math.min(H - 1, y + r + 1) * W + x] - t[Math.max(0, y - r) * W + x]; } }
+      a = o;
+    }
+    return a;
+  };
+  const S = new Float32Array(N);
+  const scales = [[1, 6], [2, 12], [4, 24]];
+  for (const [cr, sr] of scales) {
+    const Lc = blur(L, cr), Ls = blur(L, sr), Rc = blur(RG, cr), Rs = blur(RG, sr), Bc = blur(BY, cr), Bs = blur(BY, sr);
+    let mx = 1e-6; const F = new Float32Array(N);
+    for (let i = 0; i < N; i++) { const v = Math.abs(Lc[i] - Ls[i]) + 0.6 * (Math.abs(Rc[i] - Rs[i]) + Math.abs(Bc[i] - Bs[i])); F[i] = v; if (v > mx) mx = v; }
+    // normalise each scale and favour maps with few strong peaks (Itti-style)
+    let mean = 0; for (let i = 0; i < N; i++) { F[i] /= mx; mean += F[i]; } mean /= N;
+    const w = Math.pow(1 - mean, 2);
+    for (let i = 0; i < N; i++) S[i] += F[i] * w;
+  }
+  let M = blur(S, Math.max(2, Math.round(W / 90)));
+  // gentle position prior: people start upper-left/centre on web pages
+  let mx = 1e-6;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x, ny = y / H, nx = x / W;
+    const prior = 1 - 0.35 * Math.min(1, Math.hypot((nx - 0.42) * 0.9, (ny - 0.28) * 1.1));
+    M[i] *= prior; if (M[i] > mx) mx = M[i];
+  }
+  for (let i = 0; i < N; i++) M[i] /= mx;
+  // spots: greedy peak picking with suppression
+  const used = new Uint8Array(N), spots = [];
+  const total = M.reduce((a, b) => a + b, 0);
+  for (let s = 0; s < 6; s++) {
+    let best = -1, bv = 0.18;
+    for (let i = 0; i < N; i++) if (!used[i] && M[i] > bv) { bv = M[i]; best = i; }
+    if (best < 0) break;
+    // grow region over pixels above 55% of the peak, connected to it
+    const thr = bv * 0.55, q = [best], reg = []; used[best] = 2;
+    while (q.length) { const i = q.pop(); reg.push(i); const x = i % W, y = (i / W) | 0;
+      for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue; const j = yy * W + xx; if (!used[j] && M[j] >= thr) { used[j] = 2; q.push(j); } } }
+    let x0 = W, y0 = H, x1 = 0, y1 = 0, mass = 0;
+    for (const i of reg) { const x = i % W, y = (i / W) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; mass += M[i]; }
+    // suppress a margin around it so the next spot is somewhere else
+    const pad = Math.round(W * 0.03);
+    for (let y = Math.max(0, y0 - pad); y <= Math.min(H - 1, y1 + pad); y++) for (let x = Math.max(0, x0 - pad); x <= Math.min(W - 1, x1 + pad); x++) used[y * W + x] = 1;
+    spots.push({ x: x0 / k, y: y0 / k, w: (x1 - x0 + 1) / k, h: (y1 - y0 + 1) / k, peak: bv, mass, cx: (best % W) / k, cy: ((best / W) | 0) / k });
+  }
+  // merge spots that are pieces of one thing (a headline split across words)
+  for (let a = 0; a < spots.length; a++) for (let b = spots.length - 1; b > a; b--) {
+    const A = spots[a], B = spots[b];
+    const vo = Math.min(A.y + A.h, B.y + B.h) - Math.max(A.y, B.y), gap = Math.max(A.x, B.x) - Math.min(A.x + A.w, B.x + B.w);
+    if (vo > 0.5 * Math.min(A.h, B.h) && gap < 0.07 * src.width) {
+      const x = Math.min(A.x, B.x), y = Math.min(A.y, B.y);
+      A.w = Math.max(A.x + A.w, B.x + B.w) - x; A.h = Math.max(A.y + A.h, B.y + B.h) - y; A.x = x; A.y = y;
+      A.mass += B.mass; A.peak = Math.max(A.peak, B.peak); spots.splice(b, 1);
+    }
+  }
+  spots.sort((a, b) => b.mass * b.peak - a.mass * a.peak);
+  const sm = spots.reduce((a, s) => a + s.mass * s.peak, 0) || 1;
+  spots.forEach(s => s.share = Math.round(100 * s.mass * s.peak / sm));
+  // heat image
+  const hc = document.createElement('canvas'); hc.width = W; hc.height = H;
+  const hg = hc.getContext('2d'), hd = hg.createImageData(W, H);
+  for (let i = 0; i < N; i++) {
+    const v = Math.pow(M[i], 1.6);
+    const r = 255, gg = Math.round(214 - 176 * Math.min(1, v * 1.4)), b = Math.round(39 + 22 * (1 - v));
+    hd.data[i * 4] = r; hd.data[i * 4 + 1] = gg; hd.data[i * 4 + 2] = b; hd.data[i * 4 + 3] = Math.round(200 * Math.min(1, Math.max(0, (v - 0.12) / 0.7)));
+  }
+  hg.putImageData(hd, 0, 0);
+  return { W: src.width, H: src.height, dpr: src.width >= 2200 ? 2 : 1, k, M, MW: W, MH: H, spots, heat: hc, total };
+}
+function rankOf(px, py) {
+  // where does a point sit in the attention order?
+  const i = res.spots.findIndex(s => px >= s.x - 6 && px <= s.x + s.w + 6 && py >= s.y - 6 && py <= s.y + s.h + 6);
+  const mx = Math.min(res.MW - 1, Math.max(0, Math.round(px * res.k))), my = Math.min(res.MH - 1, Math.max(0, Math.round(py * res.k)));
+  let v = 0;   // strongest value in a small window around the click
+  for (let y = my - 4; y <= my + 4; y++) for (let x = mx - 4; x <= mx + 4; x++) if (x >= 0 && y >= 0 && x < res.MW && y < res.MH) v = Math.max(v, res.M[y * res.MW + x]);
+  let above = 0; for (let j = 0; j < res.M.length; j++) if (res.M[j] > v) above++;
+  return { spot: i, pct: Math.round(100 * (1 - above / res.M.length)), v };
+}
+
+/* ---------- loading ---------- */
+async function load(bmp, nm) {
+  name = nm || 'screenshot';
+  const c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height; c.getContext('2d').drawImage(bmp, 0, 0);
+  img = c; target = null; sel = -1;
+  drop.classList.add('hidden');
+  res = analyze(img);
+  fit(); renderList(); $('#copy').disabled = false;
+  if (!reduce) { reveal = 0; const t0 = performance.now(); const step = n => { reveal = Math.min(1, (n - t0) / 1100); draw(); if (reveal < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); } else { reveal = 1; draw(); }
+}
+async function loadFile(f) { if (!f || !f.type.startsWith('image/')) return toast('That isn\u2019t an image. Try a PNG or JPG screenshot.'); await load(await createImageBitmap(f), f.name.replace(/\.[^.]+$/, '')); }
+$('#pick').onclick = $('#again').onclick = () => $('#file').click();
+$('#file').onchange = e => { loadFile(e.target.files[0]); e.target.value = ''; };
+['dragenter', 'dragover'].forEach(t => addEventListener(t, e => { e.preventDefault(); drop.classList.add('hot'); }));
+['dragleave', 'drop'].forEach(t => addEventListener(t, e => { e.preventDefault(); drop.classList.remove('hot'); }));
+addEventListener('drop', e => loadFile(e.dataTransfer.files[0]));
+addEventListener('paste', e => { for (const it of e.clipboardData.items) if (it.type.startsWith('image/')) return loadFile(it.getAsFile()); });
+document.querySelectorAll('[data-sample]').forEach(b => b.onclick = async () => {
+  await Promise.all(['400 16px Archivo', '600 16px Archivo', '700 40px Archivo', '800 40px Archivo'].map(f => document.fonts.load(f)));
+  await load(SAMPLES[+b.dataset.sample](), b.dataset.sample === '0' ? 'landing-sample' : 'pricing-sample');
+});
+$('#sq').oninput = e => { blurPx = +e.target.value; draw(); };
+$('#heat').onclick = e => { heat = !heat; e.target.setAttribute('aria-pressed', heat); draw(); };
+$('#aim').onclick = e => { aim = !aim; e.target.setAttribute('aria-pressed', aim); stage.classList.toggle('aim', aim); if (aim) toast('Click your main button on the screenshot'); };
+view.addEventListener('click', e => {
+  if (!aim || !res) return;
+  const r = view.getBoundingClientRect();
+  target = { x: (e.clientX - r.left - cam.x) / cam.s, y: (e.clientY - r.top - cam.y) / cam.s };
+  aim = false; $('#aim').setAttribute('aria-pressed', false); stage.classList.remove('aim');
+  renderList(); draw();
+});
+
+/* ---------- view ---------- */
+let cam = { x: 0, y: 0, s: 1 };
+function vp() { const d = devicePixelRatio || 1; return { w: view.width / d, h: view.height / d, d }; }
+function size() { const r = stage.getBoundingClientRect(), d = devicePixelRatio || 1; view.width = Math.round(r.width * d); view.height = Math.round(r.height * d); if (res) fit(); draw(); }
+addEventListener('resize', size);
+function fit() { const { w, h } = vp(), pad = 28; const s = Math.min((w - pad * 2) / res.W, (h - pad * 2) / res.H); cam = { s, x: (w - res.W * s) / 2, y: Math.max(pad, (h - res.H * s) / 2) }; }
+function draw() {
+  const { w, h, d } = vp(); ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, w, h);
+  if (!res) return;
+  ctx.save(); ctx.translate(cam.x, cam.y); ctx.scale(cam.s, cam.s);
+  ctx.shadowColor = 'rgba(14,14,16,.16)'; ctx.shadowBlur = 24 / cam.s; ctx.shadowOffsetY = 8 / cam.s;
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, res.W, res.H); ctx.shadowColor = 'transparent';
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, res.W, res.H); ctx.clip();
+  if (blurPx) ctx.filter = `blur(${blurPx / cam.s * 0.5}px)`;
+  ctx.drawImage(img, 0, 0, res.W, res.H); ctx.filter = 'none';
+  if (heat) { ctx.globalAlpha = 0.85 * reveal; ctx.imageSmoothingEnabled = true; ctx.drawImage(res.heat, 0, 0, res.W, res.H); ctx.globalAlpha = 1; }
+  ctx.restore();
+  const px = 1 / cam.s;
+  res.spots.slice(0, 5).forEach((s, i) => {
+    if (reveal < (i + 1) / 6) return;
+    const on = sel === -1 || sel === i;
+    ctx.globalAlpha = on ? 1 : 0.3;
+    ctx.strokeStyle = i === 0 ? '#D7263D' : '#0E0E10'; ctx.lineWidth = 2 * px; ctx.setLineDash(i === 0 ? [] : [6 * px, 4 * px]);
+    ctx.strokeRect(s.x - 6, s.y - 6, s.w + 12, s.h + 12); ctx.setLineDash([]);
+    const r = 15 * px, bx = s.x - 6, by = s.y - 6;
+    ctx.fillStyle = i === 0 ? '#D7263D' : '#0E0E10'; ctx.beginPath(); ctx.arc(bx, by, r, 0, 7); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = `900 ${16 * px}px Archivo, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(i + 1), bx, by + px);
+    ctx.globalAlpha = 1;
+  });
+  if (target) {
+    ctx.strokeStyle = '#1E6F5C'; ctx.lineWidth = 3 * px;
+    ctx.beginPath(); ctx.arc(target.x, target.y, 22 * px, 0, 7); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(target.x - 32 * px, target.y); ctx.lineTo(target.x + 32 * px, target.y); ctx.moveTo(target.x, target.y - 32 * px); ctx.lineTo(target.x, target.y + 32 * px); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/* ---------- words ---------- */
+function where(s) {
+  const cx = (s.x + s.w / 2) / res.W, cy = (s.y + s.h / 2) / res.H;
+  const v = cy < 0.2 ? 'top' : cy < 0.45 ? 'upper' : cy < 0.7 ? 'middle' : 'lower';
+  const h = cx < 0.36 ? 'left' : cx > 0.64 ? 'right' : 'centre';
+  return v === 'top' ? `Top ${h}` : `${v[0].toUpperCase() + v.slice(1)} ${h}`;
+}
+function verdict(html) { $('#verdict').innerHTML = html; }
+function renderList() {
+  const sp = res.spots.slice(0, 5);
+  let v = `<div class="k">First look</div><div class="v">${sp.length ? where(sp[0]) : 'Nothing stands out'}</div><div class="s">${sp.length ? `The strongest spot holds about ${sp[0].share}% of the pull among the top five.` : 'The page is very even. Nothing grabs attention, which can make it hard to scan.'}</div>`;
+  if (target) {
+    const r = rankOf(target.x, target.y);
+    const rank = r.spot >= 0 ? r.spot + 1 : null;
+    const msg = rank === 1 ? 'Your main button is the first thing people notice. Good.'
+      : rank && rank <= 3 ? `Your main button is number ${rank}. People see it, but only after ${rank === 2 ? 'one other spot' : 'two other spots'}.`
+      : rank ? `Your main button is number ${rank}. Most people will look at four other things first.`
+      : `Your main button isn't in the top five, so people will look at at least five other things before they find it.`;
+    v = `<div class="k">Your main button</div><div class="v">${rank ? 'Number ' + rank : 'Not in the top five'}</div><div class="s">${msg}${rank === 1 ? '' : ' Try more contrast, a stronger colour or more space around it.'}</div>`;
+  }
+  verdict(v);
+  $('#list').innerHTML = sp.map((s, i) => `<button class="row" data-i="${i}" ${sel === i ? 'aria-current="true"' : ''}><span class="n${i ? '' : ' first'}">${i + 1}</span><span><div class="t">${where(s)}</div><div class="d">${Math.round(s.w / res.dpr)} \u00d7 ${Math.round(s.h / res.dpr)}px area</div></span><span class="pct">${s.share}%</span></button>`).join('') +
+    `<div class="empty">${target ? '' : '<b>Tip:</b> press <b>Mark my main button</b> and click it on the screenshot to see where it ranks. '}Drag the <b>Squint</b> slider: what still stands out when blurred is what people find first.</div>`;
+  $('#list').querySelectorAll('.row').forEach(b => b.onclick = () => { const i = +b.dataset.i; sel = sel === i ? -1 : i; renderList(); draw(); });
+}
+$('#copy').onclick = async () => {
+  const sp = res.spots.slice(0, 5).map((s, i) => `${i + 1}. ${where(s)} (${s.share}%)`).join('\n');
+  let t = `Squint report for ${name}\nWhat people notice first:\n${sp}`;
+  if (target) { const r = rankOf(target.x, target.y); t += `\nMain button: ${r.spot >= 0 ? 'number ' + (r.spot + 1) : 'not in the top five'}`; }
+  try { await navigator.clipboard.writeText(t); toast('Findings copied'); } catch (e) { toast('Couldn\u2019t reach the clipboard'); }
+};
+let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2200); }
+window.SQUINT = { analyze: () => res, rankOf };
+size();
+}
+</script>
+</body>
+</html>
