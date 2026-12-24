@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skerry Light: sleep inside a lighthouse</title>
+<meta name="claude:search" content="A concept website for a made-up three-room hotel inside a lighthouse. The first screen is a night sea where the visitor's cursor aims the lamp and guides three boats home. Below, a cutaway of the tower lets you pick a room, and a stay planner works out the boat time and price. Playful, illustrated, interactive hotel landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--night:#1B2152;--sea:#143A60;--lamp:#FFE7A0;--red:#DB4030;--dawn:#F7B79C;--day:#D3EAF0;--ink:#161B3F;--white:#FFFDF6}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.04;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{background:#C23122}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;height:100svh;min-height:640px;color:var(--white);overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
+.hero nav{position:relative;display:flex;align-items:center;gap:26px;padding:22px 32px;pointer-events:none}
+.hero nav *{pointer-events:auto}
+.logo{font:400 24px/1 Caprasimo,Georgia,serif;text-decoration:none;margin-right:auto}
+.hero nav a:not(.logo){text-decoration:none;font-weight:600;padding:10px 0}
+.hero nav a:not(.logo):hover{text-decoration:underline;text-underline-offset:5px}
+.say{position:relative;padding:3vh 32px 0;max-width:660px;pointer-events:none}
+.say h1{font-size:clamp(38px,5.4vw,72px)}
+.say p{margin-top:16px;max-width:44ch;font-size:18px;color:#DDE3F7}
+.count{position:absolute;left:32px;right:32px;bottom:24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;pointer-events:none}
+.count p{font-weight:600;background:rgba(22,27,72,.72);border-radius:999px;padding:7px 16px}
+.pips{display:flex;gap:8px}
+.pips i{width:16px;height:16px;border-radius:50%;border:2px solid var(--lamp)}
+.pips i.on{background:var(--lamp)}
+.count button{pointer-events:auto;min-height:44px;border:2px solid #fff;background:rgba(27,33,82,.6);color:#fff;border-radius:999px;padding:0 18px;font-weight:600;cursor:pointer}
+.count button:hover{background:#fff;color:var(--ink)}
+.count .push{margin-left:auto}
+@media(max-width:700px){.hero nav{padding:16px 20px;gap:16px}.hero nav a.opt{display:none}.say{padding:1vh 20px 0}.say p{font-size:16px}.count{left:20px;right:20px;bottom:16px;gap:10px}.count p{order:-1;border-radius:18px}}
+</style>
+<section class="hero" id="top">
+  <canvas id="sea" tabindex="0" role="img" aria-label="A lighthouse over a night sea. Move the pointer, or use the left and right arrow keys, to aim the lamp and guide three boats to the island."></canvas>
+  <nav>
+    <a class="logo" href="#top">Skerry Light</a>
+    <a class="opt" href="#tower">Rooms</a>
+    <a class="opt" href="#day">A day here</a>
+    <a href="#stay">Plan a stay</a>
+  </nav>
+  <div class="say">
+    <h1>Tonight, you keep the light.</h1>
+    <p>Three rooms inside a working lighthouse, two miles out. Aim the lamp and hold it on a boat to bring it home.</p>
+  </div>
+  <div class="count">
+    <div class="pips" id="pips" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p id="status" role="status">Three boats are still out there.</p>
+    <button class="push" id="sound" aria-pressed="false">Sound off</button>
+    <button id="again" hidden>Send them out again</button>
+  </div>
+</section>
+
+<style>
+.tower{background:linear-gradient(#143A60,#5B5C93 16%,#E08E8C 46%,var(--dawn));padding:110px 0 100px}
+.tower .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center}
+.tower svg{width:100%;height:auto;max-height:820px;display:block}
+.floor{cursor:pointer}
+.floor .rm{transition:fill .3s}
+.floor .hit{fill:transparent}
+.floor:focus-visible{outline:none}.floor:focus-visible .hit{stroke:var(--red);stroke-width:4}
+.room{background:var(--white);border-radius:6px 90px 6px 6px;padding:0 40px 36px;overflow:hidden}
+.shot{margin:0 -40px 28px;aspect-ratio:16/9;background:#E9C9B8;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.room h2{font-size:clamp(32px,4vw,48px);padding-right:40px}
+.room>p{margin-top:14px;max-width:48ch}
+.facts{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:10px}
+.facts li{padding-top:10px;border-top:2px solid #F0E3D3;display:flex;justify-content:space-between;gap:16px}
+.facts b{text-align:right}
+.climb{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.climb button{min-height:44px;border:2px solid var(--ink);border-radius:999px;background:transparent;padding:0 16px;font-weight:600;cursor:pointer}
+.climb button[aria-pressed=true]{background:var(--ink);color:#fff}
+.lead{color:#fff;font-size:clamp(34px,4.6vw,56px);margin-bottom:26px}
+@media(max-width:860px){.tower{padding:72px 0}.tower .wrap{grid-template-columns:1fr;gap:28px}.tower svg{max-height:520px}.room{padding:0 24px 28px;border-radius:6px 60px 6px 6px}.shot{margin:0 -24px 22px;aspect-ratio:4/3}}
+</style>
+<section class="tower" id="tower">
+  <div class="wrap">
+    <svg id="cut" viewBox="0 0 460 800" role="group" aria-label="Cutaway of the lighthouse. Choose a floor."></svg>
+    <div>
+      <h2 class="lead">128 steps, five floors, no lift.</h2>
+      <article class="room" aria-live="polite"><div class="shot"><img id="ri" alt=""></div><h2 id="rn"></h2><p id="rd"></p><ul class="facts" id="rf"></ul><a class="btn" href="#stay" id="rb">Plan a stay</a></article>
+      <div class="climb" id="climb" style="color:var(--ink)"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.day{background:var(--dawn);padding:30px 0 100px}
+.day h2{font-size:clamp(34px,4.6vw,56px);max-width:16ch}
+.dial{margin-top:36px;background:var(--day);border-radius:6px;overflow:hidden;position:relative}
+.dial svg{display:block;width:100%;height:300px}
+.dial .txt{padding:26px 32px 30px;background:var(--white);display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 28px;align-items:baseline;min-height:128px}
+.dial .txt b{font:400 34px/1 Caprasimo,Georgia,serif}
+.dial .txt p{max-width:60ch;font-size:18px}
+.dial label{display:block;background:var(--white);padding:0 32px 28px;font-weight:600}
+.dial input{width:100%;accent-color:var(--red);height:44px;display:block}
+@media(max-width:600px){.dial .txt{grid-template-columns:1fr;padding:22px 20px;min-height:200px}.dial label{padding:0 20px 20px}.dial svg{height:220px}}
+</style>
+<section class="day" id="day"><div class="wrap">
+  <h2>Drag the sun. See what you’d be doing.</h2>
+  <div class="dial">
+    <svg id="sky" viewBox="0 0 1100 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="txt"><b id="dt"></b><p id="dd"></p></div>
+    <label for="hr">Time of day<input type="range" id="hr" min="5" max="23.5" step="0.25" value="7.5"></label>
+  </div>
+</div></section>
+
+<style>
+.out{background:var(--ink);color:#fff}
+.big{position:relative;height:min(92vh,860px);overflow:hidden}
+.big img{width:100%;height:100%;object-fit:cover;display:block}
+.big::after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(transparent,rgba(22,27,63,.9))}
+.big h2{position:absolute;z-index:1;left:max(24px,calc((100vw - 1132px)/2));right:24px;bottom:44px;font-size:clamp(38px,6vw,84px);max-width:13ch}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.two figure{margin:0}.two img{width:100%;height:clamp(260px,42vw,560px);object-fit:cover;display:block}
+.two figcaption{padding:20px max(24px,3vw) 44px;font-size:18px;max-width:46ch;color:#DDE3F7}
+@media(max-width:700px){.big{height:74vh}.two{grid-template-columns:1fr}.two img{height:72vw}.two figcaption{padding-bottom:32px}}
+</style>
+<section class="out" id="outside">
+  <div class="big"><img src="https://images.unsplash.com/photo-1466278313810-9aca9abea861?auto=format&fit=crop&q=75&w=2000" srcset="https://images.unsplash.com/photo-1466278313810-9aca9abea861?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1466278313810-9aca9abea861?auto=format&fit=crop&q=75&w=2000 2000w" sizes="100vw" alt="A stone lighthouse on a rocky island, reached by a curving causeway at dusk" loading="lazy"><h2>There is one way in, and the sea closes it twice a day.</h2></div>
+  <div class="two">
+    <figure><img src="https://images.unsplash.com/photo-1761901364448-98d25941332e?auto=format&fit=crop&q=75&w=1400" srcset="https://images.unsplash.com/photo-1761901364448-98d25941332e?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1761901364448-98d25941332e?auto=format&fit=crop&q=75&w=1400 1400w" sizes="100vw" alt="A lighthouse beam sweeping over a rocky coast at night" loading="lazy"><figcaption>The lamp comes on at dusk. Every guest gets one turn at the switch.</figcaption></figure>
+    <figure><img src="https://images.unsplash.com/photo-1708541113183-1a65fddc3b2d?auto=format&fit=crop&q=75&w=1100" srcset="https://images.unsplash.com/photo-1708541113183-1a65fddc3b2d?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1708541113183-1a65fddc3b2d?auto=format&fit=crop&q=75&w=1100 1100w" sizes="100vw" alt="A grey seal looking up from the rocks" loading="lazy"><figcaption>This is Kevin. He was here first and he knows it.</figcaption></figure>
+  </div>
+</section>
+
+<style>
+.stay{background:var(--day);padding:100px 0 110px}
+.stay .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+.stay h2{font-size:clamp(34px,4.6vw,56px)}
+.stay .in{margin-top:16px;max-width:44ch}
+form{display:grid;gap:18px;margin-top:28px;max-width:440px}
+form label{font-weight:600;display:grid;gap:6px}
+form input,form select{min-height:48px;border:2px solid var(--ink);border-radius:6px;background:#fff;padding:0 12px;font-size:16px;width:100%}
+.ticket{background:var(--red);color:#fff;border-radius:6px;padding:36px;position:relative}
+.ticket::before,.ticket::after{content:"";position:absolute;width:32px;height:32px;border-radius:50%;background:var(--day);top:58%}
+.ticket::before{left:-16px}.ticket::after{right:-16px}
+.ticket h3{font-size:34px}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;margin:24px 0 0}
+.ticket dd{margin:0;text-align:right;font-weight:700}
+.ticket .sum{border-top:3px dashed rgba(255,255,255,.7);margin-top:34px;padding-top:26px;display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+.ticket .sum b{font:400 46px/1 Caprasimo,Georgia,serif}
+.ticket .ok{margin-top:18px;font-weight:600;min-height:1.6em}
+@media(max-width:860px){.stay{padding:72px 0}.stay .wrap{grid-template-columns:1fr;gap:36px}.ticket{padding:28px 24px}}
+footer{background:var(--ink);color:#DDE3F7;padding:44px 0}
+footer .wrap{display:flex;gap:14px 40px;flex-wrap:wrap;justify-content:space-between}
+footer b{font:400 22px/1 Caprasimo,Georgia,serif;color:#fff}
+</style>
+<section class="stay" id="stay"><div class="wrap">
+  <div>
+    <h2>The tide decides when you arrive.</h2>
+    <p class="in">When the causeway is under water, you come by boat, and it can only land near high water. Pick a date and we’ll work out when to be on the quay.</p>
+    <form id="f">
+      <label for="room">Room<select id="room"></select></label>
+      <label for="date">Arriving<input type="date" id="date" required></label>
+      <label for="n">Nights<select id="n"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <button class="btn">Hold these dates</button>
+    </form>
+  </div>
+  <div class="ticket">
+    <h3>Boat ticket</h3>
+    <dl><dt>Room</dt><dd id="tr"></dd><dt>Boat out</dt><dd id="tb"></dd><dt>Boat back</dt><dd id="tk"></dd><dt>High water</dt><dd id="th"></dd></dl>
+    <div class="sum"><span id="tn"></span><b id="tt"></b></div>
+    <p class="ok" id="ok" role="status"></p>
+  </div>
+</div></section>
+<footer><div class="wrap"><b>Skerry Light</b><span>A concept by Ben Binu. The lighthouse, rooms, prices and tide times are made up. Photos are free to use from <a href="https://unsplash.com">Unsplash</a>.</span><a href="https://contra.com/ben_binu_1">Work with me on Contra</a></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TAU=Math.PI*2, clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- night sea ---------- */
+const cv=$('#sea'), cx=cv.getContext('2d'), lit=document.createElement('canvas'), lx=lit.getContext('2d');
+let W=0,H=0,D=1,G={},ang=2.7,want=2.7,last=-1e9,visible=true,won=0;
+const HALF=.105;
+const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(77);
+const stars=Array.from({length:150},()=>[rnd(),rnd(),rnd()]);
+const waves=Array.from({length:120},()=>[rnd(),rnd(),rnd()]);
+const NAMES=['Marigold','Two Brothers','Little Auk'];
+let boats=[];
+const reset=()=>{boats=NAMES.map((n,i)=>({n,p:[.05,.2,0][i],row:i,home:0,hot:0}));won=0;tell();};
+function size(){
+  const r=cv.getBoundingClientRect(); W=r.width;H=r.height;D=Math.min(devicePixelRatio||1,1.6);
+  for(const c of [cv,lit]){c.width=W*D;c.height=H*D}
+  const m=W<700; const hy=H*(m?.64:.58), bx=W*(m?.8:.78), by=hy+H*(m?.07:.1), th=H*(m?.27:.47);
+  G={m,hy,bx,by,th,ly:by-th,s:th/420};
+}
+const boatXY=(b,t)=>{const y=G.hy+(H-G.hy)*[.16,.36,.58][b.row];return[ -20+(G.bx-(G.m?120:215)*Math.max(.55,G.s)+20)*b.p, y+Math.sin(t*1.4+b.row*2)*3]};
+function boat(c,x,y,s,L,b,t){
+  c.save();c.translate(x,y);c.rotate(Math.sin(t*1.1+b.row)*.05);c.scale(s,s);
+  c.fillStyle=L?'#E9EDF5':'#2A3773';c.beginPath();c.moveTo(-2,-46);c.lineTo(24,-10);c.lineTo(-2,-10);c.fill();
+  c.fillStyle=L?['#F2A33A','#6FC2B4','#F07F6A'][b.row]:'#232E66';c.beginPath();c.moveTo(-6,-40);c.lineTo(-24,-10);c.lineTo(-6,-10);c.fill();
+  c.fillStyle=L?'#DB4030':'#1A2350';c.beginPath();c.moveTo(-32,-6);c.lineTo(34,-6);c.quadraticCurveTo(28,10,16,10);c.lineTo(-20,10);c.quadraticCurveTo(-30,8,-32,-6);c.fill();
+  if(!L){c.fillStyle='#FFE7A0';c.beginPath();c.arc(-4,-48,2.4,0,TAU);c.fill()}
+  c.restore();
+}
+function whale(c,L,t){
+  const x=W*(G.m?.3:.4)+Math.sin(t*.12)*40,y=G.hy+(H-G.hy)*.26,s=G.m?.6:1,u=Math.max(0,Math.sin(t*.5));
+  c.save();c.translate(x,y);c.scale(s,s);c.fillStyle=L?'#7FA9C9':'#173762';
+  c.beginPath();c.moveTo(-90,0);c.quadraticCurveTo(-60,-34,0,-32);c.quadraticCurveTo(60,-28,84,0);c.fill();
+  c.beginPath();c.moveTo(108,0);c.quadraticCurveTo(112,-22,134,-32);c.quadraticCurveTo(130,-22,124,-16);c.quadraticCurveTo(140,-22,152,-18);c.quadraticCurveTo(134,-6,122,0);c.fill();
+  if(L){c.fillStyle='#161B3F';c.beginPath();c.arc(-62,-9,3,0,TAU);c.fill();
+    c.strokeStyle='#F4FAFF';c.lineWidth=4;c.lineCap='round';c.globalAlpha=u;for(const k of [-1,0,1]){c.beginPath();c.moveTo(-34,-36);c.quadraticCurveTo(-34+k*8,-62*u-20,-34+k*22,-56*u-14);c.stroke()}}
+  c.restore();
+}
+function scene(c,L,t){
+  let g=c.createLinearGradient(0,0,0,G.hy);
+  if(L){g.addColorStop(0,'#5A63A6');g.addColorStop(1,'#93A0CF')}else{g.addColorStop(0,'#161B48');g.addColorStop(1,'#2C3676')}
+  c.fillStyle=g;c.fillRect(0,0,W,G.hy+1);
+  if(!L)for(const[x,y,z]of stars){c.globalAlpha=.35+.65*Math.abs(Math.sin(t*(.3+z)+z*9));c.fillStyle='#fff';c.beginPath();c.arc(x*W,y*G.hy*.95,.6+z*1.2,0,TAU);c.fill()}
+  c.globalAlpha=1;
+  g=c.createLinearGradient(0,G.hy,0,H);
+  if(L){g.addColorStop(0,'#5E9DBD');g.addColorStop(1,'#2F6E95')}else{g.addColorStop(0,'#1C4470');g.addColorStop(1,'#102C4C')}
+  c.fillStyle=g;c.fillRect(0,G.hy,W,H-G.hy);
+  c.lineCap='round';c.strokeStyle=L?'#CFEAF2':'#2A5C8B';
+  for(const[x,y,z]of waves){const yy=G.hy+6+y*y*(H-G.hy),k=8+y*34;const xx=((x*W+t*(6+z*14))%(W+80))-40;c.globalAlpha=L?.75:.5;c.lineWidth=1.2+y*2;c.beginPath();c.moveTo(xx,yy);c.quadraticCurveTo(xx+k/2,yy-3-y*4,xx+k,yy);c.stroke()}
+  c.globalAlpha=1;
+  whale(c,L,t);
+  // rocks that only the lamp shows
+  c.fillStyle=L?'#4C5377':'#12264A';
+  for(const[rx,ry,rs]of [[.17,.5,1],[.5,.5,1.2],[.3,.76,1.4],[.56,.8,1]]){const x=rx*W,y=G.hy+ry*(H-G.hy),k=rs*(G.m?18:32);c.beginPath();c.moveTo(x-k,y);c.lineTo(x-k*.5,y-k*.7);c.lineTo(x,y-k*.45);c.lineTo(x+k*.35,y-k);c.lineTo(x+k,y);c.fill()}
+  boats.forEach(b=>{const[x,y]=boatXY(b,t);boat(c,x,y,(G.m?.7:1)*(1+b.row*.18),L||b.home,b,t)});
+}
+function tower(c,t){
+  const{bx,by,s}=G;c.save();c.translate(bx,by);c.scale(s,s);
+  c.fillStyle='#262E5E';c.beginPath();c.moveTo(-190,46);c.quadraticCurveTo(-150,-8,-84,-6);c.lineTo(-40,-26);c.lineTo(70,-24);c.lineTo(110,2);c.quadraticCurveTo(210,6,300,50);c.lineTo(300,56);c.quadraticCurveTo(60,84,-190,46);c.fill();
+  c.fillStyle='#1B2250';c.beginPath();c.moveTo(-190,46);c.lineTo(-60,30);c.lineTo(60,44);c.lineTo(300,40);c.lineTo(300,56);c.quadraticCurveTo(60,84,-190,46);c.fill();c.strokeStyle='#5E9DBD';c.lineWidth=3;c.globalAlpha=.6;c.beginPath();c.moveTo(-206,50);c.quadraticCurveTo(60,92,320,58);c.stroke();c.globalAlpha=1;
+  const wAt=y=>54-24*(-y/360);
+  for(let i=0;i<6;i++){const y0=-18-i*57,y1=y0-57;c.fillStyle=i%2?'#DB4030':'#EDEFF7';c.beginPath();c.moveTo(-wAt(y0),y0);c.lineTo(wAt(y0),y0);c.lineTo(wAt(y1),y1);c.lineTo(-wAt(y1),y1);c.fill()}
+  c.fillStyle='rgba(22,27,72,.42)';c.beginPath();c.moveTo(8,-18);c.lineTo(wAt(-18),-18);c.lineTo(wAt(-360),-360);c.lineTo(6,-360);c.fill();
+  c.fillStyle='#FFE7A0';for(const y of [-70,-185,-298]){c.beginPath();c.roundRect(-9,y-24,17,27,[9,9,2,2]);c.fill()}
+  c.fillStyle='#161B3F';c.beginPath();c.roundRect(-13,-52+10,24,34,[12,12,0,0]);c.fill();
+  c.fillStyle='#161B3F';c.fillRect(-46,-370,92,10);c.strokeStyle='#161B3F';c.lineWidth=3;for(let x=-42;x<=42;x+=14){c.beginPath();c.moveTo(x,-370);c.lineTo(x,-388);c.stroke()}c.beginPath();c.moveTo(-44,-388);c.lineTo(44,-388);c.stroke();
+  c.fillStyle='#FFF3C8';c.fillRect(-23,-438,46,68);
+  c.lineWidth=3;for(const x of [-23,0,23]){c.beginPath();c.moveTo(x,-438);c.lineTo(x,-370);c.stroke()}
+  c.fillStyle='#DB4030';c.beginPath();c.moveTo(-32,-438);c.quadraticCurveTo(0,-486,32,-438);c.fill();c.fillRect(-2,-478,4,20);
+  c.restore();
+}
+function cone(c,from,ly,col0,col1,R){
+  const g=c.createRadialGradient(from,ly,0,from,ly,R);g.addColorStop(0,col0);g.addColorStop(1,col1);
+  c.fillStyle=g;c.beginPath();c.moveTo(from,ly);c.arc(from,ly,R,ang-HALF,ang+HALF);c.closePath();c.fill();
+}
+function tell(msg){
+  const left=boats.filter(b=>!b.home).length;
+  [...$('#pips').children].forEach((e,i)=>e.classList.toggle('on',i<3-left));
+  $('#status').textContent=msg||['Everyone is home. You\u2019d make a good keeper.','One boat to go.','Two boats still out.','Three boats are still out there.'][left];
+  $('#again').hidden=left>0;
+}
+let prev=0;
+function frame(ms){
+  const t=ms/1000,dt=Math.min(.05,t-prev);prev=t;
+  if(visible&&W){
+    const idle=ms-last>5000;
+    if(idle&&!calm)want=Math.PI*.86+Math.sin(t*.35)*.17;
+    ang+=(want-ang)*Math.min(1,dt*7);
+    const X=G.bx,Y=G.by-404*G.s,R=Math.hypot(W,H)*1.05;
+    boats.forEach(b=>{if(b.home)return;const[x,y]=boatXY(b,t);let a=Math.atan2(y-14-Y,x-X);if(a<0)a+=TAU;
+      const on=Math.abs(a-ang)<HALF; b.hot=on;if(on&&!idle){b.p+=dt/7;if(b.p>=1){b.p=1;b.home=1;horn(b.row);tell(boats.every(q=>q.home)?'':`${b.n} is home. `+['','One boat to go.','Two still out.'][boats.filter(q=>!q.home).length])}}});
+    cx.setTransform(D,0,0,D,0,0);lx.setTransform(D,0,0,D,0,0);
+    scene(cx,0,t);
+    lx.globalCompositeOperation='source-over';scene(lx,1,t);lx.globalCompositeOperation='destination-in';cone(lx,X,Y,'rgba(0,0,0,1)','rgba(0,0,0,.72)',R);
+    cx.drawImage(lit,0,0,W,H);cx.globalCompositeOperation='multiply';cone(cx,X,Y,'rgba(255,241,205,1)','rgba(255,248,232,1)',R);
+    cx.globalCompositeOperation='lighter';cone(cx,X,Y,'rgba(255,200,90,.26)','rgba(255,190,60,.03)',R);
+    const g=cx.createRadialGradient(X,Y,0,X,Y,150*Math.max(.6,G.s));g.addColorStop(0,'rgba(255,231,160,.75)');g.addColorStop(1,'rgba(255,231,160,0)');cx.fillStyle=g;cx.fillRect(X-200,Y-200,400,400);
+    cx.globalCompositeOperation='source-over';
+    tower(cx,t);
+  }
+  requestAnimationFrame(frame);
+}
+const aim=(x,y)=>{const Y=G.by-404*G.s;let a=Math.atan2(y-Y,x-G.bx);if(a<0)a+=TAU;want=a>Math.PI*1.5?0:Math.min(a,Math.PI*.94);last=performance.now()};
+$('.hero').addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();aim(e.clientX-r.left,e.clientY-r.top)});
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();aim(e.clientX-r.left,e.clientY-r.top)});
+cv.addEventListener('keydown',e=>{const k={ArrowLeft:.05,ArrowRight:-.05}[e.key];if(k){e.preventDefault();want=clamp(want+k,Math.PI*.55,Math.PI*1.1);last=performance.now()+20000}});
+$('#again').onclick=reset;
+new IntersectionObserver(e=>{visible=e[0].isIntersecting}).observe(cv);
+new ResizeObserver(size).observe(cv);
+
+/* ---------- sound: made in the browser, off by default ---------- */
+let ac=null,master;
+$('#sound').onclick=e=>{
+  if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
+    const b=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),d=b.getChannelData(0);let v=0;for(let i=0;i<d.length;i++){v=v*.985+(Math.random()*2-1)*.03;d[i]=v*2.2}
+    const s=ac.createBufferSource();s.buffer=b;s.loop=true;const l=ac.createOscillator(),lg=ac.createGain(),sg=ac.createGain();l.frequency.value=.11;lg.gain.value=.25;sg.gain.value=.45;l.connect(lg).connect(sg.gain);s.connect(sg).connect(master);s.start();l.start()}
+  const on=e.target.getAttribute('aria-pressed')!=='true';ac.resume();master.gain.linearRampToValueAtTime(on?.6:0,ac.currentTime+.4);
+  e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Sound on':'Sound off';if(on)horn(0);
+};
+function horn(i){if(!ac)return;const t=ac.currentTime,g=ac.createGain(),f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=420;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.4,t+.25);g.gain.setValueAtTime(.4,t+1);g.gain.exponentialRampToValueAtTime(.001,t+2.2);
+  for(const m of [1,1.5]){const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=[82,98,73][i]*m;o.connect(f);o.start(t);o.stop(t+2.3)}f.connect(g).connect(master)}
+
+/* ---------- tower cutaway ---------- */
+const FL=[
+ {n:'The Lamp Room',i:'photo-1775384210517-1633dd4e09cc',a:'A lighthouse lens with the sea behind it',d:'Nobody sleeps here, because it is far too bright. Guests can climb up until midnight, sit beside the lens and watch the beam go round.',f:[['Steps up','128'],['Open to','Every guest'],['Bring','Sunglasses']],c:'#FFE7A0'},
+ {n:'The Watch',i:'photo-1797328047232-efedcdfa01b8',a:'A wide bed beside a bright window',d:'The old duty bedroom, right under the lamp. A round bed in a round room, with one window for sunrise and one for sunset.',f:[['Steps up','104'],['Sleeps','2'],['Per night','£240']],c:'#F2A33A',p:240},
+ {n:'The Chart Room',i:'photo-1729173078273-3ee243b9273b',a:'A deep bath under a sunny window',d:'Sea charts on every wall and a desk that still smells of pencil. The bath sits by the window, so you can watch for seals from it.',f:[['Steps up','76'],['Sleeps','2'],['Per night','£210']],c:'#6FC2B4',p:210},
+ {n:'The Bunks',i:'photo-1709805619372-40de3f158e83',a:'Wooden bunk beds beside a tall window',d:'Four wooden bunks with ladders and one tall window full of sea. Children fight over the top ones. So do adults.',f:[['Steps up','48'],['Sleeps','4'],['Per night','£190']],c:'#F07F6A',p:190},
+ {n:'The Kitchen',i:'photo-1780246033440-21361cfdf6f4',a:'A long wooden table in an old stone kitchen',d:'One long table, one very old stove and a wall of plates. Dinner is whatever the boat brought, served when the lamp comes on.',f:[['Steps up','20'],['Dinner','Included'],['Dress code','Dry socks']],c:'#A9C7E8'}];
+let cur=1;const pic=(id,w)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&q=75&w=${w}`;
+const inside=[
+ `<circle cx="230" cy="0" r="25" fill="#fff"/><circle cx="230" cy="0" r="15" fill="#F2A33A"/><path d="M212 0h36M230-18v36" stroke="#161B3F" stroke-width="3"/>`,
+ `<ellipse cx="222" cy="36" rx="46" ry="11" fill="#fff"/><path d="M176 36v10h92V36" fill="#DB4030"/><ellipse cx="198" cy="28" rx="14" ry="6" fill="#D3EAF0"/><circle cx="268" cy="-14" r="11" fill="#D3EAF0" stroke="#161B3F" stroke-width="3"/>`,
+ `<path d="M166 20h54q0 27-20 27h-14q-20 0-20-27z" fill="#fff"/><rect x="240" y="-28" width="42" height="30" fill="#FFFDF6"/><path d="M246-10l10-10 8 6 12-10" stroke="#DB4030" stroke-width="3" fill="none"/><path d="M236 22h54M242 22v25M284 22v25" stroke="#161B3F" stroke-width="4"/>`,
+ `<g fill="#fff"><rect x="160" y="-16" width="58" height="13" rx="3"/><rect x="160" y="30" width="58" height="13" rx="3"/><rect x="242" y="-16" width="58" height="13" rx="3"/><rect x="242" y="30" width="58" height="13" rx="3"/></g><path d="M230-34v82M222-20h16M222 0h16M222 20h16M222 38h16" stroke="#161B3F" stroke-width="4"/>`,
+ `<path d="M206 18h92M216 18v30M288 18v30" stroke="#161B3F" stroke-width="6"/><rect x="154" y="0" width="38" height="48" rx="3" fill="#161B3F"/><rect x="161" y="22" width="24" height="16" fill="#F2A33A"/><path d="M172 0v-44" stroke="#161B3F" stroke-width="8"/><circle cx="238" cy="10" r="7" fill="#DB4030"/><circle cx="262" cy="11" r="6" fill="#fff"/>`];
+const wid=y=>66+ (y-190)*.075;
+function cut(){
+  let s=`<path d="M0 760q70-60 130-56h210q80 0 120 60v40H0z" fill="#3A3764"/><path d="M174 118q56-74 112 0z" fill="#DB4030"/><rect x="227" y="54" width="6" height="26" fill="#DB4030"/>`;
+  FL.forEach((f,i)=>{
+    const on=i===cur,y0=i?90+i*122+4:118,h=i?122:92,y1=y0+h,a=i?wid(y0)+14:46,b=i?wid(y1)+14:46,my=(y0+y1)/2;
+    const poly=(p)=>`M${230-a+p} ${y0+p*.5}L${230+a-p} ${y0+p*.5}L${230+b-p} ${y1-p*.5}L${230-b+p} ${y1-p*.5}Z`;
+    s+=`<g class="floor" data-i="${i}" tabindex="0" role="button" aria-label="${f.n}" aria-pressed="${on}"><path d="${poly(0)}" fill="${i===0?'#161B3F':i%2?'#fff':'#DB4030'}"/><path class="rm" d="${poly(9)}" fill="${on?f.c:'#2B3270'}"/><g opacity="${on?1:.38}" transform="translate(0 ${my}) ${i?'':'scale(1)'}">${inside[i]}</g><path class="hit" d="${poly(0)}"/></g>`;
+  });
+  s+=`<rect x="162" y="208" width="136" height="8" fill="#161B3F"/>`;
+  const y=cur?90+cur*122+65:164,w=cur?wid(y)+22:58;
+  s+=`<path d="M${230+w} ${y}H440" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="440" cy="${y}" r="9" fill="#fff"/>`;
+  $('#cut').innerHTML=s;
+  document.querySelectorAll('.floor').forEach(g=>{const go=()=>{pick(+g.dataset.i);document.querySelector(`.floor[data-i="${g.dataset.i}"]`).focus({preventScroll:true})};g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+}
+function pick(i){
+  cur=i;const f=FL[i];$('#ri').src=pic(f.i,900);$('#ri').alt=f.a;$('#rn').textContent=f.n;$('#rd').textContent=f.d;$('#rf').innerHTML=f.f.map(([a,b])=>`<li><span>${a}</span><b>${b}</b></li>`).join('');
+  $('#rb').textContent=f.p?`Stay in ${f.n}`:'Plan a stay';if(f.p){$('#room').value=i;ticket()}
+  document.querySelectorAll('#climb button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));cut();
+}
+$('#climb').innerHTML=FL.map(f=>`<button>${f.n}</button>`).join('');[...$('#climb').children].forEach((b,i)=>b.onclick=()=>pick(i));
+$('#room').innerHTML=FL.map((f,i)=>f.p?`<option value="${i}">${f.n}, £${f.p} a night</option>`:'').join('');
+
+/* ---------- a day ---------- */
+const DAY=[[5,'You\u2019re asleep. The lamp is still going round above you, and you stopped noticing it hours ago.'],[6.5,'Sunrise comes through the east window. Someone has left tea outside your door.'],[8,'Breakfast in the kitchen: eggs, smoked fish and an argument about the weather.'],[10,'Seals on the north rocks. The keeper lends you binoculars and tells you all of their names.'],[13,'Soup on the gallery, out of the wind if you pick the right side.'],[15,'You try the swimming steps. You are in the water for eleven seconds.'],[17.5,'Dinner smells reach the fourth floor. Everybody comes down at once.'],[19.5,'The lamp comes on. You press the switch yourself, because tonight it\u2019s your turn.'],[21.5,'You climb to the lamp room with a blanket and watch the beam find boats.'],[23,'The top floor closes at midnight. Nobody is in a hurry.']];
+const mix=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-k)+parseInt(b.substr(i,2),16)*k).toString(16).padStart(2,'0')).join('');
+const SK=[[5,'#2C3676','#143A60'],[7,'#F7B79C','#5B7FA6'],[10,'#BFE3EE','#4C9BBB'],[16,'#BFE3EE','#4C9BBB'],[18.8,'#F2906F','#4A5C92'],[20.5,'#2C3676','#143A60'],[24,'#161B48','#102C4C']];
+function day(){
+  const h=+$('#hr').value;let i=SK.findIndex(s=>s[0]>h)-1;if(i<0)i=0;const A=SK[i],B=SK[i+1],k=(h-A[0])/(B[0]-A[0]),sky=mix(A[1],B[1],k),sea=mix(A[2],B[2],k);
+  const sx=60+(h-5)/18.5*980,p=(h-6)/13.5,sy=230-Math.sin(clamp(p,0,1)*Math.PI)*170,night=h>19.5||h<6;
+  let s=`<rect width="1100" height="300" fill="${sky}"/>`;
+  if(!(h<6||h>19.5))s+=`<circle cx="${sx}" cy="${sy}" r="34" fill="#FFD25E"/>`;else s+=stars.slice(0,46).map(([x,y,z])=>`<circle cx="${x*1100}" cy="${y*200}" r="${1+z*1.4}" fill="#fff"/>`).join('')+`<circle cx="${sx}" cy="70" r="24" fill="#FFFDF6"/>`;
+  s+=`<rect y="226" width="1100" height="74" fill="${sea}"/>`;
+  if(night)s+=`<path d="M552 92L0 ${40+((h*37)%60)}V${130+((h*37)%60)}Z" fill="#FFE7A0" opacity=".45"/>`;
+  s+=`<path d="M450 240q50-26 90-22h40q50 0 84 24z" fill="#3A3764"/>`;
+  for(let j=0;j<4;j++){const y=220-j*28,w=20-j*2.2,w2=w-2.2;s+=`<path d="M${560-w} ${y}h${2*w}L${560+w2} ${y-28}h${-2*w2}z" fill="${j%2?'#DB4030':'#fff'}"/>`}
+  s+=`<rect x="550" y="86" width="20" height="22" fill="${night?'#FFF3C8':'#8FB6C6'}"/><path d="M546 86q14-20 28 0z" fill="#DB4030"/><rect x="544" y="105" width="32" height="5" fill="#161B3F"/>`;
+  $('#sky').innerHTML=s;
+  const e=[...DAY].reverse().find(d=>d[0]<=h)||DAY[0],m=Math.round((h%1)*60);$('#dt').textContent=`${Math.floor(h)}:${String(m).padStart(2,'0')}`;$('#dd').textContent=e[1];$('#hr').setAttribute('aria-valuetext',$('#dt').textContent+'. '+e[1]);
+}
+$('#hr').oninput=day;
+
+/* ---------- stay planner: a simple 12h25m tide ---------- */
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parse=v=>{const[y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d)};
+function high(d){const days=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5);let h=((days*(24.84-24)+3.2)%12.42+12.42)%12.42;while(h<9)h+=12.42;return h}
+const hm=h=>{let m=Math.round(h*12)*5;m=((m%1440)+1440)%1440;return`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`};
+const nice=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const t0=new Date();t0.setDate(t0.getDate()+14);const tmin=new Date();tmin.setDate(tmin.getDate()+1);$('#date').value=iso(t0);$('#date').min=iso(tmin);
+function ticket(){
+  const f=FL[+$('#room').value],n=+$('#n').value,v=$('#date').value;$('#ok').textContent='';if(!v)return;
+  const a=parse(v),b=new Date(a);b.setDate(b.getDate()+n);const ha=high(a),hb=high(b);
+  $('#tr').textContent=f.n;$('#tb').textContent=`${nice(a)}, ${hm(ha-1)}`;$('#tk').textContent=`${nice(b)}, ${hm(hb-1)}`;$('#th').textContent=hm(ha);
+  $('#tn').textContent=`${n} night${n>1?'s':''}, dinner included`;$('#tt').textContent='£'+f.p*n;
+}
+$('#f').oninput=ticket;$('#f').onsubmit=e=>{e.preventDefault();ticket();$('#ok').textContent='This is a concept site, so nothing was booked. But it could be yours.'};
+reset();pick(1);day();ticket();size();requestAnimationFrame(frame);
+window.SKERRY={boats:()=>boats,aim,G:()=>G,xy:boatXY};
+}
+</script>
+</body>
+</html>
