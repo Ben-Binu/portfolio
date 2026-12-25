@@ -68,7 +68,8 @@ aside{border-left:1px solid var(--line);display:grid;grid-template-rows:auto min
 .note{font-size:12.5px;color:var(--mute);padding:0 22px 14px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
-@media (max-width:900px){.app{grid-template-columns:1fr;grid-template-rows:auto 62vh auto;height:auto}aside{border-left:0;border-top:1px solid var(--line)}header .tag{display:none}}
+@media (max-width:900px){.app{grid-template-columns:1fr;grid-template-rows:auto minmax(640px,62vh) auto;height:auto}.drop{inset:14px;padding:16px}aside{border-left:0;border-top:1px solid var(--line)}header .tag{display:none}}
+@media (max-width:600px){.drop p:last-child{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
